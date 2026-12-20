@@ -24,6 +24,10 @@ ALL = ("fdic:all-insured", "All FDIC-insured institutions (commercial banks plus
 # summary field -> (metric, unit, scale). Dollar fields are published in thousands of dollars.
 FIELDS = {"BANKS": ("insured-institutions", "institutions", 1), "ASSET": ("total-assets", "USD", 1000),
           "DEP": ("total-deposits", "USD", 1000), "NUMEMP": ("bank-employees", "employees", 1)}
+# The summary file stores the institution count in BANKS on commercial-bank (CB) rows but in COUNT on
+# savings-institution (SI) rows (SI rows carry BANKS = 0 before 2025). Verified against the FDIC's published
+# year-end totals (for example 2000: 8,315 commercial banks + 1,589 savings institutions = 9,904).
+COUNT_FIELD = {"CB": "BANKS", "SI": "COUNT"}
 NAME_TO_FIPS = {name.lower(): fips for fips, (_ab, name, _r) in STATE_FIPS.items()}
 NAME_TO_FIPS["district of columbia"] = NAME_TO_FIPS.get("district of columbia", "11")
 
@@ -57,7 +61,7 @@ def parse_summary(rows: list[dict[str, Any]], years: set[int] | None = None) -> 
         cov = ("FDIC BankFind historical summary, year-end; institutions are assigned to the state of their headquarters"
                + ("; national row covers states and territories" if region == "US" else ""))
         for field, (metric, unit, scale) in FIELDS.items():
-            raw = row.get(field)
+            raw = row.get(COUNT_FIELD[kind]) if metric == "insured-institutions" else row.get(field)
             value = None if raw is None else float(raw) * scale
             out.append(ObservationRecord(metric=metric, entity_type="institution_class", entity_key=key, entity_label=label,
                                          region_code=region, period=year, unit=unit, value=value,
@@ -135,7 +139,7 @@ def fetch_state_banking(first_year: int = 2000, last_year: int | None = None) ->
     last_year = last_year or date.today().year - 1
     today = date.today()
     snap = Snapshot(dataset="fdic-state-banking", adapter="fdic", version_label=today.isoformat(), retrieved_at=today)
-    params = {"filters": f"YEAR:[{first_year} TO {last_year}]", "fields": "ID,STNAME,YEAR," + ",".join(FIELDS)}
+    params = {"filters": f"YEAR:[{first_year} TO {last_year}]", "fields": "ID,STNAME,YEAR,COUNT," + ",".join(FIELDS)}
     with http_client() as client:
         rows = _paged(client, "summary", params)
     snap.source_urls.append(f"{API}/summary?filters=YEAR:[{first_year} TO {last_year}]")

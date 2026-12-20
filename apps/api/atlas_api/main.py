@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from sector_core.settings import get_settings
 
 from .deps import client_ip, limiter
-from .routers import interactive, private, public
+from .routers import integrations, interactive, private, public
 
 
 class JsonFormatter(logging.Formatter):
@@ -84,3 +84,4 @@ def health() -> dict:
 app.include_router(public.router, prefix="/api/v1")
 app.include_router(interactive.router, prefix="/api/v1")
 app.include_router(private.router, prefix="/api/v1")
+app.include_router(integrations.router, prefix="/api/v1")

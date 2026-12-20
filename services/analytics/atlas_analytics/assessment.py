@@ -6,12 +6,12 @@ from typing import Any
 LEVELS = ["Not assessed", "Initial", "Developing", "Defined", "Managed", "Continuously improving"]
 # Where to read more for each domain (application routes).
 DOMAIN_LINKS = {
-    "governance": "/cyber-defense?category=Governance", "asset-management": "/cyber-defense?category=Asset%20management",
-    "identity-security": "/cyber-defense?category=Identity%20and%20access%20security", "network-protection": "/cyber-defense?category=Network%20security",
-    "ot-security": "/technology", "monitoring": "/cyber-defense?category=Monitoring%20and%20detection",
-    "incident-response": "/cyber-defense?category=Incident%20response%20and%20recovery", "recovery": "/resilience",
-    "third-party": "/cyber/third-party-compromise", "workforce": "/academy", "physical-security": "/physical-security",
-    "process-safety": "/process-safety", "emergency-preparedness": "/emergency",
+    "governance": "/cyber-defense?function=Govern", "asset-risk": "/cyber-defense?function=Identify",
+    "identity-access": "/cyber-defense?function=Protect", "data-protection": "/cyber-defense?function=Protect",
+    "platform-security": "/technology", "detection": "/cyber-defense?function=Detect",
+    "fraud-payments": "/financial-flows", "incident-response": "/cyber-defense?function=Respond",
+    "regulatory-notification": "/regulations", "recovery": "/cyber-defense?function=Recover",
+    "operational-resilience": "/resilience", "third-party": "/dependencies", "workforce": "/academy",
 }
 TARGET = 3  # "Defined" is the illustrative baseline the roadmap works towards
 

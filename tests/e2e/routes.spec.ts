@@ -2,11 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Every navigation entry plus representative detail pages: each must render a heading and no error state.
-const ROUTES = ["/", "/overview", "/ecosystem", "/atlas", "/graph", "/cross-sector", "/industries", "/chemicals", "/fertilizer", "/segments/petrochemicals", "/segments/industrial-gases",
-  "/segments/specialty-chemicals", "/segments/pharmaceutical-chemicals", "/segments/polymers-materials", "/facilities", "/organizations", "/supply-chain", "/raw-materials", "/statistics", "/trade", "/economy",
-  "/environment", "/technology", "/cyber", "/cyber-defense", "/physical-security", "/process-safety", "/incidents", "/regulations", "/emergency", "/resilience", "/simulation", "/research",
-  "/emerging-tech", "/academy", "/reports", "/data", "/assistant", "/assessment", "/account", "/admin", "/search?q=ammonia", "/browse/security",
-  "/industries/3253", "/chemicals/ammonia", "/regulations/cfats", "/cyber-defense/network-segmentation", "/incidents/bp-texas-city-2005", "/process-safety/pha", "/academy/introduction-to-critical-infrastructure"];
+const SEGMENTS = ["depository-institutions", "credit-unions", "insurance", "capital-markets", "investment-management", "payment-systems", "financial-market-utilities", "consumer-commercial-credit", "housing-finance"];
+const ROUTES = ["/", "/overview", "/ecosystem", "/atlas", "/graph", "/cross-sector", "/segments", ...SEGMENTS.map((s) => `/segments/${s}`), "/industries", "/instruments", "/institutions",
+  "/organizations", "/financial-flows", "/dependencies", "/statistics", "/stability", "/economy", "/technology", "/cyber", "/cyber-defense", "/safeguards", "/physical-security", "/incidents",
+  "/regulations", "/business-continuity", "/resilience", "/simulation", "/research", "/emerging-tech", "/academy", "/reports", "/data", "/integrations", "/assistant", "/assessment", "/account",
+  "/admin", "/search?q=repo", "/browse/security", "/industries/5221", "/instruments/repurchase-agreement", "/institutions/community-bank", "/dependencies/electric-power",
+  "/safeguards/risk-based-capital", "/regulations/ffiec-cat", "/cyber-defense/board-cyber-oversight", "/incidents/global-financial-crisis-2008", "/business-continuity/business-continuity-planning",
+  "/academy/intro-financial-services-sector", "/ecosystem/depository-credit", "/technology/core-banking-system", "/cyber/ransomware"];
 
 for (const route of ROUTES) {
   test(`renders ${route}`, async ({ page }) => {
@@ -22,11 +24,11 @@ for (const route of ROUTES) {
 }
 
 test("unknown records show a not-found page, not an error", async ({ page }) => {
-  await page.goto("/chemicals/not-a-real-chemical");
+  await page.goto("/instruments/not-a-real-instrument");
   await expect(page.getByText(/not found|could not be found|doesn’t exist|does not exist/i).first()).toBeVisible();
 });
 
-for (const route of ["/overview", "/chemicals/ammonia", "/cyber-defense", "/regulations/cfats", "/assessment", "/academy/introduction-to-critical-infrastructure", "/data", "/atlas"]) {
+for (const route of ["/overview", "/instruments/repurchase-agreement", "/financial-flows", "/cyber-defense", "/regulations/ffiec-cat", "/assessment", "/academy/intro-financial-services-sector", "/data", "/atlas", "/integrations"]) {
   for (const theme of ["light", "dark"] as const) {
     test(`no serious accessibility violations on ${route} (${theme})`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("atlas.theme", t), theme);

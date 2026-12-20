@@ -38,7 +38,7 @@ export function FlowExplorer({ data }: { data: { nodes: Node[]; links: LinkT[]; 
         <Card>
           <CardTitle sub="Savers and funders on the left, intermediaries, market infrastructure and payment rails in the middle, the economy’s end uses on the right. Select a block to focus on its links. Faint bands are illustrative relationships."
             action={focus ? <button type="button" className="rounded border border-line px-2 py-1 text-sm" onClick={() => set({ focus: "" })}>Show whole chain</button> : undefined}>{focus ? `Value chain around: ${focus.label}` : "From savings to the real economy"}</CardTitle>
-          {chain.links.length ? <SankeyChart title="How money and risk flow through the financial system" nodes={chain.nodes} links={chain.links} height={focus ? 320 : 620} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
+          {chain.links.length ? <SankeyChart title="How money and risk flow through the financial system" nodes={chain.nodes} links={chain.links} height={focus ? 360 : 820} onSelect={(kind, id) => set({ focus: kind === "node" ? (id === s.focus ? "" : id) : id.split(">")[1] })} />
             : <p className="py-8 text-center text-sm text-muted">This category is an enabler; its links are listed in the panel.</p>}
         </Card>
         <div className="space-y-5">

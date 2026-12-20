@@ -29,7 +29,7 @@ export default async function Overview() {
   return (
     <div className="space-y-6">
       <PageHeader title="National Overview" crumbs={crumbsFor("/overview")}
-        description={<>The U.S. chemical sector at a glance. Every figure is a dated observation from a named public source; open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
+        description={<>The U.S. financial services sector at a glance. Every figure is a dated observation from a named public source; open <em>Definition and source</em> on any card to see how it was measured and what it does not cover.</>}
         badges={<><Badge tone="accent">Public statistics</Badge><Badge>{o.coverage.observations.toLocaleString()} observations · {o.coverage.first_year}–{o.coverage.last_year}</Badge><Badge>{o.coverage.datasets_loaded} of {o.coverage.datasets_registered} registered datasets loaded</Badge></>} />
       <Tour />
 
@@ -79,7 +79,7 @@ export default async function Overview() {
         </Card>
         <Card>
           <CardTitle sub="Items processed by the Federal Reserve Banks’ FedACH and check services, per year" action={<Link className="link text-sm" href="/financial-flows">Financial flows</Link>}>Electronic payments replaced checks</CardTitle>
-          <LineChart title="FedACH and Federal Reserve check volume" unit="items" series={toSeries(fedach.rows, "entity_key", { "frb:fedach": "FedACH", "frb:check": "Checks" })} source={sourceLine(fedach.provenance["frb-payment-services"])} />
+          <LineChart title="FedACH and Federal Reserve check volume" unit="items" series={toSeries(fedach.rows, "entity_key", { "frb:fedach": "FedACH", "frb:check": "Checks" }, ["frb:fedach", "frb:check"])} source={sourceLine(fedach.provenance["frb-payment-services"])} />
         </Card>
         <Card className="xl:col-span-2">
           <CardTitle sub="Average interest rate on total marketable Treasury debt, monthly (Treasury Fiscal Data)">The cost of the benchmark safe asset</CardTitle>

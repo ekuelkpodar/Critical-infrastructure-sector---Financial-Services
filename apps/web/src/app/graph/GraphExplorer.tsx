@@ -39,7 +39,7 @@ export function GraphExplorer() {
         <div className="flex flex-wrap items-end gap-3">
           <form className="flex min-w-56 flex-1 items-end gap-2" onSubmit={(e) => { e.preventDefault(); set({ q: draft.trim(), path: "", center: "" }); }}>
             <label className="flex flex-1 flex-col gap-1 text-xs font-medium text-muted">Find nodes
-              <input className={inputClass} type="search" placeholder="e.g. ammonia, ransomware, NIST" value={draft} onChange={(e) => setDraft(e.target.value)} />
+              <input className={inputClass} type="search" placeholder="e.g. repo, ransomware, NIST" value={draft} onChange={(e) => setDraft(e.target.value)} />
             </label>
             <Button type="submit" variant="primary">Search</Button>
           </form>
@@ -85,7 +85,7 @@ export function GraphExplorer() {
                 { key: "type", header: "Type", value: (n) => familyOf(n.type).label },
                 { key: "deg", header: "Connections shown", align: "right", value: (n) => edges.filter((e) => e.source === n.key || e.target === n.key).length },
               ]} />
-            ) : <GraphView title="Chemical sector knowledge graph" nodes={nodes} edges={edges} highlight={highlight} selected={selected || null} onSelect={(k) => set({ node: k ?? "" })} layout={s.layout as any} />}
+            ) : <GraphView title="Financial services sector knowledge graph" nodes={nodes} edges={edges} highlight={highlight} selected={selected || null} onSelect={(k) => set({ node: k ?? "" })} layout={s.layout as any} />}
           <p className="mt-2 text-xs text-muted">Colour and shape both encode the entity family. Dashed lines are lower-confidence relationships. Drag to pan, scroll to zoom, select a node for details.</p>
         </Card>
 

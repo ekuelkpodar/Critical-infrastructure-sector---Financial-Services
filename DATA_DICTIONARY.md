@@ -8,28 +8,22 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 | Metric | Unit | Domain | Definition | Limitations | Observations loaded |
 |---|---|---|---|---|---|
-| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 1,716 |
-| **Change in establishments** (`establishment-growth`) | percent | economic | Percentage change in the number of establishments between two reference years of the same program. | Only valid within a single statistical program. | 2 |
-| **Change in value of shipments** (`value-of-shipments-growth`) | percent | economic | Percentage change in nominal value of shipments between two Economic Census years. | Not adjusted for price changes. | 1 |
-| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 1,835 |
-| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Economic Census and County Business Patterns counts differ; never mix them in one trend. | 1,720 |
-| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 944 |
-| **Value of shipments** (`value-of-shipments`) | USD | economic | Net selling values, f.o.b. plant, of all products shipped plus miscellaneous receipts. | Nominal dollars; not adjusted for price changes. Includes duplication where one plant's output is another's input. | 4 |
-| **TRI on-site air releases** (`tri-air-releases`) | pounds | environmental | Fugitive plus stack air emissions reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI on-site surface water discharges** (`tri-water-releases`) | pounds | environmental | Discharges to streams or water bodies reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste disposed of or released** (`tri-waste-released`) | pounds | environmental | Quantity disposed of or otherwise released (section 8.1). | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste recycled** (`tri-waste-recycled`) | pounds | environmental | Quantity recycled on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste treated** (`tri-waste-treated`) | pounds | environmental | Quantity treated on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste used for energy recovery** (`tri-waste-energy-recovery`) | pounds | environmental | Quantity combusted for energy recovery on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI reporting facilities** (`tri-reporting-facilities`) | facilities | environmental | Number of distinct facilities with primary NAICS 325 that filed at least one TRI form for the reporting year. | Only facilities meeting TRI thresholds report. | 295 |
-| **TRI total on- and off-site releases** (`tri-total-releases`) | pounds | environmental | Total on-site and off-site disposal or other releases reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **Chemicals reported to CDR** (`cdr-chemicals-reported`) | chemicals | production | Number of chemical substances reported by manufacturers and importers in a Chemical Data Reporting cycle. | Not a count of all chemicals in commerce; reflects reporting thresholds and exemptions. | 2 |
-| **Fertilizer nutrient agricultural use** (`fertilizer-agricultural-use`) | tonnes of nutrient | production | Nutrients applied in agriculture, in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient production** (`fertilizer-production`) | tonnes of nutrient | production | Domestic production of fertilizer expressed as tonnes of nutrient (N, P2O5 or K2O). | May be estimated or imputed (see flag). | 192 |
-| **Export value** (`trade-exports-value`) | USD | trade | Total value of U.S. exports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
-| **Fertilizer nutrient exports** (`fertilizer-exports`) | tonnes of nutrient | trade | Export quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient imports** (`fertilizer-imports`) | tonnes of nutrient | trade | Import quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Import value (general imports)** (`trade-imports-value`) | USD | trade | Total value of U.S. general imports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
+| **Assets of failed banks** (`failed-bank-assets`) | USD | banking | Total assets of institutions that failed in the calendar year, as of their last report before failure. | Not a measure of losses to the Deposit Insurance Fund. | 88 |
+| **Bank employees** (`bank-employees`) | employees | banking | Full-time equivalent employees of FDIC-insured institutions headquartered in the area, as reported at year-end. | Full-time equivalents reported by the institution, assigned to the headquarters state. Not comparable with establishment-based employment from CBP or BLS. | 4,056 |
+| **Bank failures** (`bank-failures`) | institutions | banking | Number of failures and assistance transactions of FDIC-insured institutions in the calendar year. | Includes assistance transactions where the institution did not close. Counts are by calendar year of failure. The current year is partial and flagged. | 93 |
+| **FDIC-insured institutions** (`insured-institutions`) | institutions | banking | Number of FDIC-insured institutions headquartered in the area at year-end. | Counts charters, not branches or banking organisations; holding companies with several charters count once per charter. Assigned to the headquarters state. Excludes credit unions (NCUA-insured). | 4,056 |
+| **Total assets** (`total-assets`) | USD | banking | Total assets of FDIC-insured institutions headquartered in the area, at year-end. | Headquarters-state basis; nominal dollars. | 4,056 |
+| **Total deposits** (`total-deposits`) | USD | banking | Total deposits held by FDIC-insured institutions headquartered in the area, at year-end (domestic and foreign offices). | Headquarters-state basis; includes uninsured deposits; nominal dollars. | 4,056 |
+| **Annual payroll** (`annual-payroll`) | USD | economic | Total payroll paid to employees during the year (CBP). | Nominal dollars, before deductions, for establishments with paid employees. Withheld cells are shown as missing. | 1,352 |
+| **Average hourly earnings** (`average-hourly-earnings`) | USD per hour | economic | Average hourly earnings of all employees on private payrolls in the industry (BLS CES). | Published by BLS for the Financial Activities supersector (finance and insurance plus real estate), not for finance and insurance alone. Nominal dollars; survey estimates are revised. | 119 |
+| **Employment** (`employment`) | employees | economic | Number of paid employees: mid-March pay period (CBP) or monthly payroll jobs (BLS CES), depending on the dataset. | CBP and CES measure employment differently and must not be combined into one series. | 1,947 |
+| **Establishments** (`establishments`) | establishments | economic | Number of establishments with paid employees (CBP). | Counts physical locations with paid employees, not firms. Excludes most government and self-employed activity, and NAICS 525 funds and trusts. Small cells may be withheld or noise-infused by the Census Bureau. | 1,352 |
+| **Average value per payment** (`average-payment-value`) | USD | payments | Average dollar value per item processed in the year, as published. | As published by the Federal Reserve for its own service; a ratio of value to volume that can shift with the mix of payment types. | 74 |
+| **Payment value** (`payment-value`) | USD | payments | Total dollar value of payments processed in the year by the service shown. | Nominal dollars. | 74 |
+| **Payment volume** (`payment-volume`) | items | payments | Number of payments (items) processed in the year by the service shown. | Covers only the Federal Reserve Banks' service named in the entity (for example FedACH), not the whole payment network or private-sector operators. | 74 |
+| **Average interest rate on Treasury securities** (`avg-interest-rate-treasury`) | percent | public_finance | Weighted average interest rate on outstanding Treasury securities of the type shown, at month-end. | An average coupon-like cost of outstanding debt, not a market yield; changes slowly as debt rolls over. | 1,577 |
+| **Debt held by the public** (`debt-held-by-public`) | USD | public_finance | Federal debt held by individuals, corporations, state or local governments, Federal Reserve Banks, foreign governments and other entities outside the U.S. government. | Includes holdings of the Federal Reserve Banks. Year values are the last record date in the year; the current year is year-to-date. | 22 |
+| **Total public debt outstanding** (`public-debt-outstanding`) | USD | public_finance | Debt held by the public plus intragovernmental holdings on the record date. | Year values are the last record date in the year, so the current year is year-to-date. Nominal dollars. Includes intragovernmental holdings. | 22 |
 
 ## Controlled vocabularies
 
@@ -43,7 +37,7 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 ### `audit_logs`
 
-_19 rows after seeding._
+_7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -71,7 +65,7 @@ _56 rows after seeding._
 
 ### `industry_relationships`
 
-Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _128 rows after seeding._
+Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _127 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -111,7 +105,7 @@ _6 rows after seeding._
 
 ### `metrics`
 
-_22 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -126,7 +120,7 @@ _22 rows after seeding._
 
 ### `research_publications`
 
-_106 rows after seeding._
+_98 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -164,7 +158,7 @@ _16 rows after seeding._
 
 ### `simulation_runs`
 
-_15 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -178,7 +172,7 @@ _15 rows after seeding._
 
 ### `sources`
 
-_76 rows after seeding._
+_221 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -237,44 +231,12 @@ _0 rows after seeding._
 | title | varchar(300) | no |  |
 | created_at | datetime | no |  |
 
-### `chemical_families`
+### `critical_dependencies`
 
-_21 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
-### `chemicals`
-
-_54 rows after seeding._
+Inputs the financial sector depends on (power, telecommunications, data, liquidity...). _16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
-| iupac_name | varchar(600) | yes |  |
-| synonyms | json | no |  |
-| cas | varchar(20) | yes |  |
-| pubchem_cid | integer | yes |  |
-| molecular_formula | varchar(120) | yes |  |
-| molecular_weight | float | yes |  |
-| inchikey | varchar(40) | yes |  |
-| families | json | no |  |
-| structure_sdf | text | yes |  |
-| structure_kind | varchar(4) | yes |  |
-| properties_source | varchar(120) | yes |  |
-| properties_retrieved | date | yes |  |
 | id | integer | no | PK |
 | slug | varchar(120) | no |  |
 | name | varchar(300) | no |  |
@@ -291,7 +253,7 @@ _54 rows after seeding._
 
 ### `datasets`
 
-_10 rows after seeding._
+_7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -305,12 +267,15 @@ _10 rows after seeding._
 | coverage | text | yes |  |
 | update_frequency | varchar(200) | yes |  |
 
-### `facility_types`
+### `financial_instruments`
 
-Generic, educational facility *types*. There is deliberately no table of real facilities. _14 rows after seeding._
+Educational profile of a *type* of financial instrument. No positions, prices or holders are stored. _42 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
+| synonyms | json | no |  |
+| classes | json | no |  |
+| cfi_category | varchar(4) | yes |  |
 | id | integer | no | PK |
 | slug | varchar(120) | no |  |
 | name | varchar(300) | no |  |
@@ -327,7 +292,7 @@ Generic, educational facility *types*. There is deliberately no table of real fa
 
 ### `guidance_topics`
 
-_38 rows after seeding._
+_34 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -346,29 +311,9 @@ _38 rows after seeding._
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
-### `hazard_categories`
-
-_0 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `incidents`
 
-_12 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -392,7 +337,7 @@ _12 rows after seeding._
 
 ### `industries`
 
-A node of an official statistical classification (NAICS). _55 rows after seeding._
+A node of an official statistical classification (NAICS). _37 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -409,7 +354,47 @@ A node of an official statistical classification (NAICS). _55 rows after seeding
 
 ### `industry_categories`
 
-Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, services...). _11 rows after seeding._
+Broader ecosystem categories that cut across or sit outside NAICS 52 (technology vendors, payment processing...). _12 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
+### `institution_types`
+
+Generic, educational institution *types*. There is deliberately no table of real institutions' operations. _20 rows after seeding._
+
+| Column | Type | Null | Key |
+|---|---|---|---|
+| id | integer | no | PK |
+| slug | varchar(120) | no |  |
+| name | varchar(300) | no |  |
+| category | varchar(160) | yes |  |
+| summary | text | yes |  |
+| details | json | no |  |
+| extra | json | no |  |
+| source_refs | json | no |  |
+| related | json | no |  |
+| last_verified | date | yes |  |
+| sector_id | integer | yes | FK → sectors.id |
+| status | varchar(20) | no |  |
+| classification | varchar(30) | no |  |
+
+### `instrument_classes`
+
+Broad classes of financial instruments (deposits, fixed income, derivatives...). _10 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -429,7 +414,7 @@ Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, se
 
 ### `knowledge_graph_nodes`
 
-_546 rows after seeding._
+_650 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -445,7 +430,7 @@ _546 rows after seeding._
 
 ### `learning_courses`
 
-_24 rows after seeding._
+_19 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -464,49 +449,9 @@ _24 rows after seeding._
 | status | varchar(20) | no |  |
 | classification | varchar(30) | no |  |
 
-### `materials`
-
-Raw materials and feedstock categories. _16 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
-### `organization_categories`
-
-_0 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `organizations`
 
-_69 rows after seeding._
+_57 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -542,9 +487,9 @@ Voluntary self-assessment. Always classified private_organizational; never publi
 | created_at | datetime | no |  |
 | updated_at | datetime | no |  |
 
-### `products`
+### `prudential_safeguards`
 
-_0 rows after seeding._
+Financial-stability safeguards (capital, liquidity, deposit insurance, clearing...). _16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -564,7 +509,7 @@ _0 rows after seeding._
 
 ### `regulatory_documents`
 
-_20 rows after seeding._
+_24 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -620,26 +565,6 @@ _0 rows after seeding._
 | decided_by | integer | yes | FK → user_profiles.id |
 | notes | text | yes |  |
 
-### `safety_controls`
-
-_15 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| slug | varchar(120) | no |  |
-| name | varchar(300) | no |  |
-| category | varchar(160) | yes |  |
-| summary | text | yes |  |
-| details | json | no |  |
-| extra | json | no |  |
-| source_refs | json | no |  |
-| related | json | no |  |
-| last_verified | date | yes |  |
-| sector_id | integer | yes | FK → sectors.id |
-| status | varchar(20) | no |  |
-| classification | varchar(30) | no |  |
-
 ### `saved_views`
 
 A shareable public collection: an ordered list of *public* application paths with filters. _0 rows after seeding._
@@ -657,7 +582,7 @@ A shareable public collection: an ordered list of *public* application paths wit
 
 ### `security_controls`
 
-_49 rows after seeding._
+_46 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -677,7 +602,7 @@ _49 rows after seeding._
 
 ### `segments`
 
-Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...). _6 rows after seeding._
+Editorial profiles of the nine financial sector components (banking, insurance, payments...). _9 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -717,7 +642,7 @@ _4 rows after seeding._
 
 ### `technologies`
 
-_29 rows after seeding._
+_33 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -737,7 +662,7 @@ _29 rows after seeding._
 
 ### `threat_categories`
 
-_13 rows after seeding._
+_14 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -782,21 +707,9 @@ _0 rows after seeding._
 | evidence_checked | boolean | no |  |
 | note | varchar(500) | yes |  |
 
-### `chemical_identifiers`
-
-_152 rows after seeding._
-
-| Column | Type | Null | Key |
-|---|---|---|---|
-| id | integer | no | PK |
-| chemical_id | integer | no | FK → chemicals.id |
-| system | varchar(30) | no |  |
-| value | varchar(200) | no |  |
-| source_slug | varchar(120) | yes |  |
-
 ### `dataset_versions`
 
-An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _8 rows after seeding._
+An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -815,7 +728,7 @@ An immutable snapshot of a dataset. New retrievals add versions; they never over
 
 ### `incident_lessons`
 
-_36 rows after seeding._
+_49 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -828,7 +741,7 @@ _36 rows after seeding._
 
 ### `industry_classifications`
 
-Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _49 rows after seeding._
+Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _52 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -842,7 +755,7 @@ Crosswalk from an ecosystem category (or industry) to codes in official classifi
 
 ### `knowledge_graph_edges`
 
-_2,625 rows after seeding._
+_4,862 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -879,7 +792,7 @@ _57 rows after seeding._
 
 ### `quizzes`
 
-One multiple-choice question belonging to a course. _116 rows after seeding._
+One multiple-choice question belonging to a course. _114 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -893,7 +806,7 @@ One multiple-choice question belonging to a course. _116 rows after seeding._
 
 ### `regulatory_versions`
 
-_52 rows after seeding._
+_57 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -906,7 +819,7 @@ _52 rows after seeding._
 
 ### `statistical_observations`
 
-One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _9,352 rows after seeding._
+One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _23,018 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -932,4 +845,4 @@ One number, with its own reporting period and provenance. A NULL value means *mi
 
 ## Views
 
-Four read-only SQL views give analysts a flat, public-only picture: see `database/schemas/schema.postgresql.sql` for their definitions.
+Four read-only SQL views give analysts a flat, public-only picture: see `database/schemas/schema.postgresql.sql` (regenerate with `scripts/export_schema.py`) for their definitions.

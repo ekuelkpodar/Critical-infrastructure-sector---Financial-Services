@@ -7,5 +7,5 @@ export async function generateMetadata({ params }: P) { return detailMetadata("i
 export default async function Page({ params }: P) {
   const { slug } = await params;
   return <ContentDetailPage table="industry_categories" slug={slug} moduleHref="/ecosystem" order={["role", "relationship_to_naics_325", "examples"]}
-    after={(d) => d.crosswalk?.length ? <Card><h2 className="mb-2 text-base font-semibold">NAICS cross-reference</h2><CrosswalkTable rows={d.crosswalk} /><p className="mt-2 text-xs text-muted">Cross-references are editorial: these codes also contain activity unrelated to chemicals.</p></Card> : null} />;
+    after={(d) => d.crosswalk?.length ? <Card><h2 className="mb-2 text-base font-semibold">NAICS cross-reference</h2><CrosswalkTable rows={d.crosswalk} /><p className="mt-2 text-xs text-muted">Cross-references are editorial: these codes also contain activity unrelated to financial services.</p></Card> : null} />;
 }

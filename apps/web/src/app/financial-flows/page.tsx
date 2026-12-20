@@ -36,11 +36,11 @@ export default async function Page() {
         <div className="grid gap-5 xl:grid-cols-2">
           <Card>
             <CardTitle sub="Number of items processed per year">Volume</CardTitle>
-            <LineChart title="FedACH and Federal Reserve check volume" unit="items" series={toSeries(vol.rows, "entity_key", NAMES)} source={sourceLine(prov)} />
+            <LineChart title="FedACH and Federal Reserve check volume" unit="items" series={toSeries(vol.rows, "entity_key", NAMES, ["frb:fedach", "frb:check"])} source={sourceLine(prov)} />
           </Card>
           <Card>
             <CardTitle sub="Value of items processed per year, nominal U.S. dollars">Value</CardTitle>
-            <LineChart title="FedACH and Federal Reserve check value" unit="USD" series={toSeries(val.rows, "entity_key", NAMES)} source={sourceLine(val.provenance["frb-payment-services"])} />
+            <LineChart title="FedACH and Federal Reserve check value" unit="USD" series={toSeries(val.rows, "entity_key", NAMES, ["frb:fedach", "frb:check"])} source={sourceLine(val.provenance["frb-payment-services"])} />
           </Card>
           <Card className="xl:col-span-2">
             <CardTitle sub="Value divided by volume as published by the Federal Reserve, nominal U.S. dollars per item">Average payment size</CardTitle>

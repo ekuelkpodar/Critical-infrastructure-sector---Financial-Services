@@ -65,7 +65,7 @@ export function Assistant() {
         </div>
         <form className="no-print sticky bottom-3 flex items-end gap-2 rounded-xl border border-line bg-surface p-2 shadow-lg" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
           <label className="flex-1"><span className="sr-only">Your question</span>
-            <textarea rows={2} maxLength={600} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q); } }} placeholder="Ask about the chemical sector, its industries, safety, security or regulations…" className="w-full resize-none bg-transparent px-2 py-1 text-sm outline-none placeholder:text-muted" /></label>
+            <textarea rows={2} maxLength={600} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q); } }} placeholder="Ask about banking, payments, markets, cyber defense, resilience or regulations…" className="w-full resize-none bg-transparent px-2 py-1 text-sm outline-none placeholder:text-muted" /></label>
           <Button type="submit" variant="primary" disabled={busy || q.trim().length < 3} aria-label="Ask"><Send size={15} aria-hidden />Ask</Button>
         </form>
       </div>
@@ -80,8 +80,8 @@ export function Assistant() {
         <Card>
           <h2 className="text-base font-semibold">What it will not do</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
-            <li>Give instructions for making or combining hazardous substances, or for attacking or sabotaging systems or facilities</li>
-            <li>Locate, profile or assess real facilities or organisations</li>
+            <li>Give instructions for fraud, money laundering, sanctions evasion, market manipulation, or attacking or disrupting financial systems</li>
+            <li>Locate, profile or assess the systems, security or vulnerabilities of real institutions, or give investment advice</li>
             <li>Use private assessments or unpublished records</li>
             <li>Give legal, safety or compliance advice</li>
             <li>Invent citations: if the Atlas does not cover a topic, it says so</li>

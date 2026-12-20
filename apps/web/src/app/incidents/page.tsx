@@ -4,7 +4,7 @@ import type { ContentListItem } from "@atlas/types";
 import { Badge, Callout, Card } from "@atlas/ui";
 import { Library } from "@/components/Library";
 
-export const metadata: Metadata = { title: "Incident Intelligence", description: "Case studies of industrial accidents and cyber incidents, summarised from official investigations with the lessons they support." };
+export const metadata: Metadata = { title: "Incident Intelligence", description: "Case studies of financial crises, market disruptions, operational outages and cyber incidents, summarised from official reports with the lessons they support." };
 export default function Page() {
   return <Library href="/incidents" table="incidents" title="Incident Intelligence" noun="case studies" metaKeys={[{ key: "date", tone: "neutral" }]}
     description="What past incidents teach. Each case study separates documented facts from what remains unknown and links to the official investigation."

@@ -13,14 +13,14 @@ type Options = { layers: Layer[]; derived: Layer[]; geography: string; planned_l
 type Data = { metric: any; period: string; entity: { key: string; label: string }; rows: AtlasRow[]; national: AtlasRow | null; coverage: string | null; provenance: any; derived: boolean; diverging: boolean };
 
 export function AtlasExplorer() {
-  const [s, set] = useUrlState({ metric: "establishments", entity: "naics:325", period: "", base: "", state: "" });
+  const [s, set] = useUrlState({ metric: "establishments", entity: "naics:52", period: "", base: "", state: "" });
   const opts = useApi<Options>("/atlas/options");
   const cbp = opts.data?.layers.find((l) => l.metric === "establishments");
   const isChange = s.metric === "establishment-change";
   const layer = isChange ? (cbp ? { ...opts.data!.derived[0], periods: cbp.periods, entities: cbp.entities } : undefined) : opts.data?.layers.find((l) => l.metric === s.metric);
   const period = layer ? (layer.periods.includes(s.period) ? s.period : layer.periods[layer.periods.length - 1]) : "";
   const base = layer && isChange ? (layer.periods.includes(s.base) && s.base < period ? s.base : layer.periods[0]) : "";
-  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "naics:325") : s.entity;
+  const entity = layer ? (layer.entities.some((e) => e.key === s.entity) ? s.entity : layer.entities[0]?.key ?? "naics:52") : s.entity;
   const ready = !!layer && !!period && (!isChange || base < period);
   const data = useApi<Data>(ready ? `/atlas/data?metric=${s.metric}&entity=${encodeURIComponent(entity)}&period=${period}${isChange ? `&base_period=${base}` : ""}` : null);
   const region = useApi<any>(s.state ? `/atlas/region/${s.state}` : null);
@@ -33,7 +33,7 @@ export function AtlasExplorer() {
   if (opts.error || !opts.data) return <ErrorState message={opts.error ?? "No layers available"} onRetry={opts.reload} />;
   const allLayers = [...opts.data.layers, ...(cbp ? opts.data.derived : [])];
   if (!allLayers.length) return <EmptyState title="No geographic data is loaded">Run the ingestion commands in the README to load state-level statistics.</EmptyState>;
-  const groups = [["economic", "Economy"], ["environmental", "Environment (TRI)"]] as const;
+  const groups = [["banking", "Banking (FDIC)"], ["economic", "Finance and insurance economy (CBP)"]] as const;
 
   function exportCsv() {
     if (!data.data) return;
@@ -66,7 +66,7 @@ export function AtlasExplorer() {
             : data.data && <ChoroplethMap rows={data.data.rows} unit={unit} diverging={data.data.diverging} title={`${data.data.metric.name}, ${data.data.entity.label}, ${data.data.period}`} selected={s.state || null} onSelect={(code) => set({ state: code === s.state ? "" : code })} />}
           {data.data && (
             <p className="mt-2 text-xs text-muted">
-              {data.data.national?.value != null && <>United States: <span className="num font-medium text-fg">{formatValue(data.data.national.value, unit)} {unit !== "USD" && unit !== "percent" ? unit : ""}</span>. </>}
+              {data.data.national?.value != null && <>United States: <span className="num font-medium text-fg">{formatValue(data.data.national.value, unit, { signed: data.data.diverging })} {unit !== "USD" && unit !== "percent" ? unit : ""}</span>. </>}
               {missing > 0 && <>{missing} of {data.data.rows.length} states have no published value (withheld by the source, suppressed for small cells, or not reported) and are drawn in grey — not as zero. </>}
               Source: {data.data.provenance?.source?.publisher}, {data.data.provenance?.dataset?.name}.
             </p>
@@ -119,7 +119,7 @@ export function AtlasExplorer() {
       )}
 
       <Callout title="Disclosure controls on this map">
-        {opts.data.geography} Values the source withholds stay withheld, and environmental cells built from fewer than three reporting facilities are suppressed by the Atlas. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
+        {opts.data.geography} Values the source withholds stay withheld. Banking layers aggregate institutions by the state of their headquarters; they are not branch locations. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
       </Callout>
     </div>
   );
@@ -131,7 +131,7 @@ function RegionPanel({ data, onClose }: { data: any; onClose: () => void }) {
   return (
     <div>
       <div className="mb-2 flex items-start justify-between gap-2">
-        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · chemical manufacturing (NAICS 325)</p></div>
+        <div><h2 className="text-base font-semibold">{data.region.name}</h2><p className="text-xs text-muted">{data.region.census_region} census region · finance and insurance (NAICS 52) and FDIC-insured institutions</p></div>
         <Button size="sm" variant="ghost" onClick={onClose}>Back to ranking</Button>
       </div>
       <dl className="divide-y divide-line text-sm">

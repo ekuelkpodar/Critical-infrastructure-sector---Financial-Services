@@ -13,8 +13,8 @@ const CLASS: Record<string, string> = {
 const STEP: Record<string, string> = {
   "Source discovery": "Sources are registered with publisher, licence and access method before any data is fetched.", Ingestion: "Adapters download from the official endpoint with rate limits and retries, and record a checksum.",
   Validation: "Rows are checked against the data dictionary: known metric, permitted geography, unit, sign, duplicates, and missing-versus-suppressed.", Normalization: "Units, periods, NAICS codes and state codes are standardised.",
-  Aggregation: "Facility-level reports (TRI) are summed to state and nation in memory; facility attributes are never stored.", "Disclosure review": "Small cells are suppressed and source suppression is preserved.",
-  "Entity resolution": "Observations are matched to registered industries, nutrients and regions.", Storage: "Each load creates an immutable dataset version; earlier observations are never overwritten.",
+  Aggregation: "Institution-level source rows (for example the FDIC failed-bank list) are summed to year, state or nation in memory; institution identifiers are never stored.", "Disclosure review": "Small cells are suppressed and source suppression is preserved.",
+  "Entity resolution": "Observations are matched to registered industries, institution classes, payment services and regions.", Storage: "Each load creates an immutable dataset version; earlier observations are never overwritten.",
   Review: "New versions enter a review queue with a quality report.", Publication: "Only an administrator can publish; only published, public-classified records reach the site, search, graph, exports and assistant.",
 };
 
@@ -42,11 +42,11 @@ export default async function Page() {
         <Card id="disclosure" className="scroll-mt-20">
           <CardTitle>Disclosure policy</CardTitle>
           <ul className="list-disc space-y-1.5 pl-5 text-sm">
-            <li>The finest geography published is the <strong>{d.disclosure.finest_geography}</strong>. There are no facility locations anywhere in the Atlas.</li>
+            <li>The finest geography published is the <strong>{d.disclosure.finest_geography}</strong>. There are no branch, ATM, data-centre or vault locations, account data or institution identifiers anywhere in the Atlas.</li>
             <li>Cells built from fewer than <strong>{d.disclosure.min_cell_size}</strong> reporting units are suppressed; values withheld by the source stay withheld.</li>
-            <li>Facility profiles are generic types. Supply chains and dependencies are described between industry categories, not named companies or sites.</li>
-            <li>The Atlas does not combine public data into profiles of real sites, does not publish inventories, layouts, network details or security posture, and does not rank organisations by weakness.</li>
-            <li>Safety and security content is defensive and educational; simulations run only on fictional systems.</li>
+            <li>Institution profiles are generic types. Financial flows and dependencies are described between categories, not named institutions or counterparties.</li>
+            <li>The Atlas does not combine public data into profiles of real institutions, does not publish systems, network details, vendors or security posture, and does not rank organisations by weakness.</li>
+            <li>Security and fraud content is defensive and educational; simulations run only on fictional systems.</li>
             <li>That a source is public does not make every combination of its data appropriate to republish; combinations are reviewed against these rules on the server.</li>
           </ul>
         </Card>

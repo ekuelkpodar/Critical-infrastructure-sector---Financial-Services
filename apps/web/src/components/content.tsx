@@ -23,9 +23,11 @@ const REL_LABEL: Record<string, [string, string]> = {
   DEPENDS_ON_CATEGORY: ["Depends on", "Supports"], RELATED_TO: ["Related", "Related"], REPORTED_BY: ["Reported by", "Reports"], DOCUMENTED_IN: ["Documented in", "Documents"],
 };
 const TYPE_PLURAL: Record<string, string> = {
-  Chemical: "Chemicals", ChemicalFamily: "Chemical families", RawMaterial: "Raw materials", Technology: "Technologies", HazardCategory: "Threat categories", SecurityControl: "Security controls",
-  SafetyControl: "Safety and preparedness topics", FacilityType: "Facility types", Regulation: "Regulations and programs", Standard: "Standards and guidance", Incident: "Incident case studies",
-  Organization: "Organizations", LearningModule: "Courses and simulations", Industry: "Industries", IndustrySubsector: "Industry categories", CriticalInfrastructureSector: "Infrastructure sectors", Dataset: "Datasets",
+  SectorComponent: "Sector components", FinancialInstrument: "Financial instruments", InstrumentClass: "Instrument classes", CriticalDependency: "Critical dependencies",
+  InstitutionType: "Institution types", Technology: "Technologies", ThreatCategory: "Threat categories", SecurityControl: "Security controls",
+  PrudentialSafeguard: "Prudential safeguards", GuidanceTopic: "Continuity, resilience and security topics", Regulation: "Regulations and programs", Standard: "Standards and guidance",
+  Incident: "Incident case studies", Organization: "Organizations", LearningModule: "Courses", SimulationModel: "Simulations", Industry: "Industries",
+  IndustrySubsector: "Industry categories", CriticalInfrastructureSector: "Infrastructure sectors", Dataset: "Datasets",
 };
 
 /** Related records come from the knowledge graph, so every link resolves to a published record. */

@@ -4,7 +4,7 @@ import type { ContentListItem } from "@atlas/types";
 import { Callout, Card } from "@atlas/ui";
 import { Library } from "@/components/Library";
 
-export const metadata: Metadata = { title: "Cyber Defense Center", description: "A library of defensive cybersecurity controls for industrial organisations, organised by the six functions of the NIST Cybersecurity Framework 2.0." };
+export const metadata: Metadata = { title: "Cyber Defense Center", description: "A library of defensive cybersecurity controls for financial organisations, organised by the six functions of the NIST Cybersecurity Framework 2.0." };
 const FUNCTIONS: [string, string][] = [["Govern", "Set strategy, roles, policy and oversight"], ["Identify", "Understand assets, suppliers and risks"], ["Protect", "Safeguard systems, identities and data"], ["Detect", "Find and analyse possible attacks"], ["Respond", "Act on a detected incident"], ["Recover", "Restore operations and learn"]];
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ category?: string; function?: string }> }) {
@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
     description="Practical defensive controls, each with its objective, implementation considerations, the evidence that shows it works and its limits. Organised by the six functions of the NIST Cybersecurity Framework 2.0."
     facets={[{ key: "csf_function", label: "CSF function", values: FUNCTIONS.map(([f]) => ({ value: f, label: f })) }, { key: "category", label: "Control family" }]}
     initial={{ ...(sp.category ? { category: sp.category } : {}), ...(sp.function ? { csf_function: sp.function } : {}) }} metaKeys={[{ key: "csf_function" }]}
-    notice={<Callout title="Guidance, not certification">Controls are educational summaries aligned editorially to NIST CSF 2.0 for orientation. In plants, any change to control or safety systems goes through engineering review and management of change. Ready to measure yourself? Try the private <Link className="link" href="/assessment">maturity self-assessment</Link>.</Callout>}
+    notice={<Callout title="Guidance, not certification">Controls are educational summaries aligned editorially to NIST CSF 2.0 for orientation. In financial institutions, changes to production, payment and trading systems go through change management and testing, and some controls are also supervisory expectations. Ready to measure yourself? Try the private <Link className="link" href="/assessment">maturity self-assessment</Link>.</Callout>}
     before={(items: ContentListItem[]) => (
       <Card>
         <h2 className="text-base font-semibold">The six functions</h2>

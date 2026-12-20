@@ -14,7 +14,7 @@ type Sens = { base_result: number; rows: { parameter: string; title: string; low
 const fmtNum = (v: unknown) => typeof v === "number" ? (Math.abs(v) >= 100 ? v.toLocaleString(undefined, { maximumFractionDigits: 0 }) : v.toLocaleString(undefined, { maximumFractionDigits: 3 })) : String(v);
 
 export function SimulationLab() {
-  const [u, setU] = useUrlState({ model: "supply-disruption", seed: "42", p: "" });
+  const [u, setU] = useUrlState({ model: "bank-run-liquidity", seed: "42", p: "" });
   const list = useApi<{ models: Model[]; notice: string; methods_available: string[]; methods_planned: string[] }>("/simulations");
   const model = list.data?.models.find((m) => m.slug === u.model) ?? list.data?.models[0];
   const fromUrl = useMemo(() => { const o: Record<string, number> = {}; for (const kv of u.p.split(",")) { const [k, v] = kv.split(":"); if (k && v !== undefined && !Number.isNaN(Number(v))) o[k] = Number(v); } return o; }, [u.p]);
@@ -147,7 +147,7 @@ export function SimulationLab() {
                   return (
                     <Card key={name}>
                       <CardTitle sub={band.p5 ? "Line: median of all runs. Shaded band: 5th to 95th percentile." : "Deterministic result"}>{humanize(name)}</CardTitle>
-                      <LineChart title={`${humanize(name)} — synthetic simulation output`} xName={xName} height={260} zeroBased source="Synthetic model output, Chemical Intelligence Atlas (fictional system)"
+                      <LineChart title={`${humanize(name)} — synthetic simulation output`} xName={xName} height={260} zeroBased source="Synthetic model output, Financial Services Intelligence Atlas (fictional system)"
                         series={[{ name: base ? "Current scenario" : humanize(name), slot: 0, data: result.time.map((t, i) => [t, cut(median)[i]] as [number, number | null]), band: band.p5 && band.p95 ? { low: cut(band.p5), high: cut(band.p95) } : undefined },
                           ...(base ? [{ name: "Scenario A", slot: 1, dashed: true, data: baseline!.time.map((t, i) => [t, (base.p50 ?? base.mean)[i]] as [number, number | null]) }] : [])]} />
                     </Card>
@@ -180,11 +180,11 @@ function NetworkSketch({ net }: { net: NonNullable<SimulationResult["network"]> 
   const layers = Array.from(new Set(net.nodes.map((n) => n.layer))).sort((a, b) => a - b);
   const pos = new Map<string, [number, number]>();
   for (const l of layers) { const ns = net.nodes.filter((n) => n.layer === l); ns.forEach((n, i) => pos.set(n.id, [60 + layers.indexOf(l) * (480 / Math.max(1, layers.length - 1)), 24 + (i + 0.5) * (212 / ns.length)])); }
-  const names = ["Suppliers", "Plants", "Hubs", "Customers"];
+  const names = net.layer_names ?? [];
   return (
     <Card>
-      <CardTitle sub="One randomly generated fictional network. Solid lines are baseline links; dashed teal lines are the redundant links added by the redundancy lever.">The fictional network <SyntheticBadge /></CardTitle>
-      <svg viewBox="0 0 600 270" role="img" aria-label={`Fictional supply network with ${net.nodes.length} nodes in ${layers.length} tiers and ${net.edges.length} links, of which ${net.edges.filter((e) => e.added).length} are added redundant links.`} className="w-full">
+      <CardTitle sub="One randomly generated fictional banking network. Each line is an interbank exposure between fictional banks, grouped by size.">The fictional network <SyntheticBadge /></CardTitle>
+      <svg viewBox="0 0 600 270" role="img" aria-label={`Fictional interbank network with ${net.nodes.length} nodes in ${layers.length} size groups and ${net.edges.length} exposures.`} className="w-full">
         {net.edges.map((e, i) => { const a = pos.get(e.source), b = pos.get(e.target); return a && b ? <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={e.added ? "var(--series-3)" : "var(--line)"} strokeWidth={e.added ? 1.6 : 1} strokeDasharray={e.added ? "4 3" : undefined} /> : null; })}
         {net.nodes.map((n) => { const p = pos.get(n.id)!; return <circle key={n.id} cx={p[0]} cy={p[1]} r="5" fill={`var(--series-${[1, 2, 7, 4][layers.indexOf(n.layer) % 4]})`} stroke="var(--surface)" strokeWidth="1.5"><title>{n.label}</title></circle>; })}
         {layers.map((l, i) => <text key={l} x={60 + i * (480 / Math.max(1, layers.length - 1))} y="262" textAnchor="middle" className="fill-[var(--muted)] text-[11px]">{names[i] ?? `Tier ${i + 1}`}</text>)}

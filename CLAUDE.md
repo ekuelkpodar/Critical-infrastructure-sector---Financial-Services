@@ -1,6 +1,6 @@
 # Working in this repository
 
-Chemical Intelligence Atlas: FastAPI + SQLAlchemy backend (uv workspace), Next.js frontend (pnpm workspace). Read `ARCHITECTURE.md` for the design and `IMPLEMENTATION_PLAN.md` for what is done, pending and blocked — keep that file current when you change scope.
+Financial Services Intelligence Atlas (Sector 09 of 16, Applied Insight): FastAPI + SQLAlchemy backend (uv workspace), Next.js frontend (pnpm workspace). Read `ARCHITECTURE.md` for the design and `IMPLEMENTATION_PLAN.md` for what is done, pending and blocked — keep that file current when you change scope.
 
 ## Commands
 
@@ -13,6 +13,7 @@ pnpm test:web                   # vitest
 pnpm test:e2e                   # playwright (reuses running servers; uses system Chrome locally)
 pnpm typecheck; uv run ruff check .
 uv run python scripts/generate_data_docs.py    # regenerate DATA_SOURCES.md / DATA_DICTIONARY.md
+uv run python scripts/export_schema.py         # regenerate database/schemas/schema.postgresql.sql
 ```
 
 ## Rules that are not negotiable
@@ -20,19 +21,19 @@ uv run python scripts/generate_data_docs.py    # regenerate DATA_SOURCES.md / DA
 These come from the product's purpose and are enforced in code and tests. Do not weaken them to make a feature easier.
 
 1. **Never invent a statistic.** Numbers enter only through an ingestion adapter or a manually transcribed, cited snapshot. If data is missing, the UI says so (`not_available`, an em dash) — never 0, never an estimate. No placeholder data to make a page look complete.
-2. **Every observation keeps its own period, source and dataset version.** New data is a new version; never update observations in place. Do not merge different programs (for example Economic Census and CBP) into one series.
-3. **State is the finest geography.** No facility-level rows, coordinates, addresses, inventories, layouts, network details or security posture of real sites or organisations — not in the database, API, graph, search index, exports or assistant. The loader and `sector_core.disclosure` enforce this; extend the tests in `tests/api` if you add a data path.
+2. **Every observation keeps its own period, source and dataset version.** New data is a new version; never update observations in place. Do not merge different programs (for example CBP and BLS CES employment) into one series.
+3. **State is the finest geography.** No institution-level rows, institution identifiers (FDIC certificate, RSSD, LEI), branch or data-centre locations, account or routing numbers, coordinates, network details or security posture of real organisations — not in the database, API, graph, search index, exports or assistant. The loader and `sector_core.disclosure` enforce this; extend the tests in `tests/api` if you add a data path.
 4. **Public output = `status == "published"` and a public classification.** Use `public_filter(...)` on every public query. Fresh ingests are `validated` and wait in the review queue; only an administrator publishes.
 5. **Private assessments stay private.** Owner-only access, never in search, graph, exports, collections, assistant context, analytics or the audit log detail.
-6. **Safety and security content is defensive and educational.** No synthesis routes, hazardous combinations, exploit or bypass methods, incident-causing procedures, or anything that ranks or targets real facilities. Simulations run on fictional systems and sensitivity analysis varies defensive levers only.
-7. **Regulatory claims carry a status and a verification date.** CFATS is recorded as lapsed (authority expired 28 July 2023); re-verify before changing any legal-status text. Summarise standards; do not reproduce them.
+6. **Safety and security content is defensive and educational.** No fraud or money-laundering methods, account-takeover or sanctions-evasion techniques, exploit or bypass methods, or anything that ranks or targets real institutions or infrastructure. Simulations run on fictional systems and sensitivity analysis varies defensive levers only.
+7. **Regulatory claims carry a status and a verification date.** For example, the FFIEC Cybersecurity Assessment Tool is recorded as retired (removed 31 August 2025), and the CFPB section 1033 rule as stayed pending reconsideration; re-verify before changing any legal-status text. Summarise standards; do not reproduce them.
 8. **No dead controls.** A button either works or is not rendered. Planned features are listed as planned.
 9. Secrets live in `.env` (git-ignored). The app must stay fully usable with no API keys.
 
 ## Conventions
 
 - Content is YAML under `data/seeds/content/`; the seed loader is idempotent and reports dangling references as warnings (the test suite requires zero).
-- API routes: `routers/public.py` (read-only, published data), `interactive.py` (simulations, assistant), `private.py` (auth, assessments, collections, admin). State-changing routes need the session cookie **and** the `X-CSRF-Token` header.
+- API routes: `routers/public.py` (read-only, published data), `interactive.py` (simulations, assistant), `private.py` (auth, assessments, collections, admin), `integrations.py` (the versioned platform contract, `docs/INTEGRATIONS.md`; additive changes only within a major version). State-changing routes need the session cookie **and** the `X-CSRF-Token` header.
 - Frontend: server components fetch through `src/lib/api.ts`; client components use `useApi` / `apiSend` from `src/lib/client.ts`. View state that should be shareable goes in the URL via `useUrlState`.
 - Charts go through `packages/visualizations` (`EChart` wrapper: theme-aware, table view, CSV/SVG/PNG export). Colours come from CSS variables in `apps/web/src/app/globals.css`; do not hard-code series colours. One y-axis per chart.
 - Missing values: `formatValue(null)` renders an em dash. Keep it that way.

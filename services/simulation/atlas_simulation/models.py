@@ -7,7 +7,6 @@ exposure limits, central clearing, intraday liquidity, failover capacity, staffi
 """
 from __future__ import annotations
 
-import math
 from typing import Any
 
 import networkx as nx
@@ -168,7 +167,8 @@ def interbank_contagion(p: ContagionParams, seed: int) -> dict[str, Any]:
         "time_label": "Size of the initial loss (multiple of the first bank's capital)",
         "series": {"share_of_other_banks_failing": _band(curve * 100)},
         "network": {
-            "nodes": [{"id": str(i), "label": d["label"], "layer": tiers[d["tier"]]} for i, d in g.nodes(data=True)],
+            "nodes": [{"id": str(i), "label": d["label"], "layer": d["tier"]} for i, d in g.nodes(data=True)],
+            "layer_names": tiers,
             "edges": [{"source": str(a), "target": str(b), "added": False} for a, b in g.edges()],
         },
         "summary": {

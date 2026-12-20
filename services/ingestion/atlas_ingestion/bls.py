@@ -13,7 +13,9 @@ SERIES = {
     "CES5552210001": ("employment", "naics:5221", "Depository credit intermediation", "employees", 1000),
     "CES5552300001": ("employment", "naics:523", "Securities, commodity contracts, and other financial investments and related activities", "employees", 1000),
     "CES5552400001": ("employment", "naics:524", "Insurance carriers and related activities", "employees", 1000),
-    "CES5552000003": ("average-hourly-earnings", "naics:52", "Finance and insurance", "USD per hour", 1),
+    # BLS publishes average hourly earnings for the Financial Activities supersector (NAICS 52 plus 53, real estate),
+    # not for NAICS 52 alone, so it is kept as its own entity and never presented as finance and insurance.
+    "CES5500000003": ("average-hourly-earnings", "bls:financial-activities", "Financial activities supersector (finance and insurance plus real estate)", "USD per hour", 1),
 }
 
 
@@ -35,7 +37,7 @@ def parse_bls(payload: dict) -> tuple[list[ObservationRecord], list[str]]:
             texts = [f.get("text", "") for f in d.get("footnotes", []) if f and f.get("text")]
             missing = raw in ("", "-")
             records.append(ObservationRecord(
-                metric=metric, entity_type="industry", entity_key=key, entity_label=label, region_code="US",
+                metric=metric, entity_type="industry" if key.startswith("naics:") else "series", entity_key=key, entity_label=label, region_code="US",
                 period=f"{d['year']}-{d['period'][1:]}", period_type="month", unit=unit,
                 value=None if missing else float(raw) * scale,
                 suppression_status="not_available" if missing else "none",

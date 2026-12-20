@@ -15,7 +15,8 @@ describe("formatValue", () => {
   });
   it("formats currency, percentages and large counts", () => {
     expect(formatValue(901_000_000_000, "USD")).toBe("$901 billion");
-    expect(formatValue(10.2, "percent")).toBe("+10.2%");
+    expect(formatValue(10.2, "percent")).toBe("10.2%");
+    expect(formatValue(10.2, "percent", { signed: true })).toBe("+10.2%");
     expect(formatValue(-1.7, "percent")).toBe("-1.7%");
     expect(formatValue(14961, "establishments")).toBe("14,961");
     expect(formatCompact(423_600_000)).toBe("423.6 million");
@@ -66,22 +67,22 @@ describe("chart helpers", () => {
 
 describe("navigation", () => {
   const modules = NAV.flatMap((g) => g.modules);
-  it("has seven groups and thirty-six modules with unique routes", () => {
-    expect(NAV).toHaveLength(7);
-    expect(modules).toHaveLength(36);
-    expect(new Set(modules.map((m) => m.href)).size).toBe(36);
+  it("has eight groups and forty modules with unique routes", () => {
+    expect(NAV).toHaveLength(8);
+    expect(modules).toHaveLength(40);
+    expect(new Set(modules.map((m) => m.href)).size).toBe(40);
   });
   it("links only to routes that exist (no dead navigation)", () => {
     const app = fileURLToPath(new URL("../app", import.meta.url));
     const routed = (href: string) => {
       if (existsSync(`${app}${href}/page.tsx`)) return true;
-      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/petrochemicals -> /segments/[slug]
+      const parent = href.slice(0, href.lastIndexOf("/"));            // e.g. /segments/capital-markets -> /segments/[slug]
       return ["[slug]", "[code]"].some((d) => existsSync(`${app}${parent}/${d}/page.tsx`));
     };
     for (const m of [...modules, ...EXTRA_LINKS]) expect(routed(m.href), m.href).toBe(true);
   });
   it("resolves detail pages to their module", () => {
-    expect(findModule("/chemicals/ammonia")?.module.href).toBe("/chemicals");
+    expect(findModule("/instruments/demand-deposit")?.module.href).toBe("/instruments");
     expect(findModule("/cyber-defense/network-segmentation")?.module.href).toBe("/cyber-defense");
     expect(findModule("/nope")).toBeNull();
   });

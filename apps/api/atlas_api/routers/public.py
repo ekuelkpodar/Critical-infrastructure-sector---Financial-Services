@@ -601,7 +601,7 @@ def supply_chain(db: Db) -> dict:
     strategies = [{"slug": g.slug, "name": g.name, "summary": g.summary, "details": g.details}
                   for g in db.scalars(select(m.GuidanceTopic).where(m.GuidanceTopic.category == "Flow resilience strategy", public_filter(m.GuidanceTopic)))]
     return {"nodes": nodes, "links": links, "strategies": strategies,
-            "note": "Categories of participants and infrastructure only, never named institutions. Link widths in diagrams are uniform: no quantities are implied. Confidence and evidence status are shown for each link.",
+            "note": "Categories of participants and infrastructure only, never named institutions. Confidence and evidence status are shown for each link.",
             "quantitative_status": "Link widths are uniform. Flow sizes from the Financial Accounts of the United States (Z.1) are not yet ingested."}
 
 

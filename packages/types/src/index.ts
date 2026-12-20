@@ -70,5 +70,5 @@ export interface SimulationResult {
   model: string; seed: number; params: Record<string, number>; synthetic: true; notice: string;
   time: number[]; time_label?: string; series: Record<string, Band>; summary: Record<string, unknown>;
   headline: { label: string; value: number | null; unit: string }; units: string;
-  network?: { nodes: { id: string; label: string; layer: number }[]; edges: { source: string; target: string; added: boolean }[] };
+  network?: { layer_names?: string[]; nodes: { id: string; label: string; layer: number }[]; edges: { source: string; target: string; added: boolean }[] };
 }
