@@ -1,0 +1,65 @@
+table: simulation_models
+items:
+  - slug: bank-run-liquidity
+    name: Bank run and liquidity buffers (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional bank may face a sudden loss of depositor confidence. Compare how liquid assets, deposit insurance coverage, pre-arranged contingency funding and crisis communication change the chance that it can meet every withdrawal.
+    details:
+      method: "Monte Carlo simulation of a daily liquidity balance. Each run draws whether a confidence shock happens, when, and how severe it is; uninsured deposits leave at a rate that decays over time, insured deposits are much stickier. Withdrawals are paid from liquid assets first, then from contingency funding after a collateral haircut."
+      assumptions:
+        - One fictional bank with deposits of 1,000 abstract units; no loans mature and no new deposits arrive during the horizon.
+        - Insured depositors withdraw at one twentieth of the rate of uninsured depositors once a shock starts.
+        - Faster withdrawal speed (for example through digital channels) concentrates outflows into fewer days.
+        - Rehearsed crisis communication damps the peak of the run by up to 40 percent.
+        - No prices, no real institutions; the parameters are illustrative, not calibrated to any bank.
+      outputs: ["Probability that every withdrawal is met", "Available liquidity with a 5th-95th percentile band", Withdrawals per day, Day of the first shortfall]
+      limitations: "Illustrative only. Real liquidity stress involves asset sales, market prices, supervisory action, central bank facilities and depositor behaviour that this model does not represent."
+    sources: [applied-insight-synthetic]
+    related: ["safeguard:liquidity-coverage-ratio", "safeguard:deposit-insurance", "safeguard:lender-of-last-resort", "guidance:contingency-funding-plans", "incident:svb-regional-bank-stress-2023", "course:simulation-lab-guide"]
+    last_verified: 2026-12-20
+  - slug: interbank-contagion
+    name: Interbank contagion and capital buffers (network science)
+    category: Network science
+    summary: A randomly generated network of fictional banks that lend to each other. One bank, drawn at random, suffers a loss; see how capital, exposure limits and central clearing change how far failures spread.
+    details:
+      method: "Default cascade on a random directed exposure network. When a bank fails, its shortfall is passed to its lenders in proportion to their exposure, after a recovery rate; a lender fails when its losses consume its capital. The initially failing bank is drawn at random in every trial."
+      assumptions:
+        - The network and bank sizes are generated from the seed and resemble no real banking system.
+        - Exposure limits cap the loss any one counterparty can impose, as a share of the lender's capital.
+        - Centrally cleared exposures are assumed fully protected by a fictional central counterparty that does not itself fail.
+        - The model never searches for, ranks or targets which bank to shock.
+      outputs: [Share of other banks failing versus the size of the initial loss, Network diagram by size tier, Probability of any contagion]
+      limitations: "Balance-sheet contagion only. Fire sales, funding runs, common exposures and the possibility of central counterparty stress are not modelled."
+    sources: [applied-insight-synthetic]
+    related: ["safeguard:risk-based-capital", "safeguard:central-clearing", "safeguard:margin-requirements", "institution:central-counterparty", "incident:global-financial-crisis-2008", "course:simulation-lab-guide"]
+    last_verified: 2026-12-20
+  - slug: settlement-liquidity
+    name: Intraday settlement liquidity (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of one fictional participant in a real-time gross settlement system. Payments queue when its balance runs short; a large counterparty stops sending for a few hours. Explore how opening balances, intraday credit, throughput discipline and liquidity-saving offsetting keep payments flowing.
+    details:
+      method: "System dynamics with two stocks (reserve balance and payment queue) integrated over an 18-hour settlement day with a fixed time step. Incoming payments add to the balance; queued payments settle when balance plus intraday credit allows, and a liquidity-saving mechanism offsets part of the queue against incoming payments."
+      assumptions:
+        - Deterministic; the rest of the system is represented by a single aggregate counterparty flow equal to the participant's own sending profile.
+        - Waiting to send pushes payments into the afternoon; throughput discipline flattens the profile.
+        - During the outage the share of incoming payments from the affected counterparty stops entirely.
+      outputs: [Queued payments over the day, Reserve balance, Share of payment value settled, Value left unsettled at close]
+      limitations: "A teaching model of liquidity recycling and gridlock. It does not represent the rules, hours or pricing of any real payment system."
+    sources: [applied-insight-synthetic]
+    related: ["technology:rtgs-system", "safeguard:settlement-finality", "dependency:central-bank-liquidity", "guidance:payment-system-contingency", "segment:payment-systems", "course:simulation-lab-guide"]
+    last_verified: 2026-12-20
+  - slug: processor-outage-recovery
+    name: Payment processor outage recovery (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: A fictional payment processor's primary site goes down and transaction batches pile up. Explore how failover capacity at a backup site, surge lanes and staff availability change how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): batches arrive at random and wait for a limited number of processing lanes; during the outage only failover lanes work; after it, staffing and surge lanes set capacity."
+      assumptions:
+        - Exponential inter-arrival and processing times; first-in, first-out processing.
+        - Failover capacity is available immediately when the primary site fails.
+        - Staff availability scales the number of lanes after the outage.
+      outputs: [Backlog over time, Average and 95th percentile wait, Hours until the backlog returns to normal]
+      limitations: "A queueing illustration; it does not represent any real processor's architecture, volumes or service levels."
+    sources: [applied-insight-synthetic]
+    related: ["institution:payment-processor", "control:recovery-planning", "guidance:business-continuity-planning", "guidance:impact-tolerances", "incident:crowdstrike-outage-2024", "course:simulation-lab-guide"]
+    last_verified: 2026-12-20

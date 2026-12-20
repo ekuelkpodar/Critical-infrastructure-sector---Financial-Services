@@ -1,0 +1,110 @@
+table: assessment_templates
+items:
+  - slug: financial-sector-maturity-v1
+    name: Financial services cyber and operational resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment across thirteen domains aligned to the six NIST CSF 2.0 functions plus financial-sector topics. It is a platform-specific learning tool - not a NIST certification, an examination, an audit or a regulatory compliance determination.
+    sources: [nist-csf-2, ffiec-it-handbook, cisa-cpg, nist-sp-800-61, applied-insight-editorial]
+    related: ["regulation:nist-csf-2", "regulation:ffiec-it-handbook", "regulation:interagency-tprm-guidance", "regulation:computer-security-incident-notification-rule", "guidance:operational-resilience-framework", "course:nist-csf-in-finance"]
+    last_verified: 2026-12-20
+    details:
+      disclaimer: "This maturity model is specific to the Financial Services Intelligence Atlas and is for education and internal discussion only. It is not an official NIST, CISA, FFIEC, banking agency, SEC, CFTC or state regulator assessment, is not a substitute for the FFIEC Cybersecurity Assessment Tool or any supervisory examination, does not certify anything and does not determine legal or regulatory compliance. Do not enter sensitive details such as system names, vulnerabilities, network addresses, customer data or account information: a level and a short non-sensitive note are all that is needed."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: governance
+          name: Governance (CSF Govern)
+          practices:
+            - {key: gov-1, text: "The board or a board committee oversees cybersecurity and operational resilience and receives regular, understandable reporting.", evidence: "Committee charter; board reporting packs and minutes"}
+            - {key: gov-2, text: "A senior executive is accountable for the information security program and has independence and resources.", evidence: "Named accountable executive; reporting line; budget approval"}
+            - {key: gov-3, text: "Cyber risk appetite is defined and connected to enterprise risk management.", evidence: "Approved risk appetite statement; risk register entries"}
+            - {key: gov-4, text: "Security policies are approved, reviewed on a schedule and mapped to applicable requirements.", evidence: "Current policy set with review dates; requirements mapping"}
+        - key: asset-risk
+          name: Asset and risk identification (CSF Identify)
+          practices:
+            - {key: ar-1, text: "An inventory of hardware, software, data, cloud services and external connections is maintained with owners.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: ar-2, text: "Data is classified, including customer nonpublic personal information and payment data.", evidence: "Classification scheme; data inventory"}
+            - {key: ar-3, text: "Cyber risk assessments are performed on a schedule and when significant changes occur.", evidence: "Risk assessment reports; change triggers"}
+            - {key: ar-4, text: "Vulnerabilities are identified, prioritized by risk and tracked to remediation within defined timeframes.", evidence: "Vulnerability management procedure; remediation metrics"}
+        - key: identity-access
+          name: Identity and access (CSF Protect)
+          practices:
+            - {key: ia-1, text: "Multifactor authentication protects remote access, privileged accounts, email and access to customer data.", evidence: "Access policy; configuration review record"}
+            - {key: ia-2, text: "Privileged accounts are inventoried, approved, monitored and reviewed.", evidence: "Privileged account list; review records"}
+            - {key: ia-3, text: "Access follows least privilege and is removed promptly when roles change or staff leave.", evidence: "Joiner-mover-leaver procedure; sample checks"}
+            - {key: ia-4, text: "Customer authentication is risk-based and resistant to account takeover.", evidence: "Customer authentication standard; risk assessment"}
+        - key: data-protection
+          name: Data protection and privacy (CSF Protect)
+          practices:
+            - {key: dp-1, text: "Sensitive data is encrypted in transit and at rest, with keys managed under defined procedures.", evidence: "Encryption standard; key management procedure"}
+            - {key: dp-2, text: "A written information security program safeguards customer information as required for the organisation's type.", evidence: "Approved program document; annual report to board"}
+            - {key: dp-3, text: "Data retention and disposal follow documented schedules.", evidence: "Retention schedule; disposal records"}
+            - {key: dp-4, text: "Privacy notices and data-sharing practices are reviewed against applicable obligations.", evidence: "Privacy review record; data-sharing inventory"}
+        - key: platform-security
+          name: Platform and network security (CSF Protect)
+          practices:
+            - {key: ps-1, text: "Networks are segmented so that critical systems such as payment and core systems are separated from general IT.", evidence: "Approved architecture description; rule review record"}
+            - {key: ps-2, text: "Secure configuration baselines exist for servers, endpoints, cloud services and network devices.", evidence: "Baseline documents; compliance scans"}
+            - {key: ps-3, text: "Patches are applied within risk-based timeframes, with exceptions approved.", evidence: "Patch procedure; exception register"}
+            - {key: ps-4, text: "Software changes, including vendor updates, follow tested change management with rollback plans.", evidence: "Change records; deployment and rollback procedures"}
+        - key: detection
+          name: Detection and monitoring (CSF Detect)
+          practices:
+            - {key: det-1, text: "Security-relevant logs from critical systems and cloud services are collected centrally and retained.", evidence: "Log source list; retention settings"}
+            - {key: det-2, text: "Alerts are triaged with defined severity and escalation paths around the clock where required.", evidence: "Triage procedure; on-call rota"}
+            - {key: det-3, text: "Threat intelligence, including sector sharing, informs detection priorities.", evidence: "Information sharing membership; intelligence-to-detection records"}
+            - {key: det-4, text: "Detection coverage is reviewed after incidents, exercises and significant changes.", evidence: "Review notes; tuning records"}
+        - key: fraud-payments
+          name: Fraud and payment security
+          practices:
+            - {key: fp-1, text: "Payment instructions and changes to payee details are verified through independent, out-of-band channels.", evidence: "Payment verification procedure; sample records"}
+            - {key: fp-2, text: "Transaction monitoring detects unusual payments and account activity, with defined response steps.", evidence: "Monitoring rules inventory; alert handling procedure"}
+            - {key: fp-3, text: "Connections to payment networks and messaging services meet the network operator's security requirements.", evidence: "Attestation or self-assessment records"}
+            - {key: fp-4, text: "Customers and staff receive guidance on recognizing scams such as business email compromise and impersonation.", evidence: "Customer education materials; staff training records"}
+        - key: incident-response
+          name: Incident response (CSF Respond)
+          practices:
+            - {key: ir-1, text: "A documented incident response plan names decision makers, roles and external contacts.", evidence: "Approved plan with roles and contacts"}
+            - {key: ir-2, text: "Incidents are classified by impact on customers, critical services, data and market obligations.", evidence: "Classification scheme"}
+            - {key: ir-3, text: "Customer, counterparty, media and internal communications are prepared in advance.", evidence: "Communications plan; templates"}
+            - {key: ir-4, text: "The plan is exercised at least annually, including cross-functional and sector exercises.", evidence: "Exercise reports and action tracking"}
+        - key: regulatory-notification
+          name: Regulatory incident notification
+          practices:
+            - {key: rn-1, text: "All applicable incident notification requirements and timelines are identified for each regulator and jurisdiction.", evidence: "Notification obligations register"}
+            - {key: rn-2, text: "Decision criteria and accountable staff for determining whether an incident is notifiable are documented.", evidence: "Notification decision procedure"}
+            - {key: rn-3, text: "Contracts require service providers to notify the organisation promptly of incidents that affect it.", evidence: "Contract clauses"}
+            - {key: rn-4, text: "Notification steps are practised in exercises and reviewed after real events.", evidence: "Exercise injects; post-incident review notes"}
+        - key: recovery
+          name: Recovery (CSF Recover)
+          practices:
+            - {key: rec-1, text: "Backups of critical systems and data are isolated or immutable and protected from compromise of production credentials.", evidence: "Backup scope list; storage description"}
+            - {key: rec-2, text: "Restoration of critical systems and data is tested on a schedule and results recorded.", evidence: "Restore test records"}
+            - {key: rec-3, text: "Recovery time and recovery point objectives are defined for critical services.", evidence: "Business impact analysis"}
+            - {key: rec-4, text: "Arrangements exist to preserve and restore critical customer account data if primary and backup systems fail.", evidence: "Data vaulting or equivalent arrangement description; test record"}
+        - key: operational-resilience
+          name: Operational resilience
+          practices:
+            - {key: or-1, text: "Important business services are identified and mapped to the people, processes, technology, facilities and third parties that support them.", evidence: "Service maps; dependency records"}
+            - {key: or-2, text: "Impact tolerances or maximum tolerable disruption are set for important business services.", evidence: "Approved tolerances"}
+            - {key: or-3, text: "Severe but plausible scenarios, including cyber and regional disasters, are used to test the ability to stay within tolerances.", evidence: "Scenario test reports"}
+            - {key: or-4, text: "Contingency funding and manual workarounds are planned for disruptions to critical services.", evidence: "Contingency funding plan; workaround procedures"}
+        - key: third-party
+          name: Third-party risk management
+          practices:
+            - {key: tp-1, text: "Third parties are inventoried and risk-tiered by criticality and access to systems or data.", evidence: "Third-party register with risk tier"}
+            - {key: tp-2, text: "Due diligence and ongoing monitoring cover security, resilience and financial condition across the relationship lifecycle.", evidence: "Due diligence files; monitoring records"}
+            - {key: tp-3, text: "Contracts address security expectations, audit rights, incident notification, subcontractors and exit.", evidence: "Contract clauses"}
+            - {key: tp-4, text: "Concentration and fourth-party dependencies for critical services are identified with contingency options.", evidence: "Concentration review; contingency notes"}
+        - key: workforce
+          name: Workforce preparedness
+          practices:
+            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Staff with payment, privileged or customer-facing roles receive targeted training on fraud and impersonation.", evidence: "Targeted curriculum; completion records"}
+            - {key: wf-3, text: "Staff know how to report suspicious activity and are encouraged to do so without blame.", evidence: "Reporting channel; reporting statistics"}
+            - {key: wf-4, text: "Critical roles have trained deputies and documented succession arrangements.", evidence: "Succession and cross-training records"}

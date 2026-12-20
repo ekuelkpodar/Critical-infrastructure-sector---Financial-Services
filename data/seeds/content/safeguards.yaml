@@ -1,0 +1,425 @@
+table: prudential_safeguards
+# Financial-stability safeguards: the financial sector's equivalent of process safety layers. They
+# keep losses at one institution or market from becoming a crisis for the whole system. Educational
+# only: this content does not replace supervisory guidance, the official rule text or qualified
+# risk, legal and compliance professionals. Numeric thresholds are given only where an official
+# source states them; most calibrations change over time and must be checked in the current rules.
+sources:
+  - {slug: bcbs-lcr, name: "Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools", publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/publ/bcbs238.htm", license: BIS terms of use, access_method: manual}
+  - {slug: bcbs-nsfr, name: "Basel III: the net stable funding ratio", publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/bcbs/publ/d295.htm", license: BIS terms of use, access_method: manual}
+  - {slug: bcbs-leverage, name: "Basel III leverage ratio framework and disclosure requirements", publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/publ/bcbs270.htm", license: BIS terms of use, access_method: manual}
+  - {slug: frb-capital-fact-sheet-2026, name: "Fact Sheet on Draft Final Rules to Modernize the Regulatory Capital Framework (10 Dec 2026)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/aboutthefed/boardmeetings/files/fact-sheet-20261210.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: bcbs-basel3, name: Basel III international regulatory framework for banks, publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/bcbs/basel3.htm", license: BIS terms of use, access_method: manual}
+  - {slug: fr-eslr-2025, name: "Regulatory Capital Rule: Modifications to the Enhanced Supplementary Leverage Ratio Standards (final rule, 1 Dec 2025)", publisher: Federal Register / OCC, Federal Reserve Board, FDIC, url: "https://www.federalregister.gov/d/2025-21626", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-stress-tests, name: Stress Tests and Capital Planning, publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/supervisionreg/stress-tests-capital-planning.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-stress-test-transparency-2026, name: "Enhanced Transparency and Public Accountability of the Supervisory Stress Test Models and Scenarios (final rule, 2 Oct 2026)", publisher: Federal Register / Board of Governors of the Federal Reserve System, url: "https://www.federalregister.gov/d/2026-20247", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-discount-window, name: The Federal Reserve Discount Window, publisher: Federal Reserve Banks, url: "https://www.frbdiscountwindow.org/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-resolution-plans, name: Resolution Plans, publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/supervisionreg/resolution-plans.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsb-key-attributes, name: Key Attributes of Effective Resolution Regimes for Financial Institutions, publisher: Financial Stability Board, url: "https://www.fsb.org/work-of-the-fsb/market-and-institutional-resilience/post-2008-financial-crisis-reforms/effective-resolution-regimes-and-policies/key-attributes-of-effective-resolution-regimes-for-financial-institutions/", license: FSB terms of use, access_method: manual}
+  - {slug: ncua-share-insurance, name: Share Insurance Coverage, publisher: National Credit Union Administration, url: "https://www.ncua.gov/consumers/share-insurance-coverage", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sipc-what-protects, name: What SIPC Protects, publisher: Securities Investor Protection Corporation, url: "https://www.sipc.org/for-investors/what-sipc-protects", license: SIPC terms of use, access_method: manual}
+  - {slug: investor-gov-circuit-breakers, name: Stock market circuit breakers, publisher: U.S. Securities and Exchange Commission (Investor.gov), url: "https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-market-circuit-breakers", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: luld-plan, name: Limit Up-Limit Down Plan, publisher: LULD Plan Participants, url: "https://www.luldplan.com/", license: Plan website terms of use, access_method: manual}
+  - {slug: fr-t-plus-one-2023, name: "Shortening the Securities Transaction Settlement Cycle (final rule, 6 Mar 2023)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/d/2023-03566", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-cftc-uncleared-margin-2026, name: "Margin Requirements for Uncleared Swaps for Swap Dealers and Major Swap Participants (final rule, 17 Jul 2026)", publisher: Federal Register / Commodity Futures Trading Commission, url: "https://www.federalregister.gov/d/2026-14509", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ncigf, name: National Conference of Insurance Guaranty Funds, publisher: NCIGF, url: "https://www.ncigf.org/", license: NCIGF terms of use, access_method: manual}
+  - {slug: nolhga, name: National Organization of Life and Health Insurance Guaranty Associations, publisher: NOLHGA, url: "https://www.nolhga.com/", license: NOLHGA terms of use, access_method: manual}
+items:
+  # ---------------------------------------------------------------- bank capital
+  - slug: risk-based-capital
+    name: Risk-based capital requirements
+    category: Capital
+    summary: Rules that require banks to fund themselves partly with their owners' money (capital) in proportion to how risky their assets are, so that losses fall first on shareholders rather than depositors or taxpayers.
+    details:
+      what_it_is: Capital is the cushion of equity and certain loss-absorbing instruments that sits between a bank's assets and its debts. Risk-based requirements measure capital against risk-weighted assets, where riskier exposures such as unsecured loans count more heavily than safer ones such as government securities. Requirements are expressed as minimum ratios plus buffers, and are based on the Basel Committee's standards as adopted by national regulators.
+      why_it_matters: A bank funded almost entirely with borrowed money can be wiped out by a small fall in asset values. Adequate capital lets a bank absorb unexpected losses, keep lending through a downturn and maintain the confidence of depositors and counterparties. Thin, low-quality capital was a central weakness exposed in the 2008 crisis.
+      key_elements:
+        - High-quality common equity as the core of required capital
+        - Risk weights for credit, market and operational risk
+        - Capital conservation and other buffers that restrict payouts when drawn down
+        - Additional surcharges for the largest, most systemically important banks
+        - Prompt corrective action that escalates supervisory responses as capital falls
+        - Public disclosure so markets can judge capital strength
+      common_pitfalls:
+        - Relying on internal models that understate risk or vary widely between banks
+        - Treating the regulatory minimum as a target rather than a floor
+        - Overlooking risks not well captured by risk weights, such as interest rate risk on securities held to maturity
+        - Counting instruments as capital that cannot absorb losses when needed
+      related_requirements:
+        - Basel III capital framework (Basel Committee)
+        - U.S. capital rules (12 CFR Part 3 for the OCC, Part 217 for the Federal Reserve, Part 324 for the FDIC)
+        - U.S. final rules implementing remaining Basel III components approved December 2026, effective 1 January 2028
+    sources: [bcbs-basel3, frb-supervision, frb-capital-fact-sheet-2026]
+    related: ["REGULATED_BY regulation:basel-iii", "safeguard:leverage-ratio", "safeguard:stress-testing", "safeguard:countercyclical-capital-buffer", "org:bcbs", "institution:large-banking-organization", "incident:global-financial-crisis-2008", "course:banking-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: leverage-ratio
+    name: Leverage ratio
+    category: Capital
+    summary: A simple backstop that compares a bank's capital with its total exposures without adjusting for risk, so that a bank cannot pile up large amounts of seemingly safe assets on very little capital.
+    details:
+      what_it_is: The leverage ratio divides tier 1 capital by a measure of total exposure that includes on-balance-sheet assets and some off-balance-sheet items. U.S. banks are subject to a tier 1 leverage ratio, and large banking organizations also face a supplementary leverage ratio, with an enhanced version for U.S. global systemically important banks.
+      why_it_matters: Risk weights can be wrong. Before 2008, some banks reported strong risk-based ratios while being highly leveraged. A non-risk-based measure limits overall balance sheet growth and guards against model error. If calibrated too tightly, however, it can discourage low-risk activities such as holding Treasury securities or intermediating in repo markets.
+      key_elements:
+        - Tier 1 capital as the numerator
+        - Total exposure including derivatives and off-balance-sheet commitments
+        - Supplementary and enhanced supplementary ratios for the largest firms
+        - Simpler community bank leverage ratio framework available to qualifying smaller banks
+      common_pitfalls:
+        - Treating it as the binding constraint for business decisions in ways that crowd out low-risk activities
+        - Window dressing exposures around reporting dates
+        - Ignoring how the ratio interacts with Treasury market intermediation in stress
+      related_requirements:
+        - Basel III leverage ratio framework
+        - U.S. supplementary leverage ratio; enhanced standards for U.S. GSIBs modified by a final rule published 1 December 2025 and effective 1 April 2026
+    sources: [bcbs-leverage, fr-eslr-2025, frb-supervision]
+    related: ["REGULATED_BY regulation:basel-iii", "safeguard:risk-based-capital", "institution:large-banking-organization", "incident:treasury-market-stress-2020", "incident:ltcm-1998"]
+    last_verified: 2026-12-20
+
+  - slug: countercyclical-capital-buffer
+    name: Countercyclical capital buffer
+    category: Capital
+    summary: An extra layer of capital that regulators can switch on when credit is growing rapidly and risks are building, and release in a downturn so banks can keep lending.
+    details:
+      what_it_is: A macroprudential tool introduced in Basel III. Authorities set the buffer within a range based on their assessment of system-wide credit conditions, and banks must hold additional common equity accordingly. In the United States the buffer applies to the largest banking organizations and is set by the Federal Reserve in consultation with the other agencies.
+      why_it_matters: Credit booms tend to end in busts that hit all banks at once. Building capital in good times and releasing it in bad times reduces the tendency of banks to cut lending simultaneously, which can deepen a recession.
+      key_elements:
+        - A published framework describing indicators the authority considers
+        - Advance notice before increases take effect
+        - Ability to release quickly in stress
+        - Reciprocity for exposures in other jurisdictions
+      common_pitfalls:
+        - Waiting too long to activate it because building risks are hard to see
+        - Banks treating released capital as permanently available rather than for lending through stress
+        - Overlooking risks that build outside the banking system
+      related_requirements:
+        - Basel III capital buffers
+        - Federal Reserve countercyclical capital buffer framework and periodic reviews of the U.S. setting
+    sources: [bcbs-basel3, frb-financial-stability-report, frb-supervision]
+    related: ["REGULATED_BY regulation:basel-iii", "safeguard:risk-based-capital", "safeguard:stress-testing", "org:federal-reserve-board", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- liquidity
+  - slug: liquidity-coverage-ratio
+    name: Liquidity coverage ratio (LCR)
+    category: Liquidity
+    summary: A requirement that large banks hold enough high-quality liquid assets, such as cash and government securities, to cover expected cash outflows during a 30-day period of severe stress.
+    details:
+      what_it_is: The LCR compares a stock of high-quality liquid assets with total net cash outflows projected over 30 calendar days under a stress scenario defined by regulators, including deposit run-off and loss of wholesale funding. Assets are categorized by quality, with haircuts and caps on less liquid categories.
+      why_it_matters: Solvent banks can still fail if they cannot pay depositors and creditors on time. A buffer of assets that can be sold or pledged quickly buys time for management and authorities to respond. The 2023 regional bank failures showed that deposit outflows can now happen far faster than many assumptions anticipated.
+      key_elements:
+        - Definition and categorization of high-quality liquid assets
+        - Prescribed outflow and inflow rates by funding type
+        - Operational readiness to monetize assets, including pre-positioned collateral
+        - Regular reporting and disclosure
+      common_pitfalls:
+        - Holding assets that qualify on paper but cannot be monetized quickly without large losses
+        - Underestimating outflow speed from uninsured or concentrated deposits
+        - Testing access to central bank facilities too rarely
+      related_requirements:
+        - Basel III liquidity coverage ratio
+        - U.S. LCR rule for large banking organizations, tailored by category
+        - Interagency guidance on funding and liquidity risk management and contingency funding plans
+    sources: [bcbs-lcr, frb-supervision]
+    related: ["REGULATED_BY regulation:basel-iii", "safeguard:net-stable-funding-ratio", "safeguard:lender-of-last-resort", "guidance:contingency-funding-plans", "incident:svb-regional-bank-stress-2023", "dependency:central-bank-liquidity", "dependency:collateral"]
+    last_verified: 2026-12-20
+
+  - slug: net-stable-funding-ratio
+    name: Net stable funding ratio (NSFR)
+    category: Liquidity
+    summary: A requirement that large banks fund their longer-term assets with sufficiently stable sources, such as capital, long-term debt and sticky deposits, over a one-year horizon.
+    details:
+      what_it_is: The NSFR compares available stable funding, weighted by how reliable each funding source is likely to be, with required stable funding, weighted by how liquid and long-dated each asset is. It complements the 30-day LCR by addressing structural mismatches between assets and liabilities.
+      why_it_matters: Banks naturally borrow short and lend long. Excessive reliance on short-term wholesale funding to finance illiquid assets left many firms exposed when funding markets froze in 2007-2008. A stable funding structure reduces the chance of a fire sale when markets turn.
+      key_elements:
+        - Weighting of funding sources by stability
+        - Weighting of assets and commitments by liquidity and maturity
+        - Treatment of derivatives exposures
+        - Regular monitoring and reporting
+      common_pitfalls:
+        - Assuming deposits will remain stable without testing customer behavior
+        - Managing to the ratio while concentrations in funding sources grow
+        - Overlooking off-balance-sheet commitments that draw on funding in stress
+      related_requirements:
+        - Basel III net stable funding ratio
+        - U.S. NSFR rule for large banking organizations, tailored by category
+    sources: [bcbs-nsfr, frb-supervision]
+    related: ["REGULATED_BY regulation:basel-iii", "safeguard:liquidity-coverage-ratio", "incident:global-financial-crisis-2008", "instrument:repurchase-agreement", "instrument:commercial-paper"]
+    last_verified: 2026-12-20
+
+  - slug: lender-of-last-resort
+    name: Lender of last resort
+    category: Liquidity
+    summary: The central bank's role in lending to sound institutions against good collateral when private funding dries up, so that temporary liquidity shortages do not force otherwise healthy firms to fail.
+    details:
+      what_it_is: In the United States, the Federal Reserve lends to depository institutions through the discount window, including primary, secondary and seasonal credit, and can establish broad-based emergency facilities under section 13(3) of the Federal Reserve Act in unusual and exigent circumstances, subject to limits added by the Dodd-Frank Act. Borrowing is collateralized.
+      why_it_matters: Banks hold illiquid loans funded by deposits that can be withdrawn at any time. A credible backstop reduces the incentive for panicked withdrawals and fire sales. To work in a crisis, institutions must be operationally ready to borrow before they need to.
+      key_elements:
+        - Collateralized lending against a wide range of eligible assets
+        - Pricing and terms set to support sound institutions, not to rescue insolvent ones
+        - Pre-positioning of collateral and tested borrowing procedures
+        - Emergency facilities subject to statutory approvals and transparency
+      common_pitfalls:
+        - Stigma that discourages banks from borrowing until it is too late
+        - Collateral not pledged or legal documentation not in place in advance
+        - Staff unfamiliar with borrowing procedures because they are never tested
+      related_requirements:
+        - Federal Reserve Regulation A (extensions of credit by Federal Reserve Banks)
+        - Federal Reserve Act section 13(3) as amended by the Dodd-Frank Act
+        - Interagency expectations that contingency funding plans address discount window readiness
+    sources: [frb-discount-window, frb-supervision]
+    related: ["org:federal-reserve-banks", "org:federal-reserve-board", "dependency:central-bank-liquidity", "dependency:collateral", "guidance:contingency-funding-plans", "safeguard:liquidity-coverage-ratio", "incident:svb-regional-bank-stress-2023", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- supervision and resolution
+  - slug: stress-testing
+    name: Supervisory and company-run stress testing
+    category: Supervision
+    summary: Exercises that estimate how a bank's capital and liquidity would hold up under severe but plausible scenarios, such as a deep recession or market shock, and use the results to set capital needs and plans.
+    details:
+      what_it_is: The Federal Reserve runs annual supervisory stress tests for large banking organizations using hypothetical macroeconomic and market scenarios, and the results inform each firm's stress capital buffer. Firms also run their own stress tests and capital planning. Insurers and financial market utilities run their own forms of stress and scenario testing.
+      why_it_matters: Ordinary metrics reflect today's conditions. Stress tests ask what happens if conditions change sharply, revealing concentrations and vulnerabilities that would otherwise stay hidden. Public results also helped restore confidence in U.S. banks after 2009.
+      key_elements:
+        - Severe but plausible scenarios, including market and counterparty shocks for trading firms
+        - Projections of losses, revenues and capital over a multi-quarter horizon
+        - Link between results and capital buffers and distributions
+        - Governance of models and data used
+        - Public disclosure of results
+      common_pitfalls:
+        - Scenarios that do not include the risks that actually materialize, such as rapid interest rate increases
+        - Treating the exercise as a compliance event rather than a management tool
+        - Model and data weaknesses that understate losses
+      related_requirements:
+        - Dodd-Frank Act stress testing requirements and the Federal Reserve's capital plan rule
+        - Federal Reserve final rule on transparency of stress test models and scenarios (published 2 October 2026, effective 2 November 2026)
+        - Federal Reserve modifications to the capital plan rule and stress capital buffer (published 2 October 2026)
+    sources: [frb-stress-tests, fr-stress-test-transparency-2026, frb-supervision]
+    related: ["REGULATED_BY regulation:dodd-frank-act", "safeguard:risk-based-capital", "safeguard:countercyclical-capital-buffer", "org:federal-reserve-board", "incident:global-financial-crisis-2008", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  - slug: resolution-planning
+    name: Resolution planning and orderly resolution
+    category: Supervision
+    summary: Advance planning, by large firms and by the authorities, for how a failing financial institution can be wound down or restructured without disrupting the wider system or requiring a taxpayer bailout.
+    details:
+      what_it_is: Large bank holding companies and designated nonbank companies must submit resolution plans ("living wills") to the Federal Reserve and FDIC describing how they could be resolved under bankruptcy. The FDIC also requires plans from large insured depository institutions and resolves failed insured banks. Title II of the Dodd-Frank Act provides an orderly liquidation authority for cases where bankruptcy would threaten financial stability.
+      why_it_matters: When a large firm's failure is assumed to be unmanageable, markets expect rescues, which encourages excessive risk-taking. Credible resolution plans, loss-absorbing debt and operational continuity arrangements make it possible to let firms fail while keeping critical services running.
+      key_elements:
+        - Identification of critical operations and core business lines
+        - Loss-absorbing capacity such as long-term debt that can be converted or written down
+        - Continuity of shared services, technology and access to financial market utilities in resolution
+        - Liquidity and capital positioning to support a resolution strategy
+        - Cross-border cooperation among authorities
+      common_pitfalls:
+        - Plans that assume information systems and staff will remain available without arrangements to ensure it
+        - Underestimating the time needed to sell or transfer business lines
+        - Loss of access to payment, clearing and settlement services during resolution
+      related_requirements:
+        - Dodd-Frank Act section 165(d) resolution plans (12 CFR Part 243 and Part 381)
+        - FDIC insured depository institution resolution plan rule
+        - FSB Key Attributes of Effective Resolution Regimes for Financial Institutions
+    sources: [frb-resolution-plans, fsb-key-attributes, fdic-failed-banks]
+    related: ["REGULATED_BY regulation:dodd-frank-act", "org:fdic", "org:federal-reserve-board", "org:fsb", "safeguard:deposit-insurance", "institution:large-banking-organization", "guidance:important-business-services", "incident:svb-regional-bank-stress-2023"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- depositor and investor protection
+  - slug: deposit-insurance
+    name: Deposit and share insurance
+    category: Depositor protection
+    summary: Government-backed insurance that protects bank deposits and credit union shares up to a set limit if the institution fails, which reduces the incentive for depositors to run.
+    details:
+      what_it_is: The FDIC insures deposits at insured banks and savings associations, and the National Credit Union Share Insurance Fund, administered by NCUA, insures shares at federally insured credit unions. The standard maximum is $250,000 per depositor, per insured institution, for each account ownership category. The insurance funds are financed by premiums on institutions and backed by the full faith and credit of the United States.
+      why_it_matters: Bank runs happen when depositors fear they will not get their money back. Insurance gives most households and small businesses certainty, which stabilizes funding. Deposits above the limit, often held by businesses, remain at risk and can leave quickly, as the 2023 regional bank failures showed.
+      key_elements:
+        - Coverage limit per depositor, per institution, per ownership category
+        - Risk-based premiums paid by insured institutions
+        - Prompt payout or transfer of insured deposits to another institution after failure
+        - Accurate deposit records so coverage can be determined quickly
+        - Clear public information about what is and is not covered
+      common_pitfalls:
+        - Customers assuming non-deposit products such as stocks, mutual funds or crypto assets are insured
+        - Institutions with high shares of uninsured deposits underestimating run risk
+        - Incomplete deposit data that slows payouts after failure
+        - Confusing insurance on reserves held at a bank with insurance for holders of products built on them
+      related_requirements:
+        - Federal Deposit Insurance Act and FDIC regulations (12 CFR Part 330)
+        - Federal Credit Union Act and NCUA share insurance rules (12 CFR Part 745)
+        - FDIC GENIUS Act final rule stating that reserve deposits backing payment stablecoins are not insured to stablecoin holders on a pass-through basis
+    sources: [fdic-deposit-insurance, ncua-share-insurance]
+    related: ["org:fdic", "org:ncua", "segment:depository-institutions", "segment:credit-unions", "instrument:demand-deposit", "instrument:savings-deposit", "instrument:certificate-of-deposit", "regulation:genius-act", "incident:svb-regional-bank-stress-2023"]
+    last_verified: 2026-12-20
+
+  - slug: customer-asset-protection
+    name: Customer asset protection at brokers and futures firms
+    category: Investor protection
+    summary: Rules that require broker-dealers and futures firms to keep customers' securities and funds separate from the firm's own, so customers can get their assets back if the firm fails.
+    details:
+      what_it_is: SEC rules require broker-dealers to maintain minimum net capital and to segregate customer securities and cash, including through reserve accounts. The Securities Investor Protection Corporation (SIPC) protects customers of failed member broker-dealers when assets are missing, up to $500,000 including a $250,000 limit for cash; it does not protect against market losses. CFTC rules require futures commission merchants to segregate customer funds.
+      why_it_matters: Investors entrust large amounts of assets to intermediaries. If a firm uses customer property to fund its own activities and then fails, customers can face losses and markets lose confidence. Segregation and capital rules make orderly return of customer property possible.
+      key_elements:
+        - Segregation of customer funds and securities from firm assets
+        - Regular reserve computations and possession or control requirements
+        - Net capital requirements and early warning notices
+        - Independent audits and regulatory reporting
+        - SIPC liquidation proceedings for failed member firms
+      common_pitfalls:
+        - Commingling of customer and firm assets during operational stress
+        - Weak reconciliation between internal records and custodians
+        - Customers misunderstanding SIPC as protection against investment losses
+      related_requirements:
+        - SEC Rule 15c3-3 (customer protection) and Rule 15c3-1 (net capital)
+        - Securities Investor Protection Act
+        - CFTC customer funds segregation requirements for futures commission merchants
+    sources: [sipc-what-protects, sec, cftc]
+    related: ["org:sec", "org:finra", "org:cftc", "institution:broker-dealer", "segment:capital-markets", "class:equities", "course:capital-markets-fundamentals"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- market infrastructure safeguards
+  - slug: central-clearing
+    name: Central clearing through central counterparties
+    category: Market infrastructure
+    summary: Placing a central counterparty between buyers and sellers so that each trader faces one well-capitalized, closely supervised entity rather than a web of bilateral exposures to each other.
+    details:
+      what_it_is: A central counterparty (CCP) becomes the buyer to every seller and the seller to every buyer for the trades it clears. It manages risk through membership standards, margin, a default fund, loss allocation rules and default management procedures. After 2008, G20 countries committed to clearing standardized over-the-counter derivatives centrally, implemented in the United States through Title VII of the Dodd-Frank Act; the SEC has also adopted a rule expanding central clearing of U.S. Treasury cash and repo transactions with phased compliance dates.
+      why_it_matters: Central clearing reduces counterparty risk through netting and margin and makes exposures visible to regulators. It also concentrates risk in the CCP itself, which is why CCPs are subject to heightened standards and many are designated as systemically important.
+      key_elements:
+        - Membership criteria and ongoing monitoring of clearing members
+        - Initial and variation margin collected on a regular schedule
+        - Prefunded default resources and loss allocation waterfall
+        - Tested default management and porting procedures
+        - Recovery and orderly wind-down plans
+      common_pitfalls:
+        - Procyclical margin increases that drain liquidity in stress
+        - Concentration of members and exposures across several CCPs
+        - Operational dependence on a few technology and settlement providers
+      related_requirements:
+        - Dodd-Frank Act Titles VII and VIII
+        - CPMI-IOSCO Principles for Financial Market Infrastructures
+        - SEC covered clearing agency standards and Treasury clearing rule (check current compliance dates)
+    sources: [cpmi-iosco-pfmi, frb-fmu, sec, cftc]
+    related: ["REGULATED_BY regulation:pfmi", "REGULATED_BY regulation:fsoc-fmu-designation", "institution:central-counterparty", "org:ficc", "org:nscc", "org:cme-group", "org:ice-clear-credit", "org:options-clearing-corporation", "safeguard:margin-requirements", "instrument:interest-rate-swap", "incident:archegos-2021", "course:financial-market-infrastructure"]
+    last_verified: 2026-12-20
+
+  - slug: margin-requirements
+    name: Margin requirements
+    category: Market infrastructure
+    summary: Collateral that traders must post to cover potential losses on their positions, so that a default by one party does not leave others with unpaid losses.
+    details:
+      what_it_is: Initial margin covers potential future losses if a counterparty defaults; variation margin settles daily changes in value. Margin applies to cleared trades at CCPs, to uncleared swaps between large dealers under internationally agreed standards, and to securities credit extended by brokers under Federal Reserve Regulation T and FINRA rules.
+      why_it_matters: Leverage built through derivatives and margin loans can grow quickly and invisibly. Well-calibrated margin limits leverage, reduces contagion and was a central lesson from failures such as LTCM and Archegos, where exposures to one client were spread across several dealers.
+      key_elements:
+        - Risk-based initial margin models validated and back-tested
+        - Daily or more frequent variation margin exchange
+        - Eligible collateral lists with haircuts
+        - Segregation of initial margin
+        - Monitoring of client concentrations across counterparties
+      common_pitfalls:
+        - Margin models that underreact in calm periods and overreact in stress
+        - Insufficient visibility into a client's positions at other firms
+        - Liquidity strain when large margin calls arrive at once
+      related_requirements:
+        - BCBS-IOSCO margin requirements for non-centrally cleared derivatives
+        - CFTC and prudential regulator uncleared swap margin rules (CFTC amendments published 17 July 2026)
+        - Federal Reserve Regulation T and FINRA Rule 4210
+    sources: [bcbs, fr-cftc-uncleared-margin-2026, finra]
+    related: ["safeguard:central-clearing", "instrument:futures-contract", "instrument:options-contract", "instrument:credit-default-swap", "dependency:collateral", "incident:archegos-2021", "incident:ltcm-1998", "incident:treasury-market-stress-2020"]
+    last_verified: 2026-12-20
+
+  - slug: market-circuit-breakers
+    name: Market circuit breakers and volatility controls
+    category: Market infrastructure
+    summary: Automatic pauses in trading when prices move too far, too fast, giving participants time to absorb information and restore orderly markets.
+    details:
+      what_it_is: U.S. equity markets use market-wide circuit breakers that halt trading across all exchanges if the S&P 500 index falls by set percentages from the prior close; the SEC's Investor.gov describes three thresholds of 7 percent (Level 1), 13 percent (Level 2) and 20 percent (Level 3). The Limit Up-Limit Down plan pauses trading in individual stocks that move outside price bands. Futures exchanges use their own price limits and velocity logic.
+      why_it_matters: Fast, automated markets can spiral when liquidity disappears, as in the 2010 flash crash. Pauses interrupt feedback loops, allow erroneous orders to be cancelled and let market makers return. They were triggered several times during the March 2020 market turmoil.
+      key_elements:
+        - Market-wide halts tied to a broad index
+        - Single-stock price bands and trading pauses
+        - Clearly erroneous trade rules
+        - Coordination across exchanges and with futures markets
+        - Exchange and broker pre-trade risk controls
+      common_pitfalls:
+        - Inconsistent rules across related markets
+        - Halts that shift selling pressure to other venues or times
+        - Firms without tested procedures for resuming trading after a halt
+      related_requirements:
+        - Exchange rules for market-wide circuit breakers approved by the SEC
+        - Plan to Address Extraordinary Market Volatility (Limit Up-Limit Down)
+        - SEC Market Access Rule (Rule 15c3-5) pre-trade risk controls
+    sources: [investor-gov-circuit-breakers, luld-plan, sec]
+    related: ["org:sec", "org:nyse", "org:nasdaq", "org:cboe-global-markets", "institution:securities-exchange", "technology:matching-engine", "incident:flash-crash-2010", "incident:knight-capital-2012", "guidance:market-wide-disruption-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: settlement-finality
+    name: Settlement finality and shorter settlement cycles
+    category: Market infrastructure
+    summary: Legal and operational certainty that once a payment or securities transfer is settled it cannot be reversed, and keeping the time between trade and settlement short to limit exposure.
+    details:
+      what_it_is: Final settlement is the irrevocable and unconditional transfer of an asset or financial instrument. Real-time gross settlement systems such as Fedwire Funds provide finality on each transfer, while delivery-versus-payment links securities delivery to payment. In the United States, the standard securities settlement cycle moved to one business day after trade (T+1) under an SEC rule adopted in 2023, with compliance on 28 May 2024.
+      why_it_matters: Until settlement is final, each party is exposed to the other's failure. Uncertainty about whether transfers will be unwound can freeze markets during a default. Shorter cycles reduce the amount of exposure outstanding at any time but demand faster operations.
+      key_elements:
+        - Legal basis for finality, including protection from insolvency challenges
+        - Settlement in central bank money where practical
+        - Delivery versus payment and payment versus payment mechanisms
+        - Clearly defined finality points in system rules
+        - Operational capacity to process same-day affirmations and settlement
+      common_pitfalls:
+        - Ambiguity about the moment of finality across linked systems or jurisdictions
+        - Manual processes that cannot keep pace with shorter cycles
+        - Foreign exchange settlement risk where currencies settle at different times
+      related_requirements:
+        - CPMI-IOSCO PFMI principles on settlement finality, money settlement and exchange-of-value systems
+        - Federal Reserve Regulation J (Fedwire Funds)
+        - SEC Rule 15c6-1 as amended for T+1
+    sources: [cpmi-iosco-pfmi, fr-t-plus-one-2023, frb-fedwire-funds]
+    related: ["REGULATED_BY regulation:pfmi", "technology:rtgs-system", "technology:securities-settlement-system", "org:dtc", "org:cls-bank", "instrument:wire-transfer", "instrument:fx-forward-swap", "course:how-payments-work"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- insurance
+  - slug: insurance-risk-based-capital
+    name: Insurance risk-based capital
+    category: Insurance solvency
+    summary: State-based capital standards that size how much capital an insurer needs for its particular risks, and give regulators clear authority to act as capital weakens.
+    details:
+      what_it_is: In the United States insurers are regulated by the states. The NAIC risk-based capital (RBC) formulas, adopted into state law, calculate required capital for asset, underwriting, credit, interest rate and other risks, with separate formulas for life, property and casualty, and health insurers. Falling RBC ratios trigger escalating regulatory action levels. Internationally, the IAIS has developed an Insurance Capital Standard for internationally active insurance groups.
+      why_it_matters: Insurers promise to pay claims that may arise years or decades in the future. Capital matched to risk helps ensure they can keep those promises through catastrophes, market downturns and reserve shortfalls, and lets regulators intervene early.
+      key_elements:
+        - Risk-based formulas by insurer type
+        - Action levels that trigger company plans and regulatory control
+        - Own risk and solvency assessment by larger insurers
+        - Statutory accounting and reserving standards
+        - Group capital assessment for insurance holding companies
+      common_pitfalls:
+        - Formula factors that lag new risks such as complex private credit investments
+        - Reinsurance arrangements that move risk without moving real capital
+        - Reserve deficiencies that overstate capital
+      related_requirements:
+        - NAIC Risk-Based Capital model law as adopted by each state
+        - NAIC Own Risk and Solvency Assessment model act
+        - IAIS Insurance Capital Standard
+    sources: [naic, iais]
+    related: ["org:naic", "org:iais", "segment:insurance", "institution:life-insurer", "institution:property-casualty-insurer", "institution:reinsurer", "safeguard:insurance-guaranty-funds", "course:insurance-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: insurance-guaranty-funds
+    name: Insurance guaranty associations
+    category: Policyholder protection
+    summary: State-created safety nets that pay covered claims and continue covered policies, up to limits set by each state, when a licensed insurer becomes insolvent.
+    details:
+      what_it_is: Every state has guaranty associations for property and casualty insurance and for life and health insurance. When a court orders an insolvent insurer liquidated, the associations step in to pay covered claims or transfer policies to healthy insurers. They are generally funded by assessments on solvent insurers writing business in the state after an insolvency. Coverage limits and covered lines vary by state.
+      why_it_matters: Policyholders often cannot judge an insurer's financial strength and may face severe hardship if claims go unpaid. Guaranty associations preserve confidence in insurance promises and complement solvency regulation, which aims to prevent failures in the first place.
+      key_elements:
+        - Statutory coverage limits by line of business and state
+        - Post-insolvency assessments on member insurers
+        - Coordination across states through national organizations
+        - Continuation or transfer of life and annuity contracts
+      common_pitfalls:
+        - Policyholders assuming unlimited coverage or coverage for all products
+        - Delays in claim payment during complex multistate liquidations
+        - Assessment capacity being strained by a very large insolvency
+      related_requirements:
+        - State guaranty association laws based on NAIC model acts
+        - State insurer receivership laws
+    sources: [ncigf, nolhga, naic]
+    related: ["org:naic", "segment:insurance", "instrument:annuity", "instrument:life-insurance-policy", "instrument:property-casualty-policy", "safeguard:insurance-risk-based-capital", "safeguard:deposit-insurance"]
+    last_verified: 2026-12-20

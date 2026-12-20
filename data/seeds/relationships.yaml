@@ -1,0 +1,405 @@
+# Sector-level and industry-level relationships only. No named institutions' systems, facilities, locations,
+# volumes or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# Direction: to_financial = the other sector supplies the Financial Services Sector;
+#            from_financial = the Financial Services Sector supplies the other sector.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  editorial = simplified teaching description written for the Atlas.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "payments, credit, capital, insurance and hedging", description: "Banks, capital markets and insurers finance capital-intensive plants, process payments and trade finance, provide commodity and currency hedging, and insure property and liability risks."}
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "materials for currency, cards and equipment", description: "Specialty inks, polymers, coatings and other chemical products are used in banknotes, payment cards and financial facility equipment."}
+    direct_dependencies: [Chemical producers depend on payment systems for purchasing and sales, Large plant investments depend on access to capital markets and bank credit, International trade depends on trade finance and foreign exchange]
+    indirect_dependencies: [Insurance terms influence safety and security investment, Commodity and currency markets influence feedstock and product prices]
+    economic_significance: Chemical manufacturing is capital intensive and trades globally, so it is a significant user of financing, hedging and insurance; financial firms in turn hold exposure to the industry through loans, bonds, equities and insurance policies.
+    shared_infrastructure: [Communications and information technology networks, Electronic payment systems, Electric power]
+    resilience_considerations: [Industrial accidents and natural disasters affecting chemical facilities can create concentrated insurance losses, Payment disruptions can delay purchases of critical inputs]
+    cooperation_opportunities: [Cross-sector exercises on payment disruption, Sharing threat information on business email compromise affecting supplier payments]
+    public_research: [cisa-sectors, cisa-financial-sector]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cisa-financial-sector, applied-insight-editorial]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "office space, branches and public venues", description: "Financial institutions occupy office buildings, retail branch locations and shopping centers, and serve customers in commercial venues through ATMs and payment acceptance."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "commercial real estate lending, payment acceptance and insurance", description: "Banks, insurers and capital markets finance commercial properties, provide merchant payment services and insure buildings and events."}
+    direct_dependencies: [Retailers, hotels and venues depend on card and digital payment acceptance, Commercial property depends on bank and capital markets financing]
+    indirect_dependencies: [Commercial real estate values affect bank and insurer balance sheets, Building security and life safety affect staff and customers at financial offices]
+    economic_significance: Commercial real estate lending is a material exposure for many banks, and nearly every commercial venue relies on payment acceptance to operate.
+    shared_infrastructure: [Building systems and physical security, Local power, water and communications]
+    resilience_considerations: [Payment outages stop sales at retail and hospitality venues, Office and branch closures require alternate sites and remote work arrangements]
+    cooperation_opportunities: [Joint physical security information sharing, Planning for cash and payment acceptance during outages]
+    public_research: [cisa-sectors, frb-financial-stability-report]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, frb-financial-stability-report, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "voice, data and network connectivity", description: "Payment networks, trading venues, online banking and branch operations depend on wired, wireless and satellite communications services."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "capital, payments and insurance", description: "Network build-outs are financed through bank lending and capital markets, and carriers rely on payment systems for billing and collections."}
+    direct_dependencies: [Payment messaging and market data depend on telecommunications, Customer channels depend on internet and mobile networks]
+    indirect_dependencies: [Carrier concentration and shared physical routes can create common points of failure, Communications networks depend on electric power]
+    economic_significance: Communications is one of the most fundamental dependencies of the financial sector; almost every financial transaction now moves electronically over communications networks.
+    shared_infrastructure: [Fiber routes and data centers, Electric power, Time and location signals]
+    resilience_considerations: [Use diverse carriers and physically separate routes for critical connections, Plan for region-wide telecommunications loss as seen in past disasters]
+    cooperation_opportunities: [Priority restoration programs for critical financial functions, Joint cross-sector exercises, Sharing information on DDoS and network threats]
+    public_research: [cisa-sectors, cisa-financial-sector]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-financial-sector, cisa-sectors]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "computing, network, ATM and security equipment", description: "Manufacturers supply servers, network equipment, ATMs, card terminals, vault and security equipment and backup power systems used by financial institutions."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "credit, capital, insurance and trade finance", description: "Manufacturers rely on commercial and industrial loans, bond and equity markets, trade finance and insurance."}
+    direct_dependencies: [Financial operations depend on hardware and equipment availability, Manufacturers depend on working capital and trade finance]
+    indirect_dependencies: [Equipment lead times affect recovery after physical damage, Supply chain disruption affects borrower credit quality]
+    economic_significance: Manufacturing firms are major users of business credit and capital markets, and financial institutions depend on manufactured equipment for every channel.
+    shared_infrastructure: [Freight and logistics networks, Electric power, Hardware and firmware supply chains]
+    resilience_considerations: [Hardware supply chain integrity and long replacement lead times, Spare capacity and equipment standardization for recovery]
+    cooperation_opportunities: [Hardware supply chain security practices, Continuity planning between suppliers and customers]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: dams
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "hydropower, water supply and flood protection", description: "Dams and levees contribute to regional electricity supply and protect communities and facilities, including financial offices and data centers, from flooding."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "municipal finance and insurance", description: "Public owners finance dam construction and rehabilitation through municipal bonds and other borrowing, and insurers cover flood-related risks where available."}
+    direct_dependencies: [Some regions rely on hydropower for electricity, Infrastructure owners depend on municipal bond markets]
+    indirect_dependencies: [Flood events affect mortgage, insurance and municipal credit exposures]
+    economic_significance: The relationship is mainly indirect through electricity, flood risk and public infrastructure finance.
+    shared_infrastructure: [Regional power grids, Waterways and flood control systems]
+    resilience_considerations: [Include flood and dam failure scenarios in site risk assessments, Consider flood exposure of collateral and insured property]
+    cooperation_opportunities: [Flood risk information sharing for lenders and insurers, Joint regional disaster planning]
+    public_research: [cisa-sectors, fema-preparedness]
+    confidence: low
+    evidence_status: editorial
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "credit, capital, payments and surety", description: "Defense contractors rely on bank credit, capital markets, payment services and surety bonds to finance production and perform contracts."}
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "secure technologies and cybersecurity expertise", description: "Security technologies, cryptographic products and experienced cybersecurity professionals from the defense ecosystem are also used in finance."}
+    direct_dependencies: [Contractors depend on working capital and contract payments, Financial firms use security products and talent from the defense ecosystem]
+    indirect_dependencies: [Both sectors face sophisticated state-sponsored cyber threats]
+    economic_significance: The connection is primarily financing of a capital-intensive industry and a shared market for security technologies and skills.
+    shared_infrastructure: [Communications and IT networks, Cryptographic and identity infrastructure]
+    resilience_considerations: [Both sectors are frequent targets of advanced persistent threats, Supply chain integrity for security products]
+    cooperation_opportunities: [Threat information sharing on state-sponsored activity, Workforce development and transition programs]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: editorial
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "law enforcement, fire, medical and emergency management support", description: "Police, fire and emergency medical services respond to robberies, fires and other emergencies at financial facilities, and emergency management coordinates regional disaster response."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "disaster payments, cash access and public finance", description: "Financial institutions deliver disaster assistance payments, keep cash and payment access available in affected areas, and finance public safety agencies through municipal markets."}
+    direct_dependencies: [Branch and cash operations depend on law enforcement response, Disaster recovery depends on access to cash, credit and insurance claims payments]
+    indirect_dependencies: [Emergency communications and alerting, Fraud investigations depend on law enforcement cooperation]
+    economic_significance: After disasters, rapid access to money, credit and insurance payouts is central to community recovery.
+    shared_infrastructure: [Public safety communications, Roads and regional emergency management structures]
+    resilience_considerations: [Coordinate with local emergency management before disasters, Plan customer access to cash and payments during regional emergencies]
+    cooperation_opportunities: [Regional public-private partnerships, Joint exercises, Fraud and scam awareness campaigns after disasters]
+    public_research: [fema-preparedness, cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [fema-preparedness, cisa-sectors, applied-insight-editorial]
+
+  - sector: energy
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "electricity and fuel", description: "Data centers, trading venues, payment processors, branches and ATMs depend on continuous electric power, with fuel needed for backup generators."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "project finance, commodity markets and insurance", description: "Energy projects are financed by banks and capital markets, energy prices are hedged in futures and swaps markets, and insurers cover energy assets."}
+    direct_dependencies: [Financial operations depend on electric power, Energy firms depend on commodity derivatives markets for hedging, Energy investment depends on capital markets]
+    indirect_dependencies: [Energy price shocks affect inflation, credit quality and market volatility, Extended outages can exhaust backup fuel supplies]
+    economic_significance: Electric power is a fundamental dependency for the financial sector, while energy companies are among the largest users of project finance and commodity derivatives.
+    shared_infrastructure: [Electric grid, Fuel supply chains, Industrial control and communications systems]
+    resilience_considerations: [Backup power and fuel contracts for critical sites, Geographic separation of primary and backup sites served by different parts of the grid]
+    cooperation_opportunities: [Cross-sector grid security exercises, Restoration priority planning, Sharing threat information on attacks against utilities and financial firms]
+    public_research: [cisa-sectors, cisa-financial-sector]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-financial-sector, cisa-sectors]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "farm credit, commodity markets, crop insurance and payments", description: "Farmers and food businesses rely on agricultural lending, futures markets for price risk management, crop and property insurance and payment acceptance at grocery stores and restaurants."}
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "loan demand, deposits and commodity market activity", description: "Agricultural and food businesses are borrowers, depositors and market participants whose activity supports lending at many rural and community banks."}
+    direct_dependencies: [Farm operations depend on seasonal credit, Food retailers depend on card and electronic benefit payments]
+    indirect_dependencies: [Weather and commodity price shocks affect agricultural loan performance, Payment outages can disrupt food purchases]
+    economic_significance: Agricultural lending is a core business for many community banks, and agricultural futures markets help producers and buyers manage price risk.
+    shared_infrastructure: [Payment acceptance networks, Rural communications and power]
+    resilience_considerations: [Plan for payment acceptance during outages so consumers can buy food, Concentration of agricultural loans in drought or flood regions]
+    cooperation_opportunities: [Disaster lending and payment continuity planning, Fraud awareness for agricultural businesses]
+    public_research: [cisa-sectors, cftc]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, cftc, applied-insight-editorial]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "regulation, supervision, central bank services and public data", description: "Government agencies charter, regulate and supervise financial institutions; the Federal Reserve operates payment services and provides liquidity; agencies publish economic and financial data."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "government payments, tax collection and public debt markets", description: "Financial institutions and market infrastructure distribute government benefit payments, collect taxes and support the issuance and trading of Treasury and municipal securities."}
+    direct_dependencies: [The financial sector depends on government payment services and the central bank, Government depends on financial markets to fund operations and on banks to deliver payments]
+    indirect_dependencies: [Fiscal events affect Treasury markets that underpin collateral and funding, Government facilities host critical financial functions]
+    economic_significance: The relationship is foundational; the Treasury market is central to the U.S. and global financial system, and government payments flow through the banking system.
+    shared_infrastructure: [Fedwire and FedACH services, Treasury securities markets, Federal information systems]
+    resilience_considerations: [Continuity of central bank and Treasury payment services, Coordination among regulators during market-wide disruptions]
+    cooperation_opportunities: [Public-private partnership through the Financial and Banking Information Infrastructure Committee and FSSCC, Joint exercises led by Treasury and regulators]
+    public_research: [treasury-ocip, fsoc-annual-report, frb-fedwire-funds, treasury-fiscal-data]
+    confidence: high
+    evidence_status: documented
+    sources: [treasury-ocip, fsoc-annual-report, frb-fedwire-funds, cisa-financial-sector]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "health insurance payments, financing and health savings accounts", description: "Insurers and payment processors move claims payments between payers, providers and patients; banks and bond markets finance hospitals and health systems."}
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "pandemic and public health guidance", description: "Public health agencies provide guidance that financial institutions use in pandemic and workforce health planning."}
+    direct_dependencies: [Healthcare providers depend on claims payment flows, Hospitals depend on municipal and corporate debt markets]
+    indirect_dependencies: [Pandemics affect financial workforce availability and market stability, Health data breaches and payment-platform outages affect both sectors]
+    economic_significance: Healthcare payments are a large share of U.S. payment activity, and the sector is a major issuer of municipal and corporate debt.
+    shared_infrastructure: [Claims clearinghouses and payment processors, Identity and data protection services]
+    resilience_considerations: [Outages at shared healthcare payment platforms can disrupt provider cash flow, Pandemic planning for workforce and operations]
+    cooperation_opportunities: [Cross-sector ransomware information sharing, Pandemic preparedness planning]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: information-technology
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "software, cloud, data center and cybersecurity services", description: "Financial institutions depend on core processing providers, cloud services, software vendors, security tools and managed services for nearly every function."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "capital, payments and customer demand", description: "The financial sector is one of the largest buyers of IT products and services, and capital markets finance technology firms."}
+    direct_dependencies: [Banking, payments and markets depend on software and cloud services, Security operations depend on cybersecurity tools and threat intelligence]
+    indirect_dependencies: [Concentration in a few cloud and software providers creates shared points of failure, Software supply chain compromises can affect many institutions at once]
+    economic_significance: Information technology is a critical dependency; Treasury has examined the financial sector's adoption of cloud services and the associated concentration and oversight challenges.
+    shared_infrastructure: [Cloud platforms, Data centers, Internet routing and naming services, Software supply chains]
+    resilience_considerations: [Third-party and fourth-party concentration risk, Staged deployment of vendor updates, Exit and substitution planning for critical providers]
+    cooperation_opportunities: [Shared assessments and standards for providers, Joint incident coordination, Secure-by-design commitments]
+    public_research: [treasury-cloud-report, fsoc-annual-report, cisa-financial-sector]
+    confidence: high
+    evidence_status: documented
+    sources: [treasury-cloud-report, fsoc-annual-report, cisa-financial-sector]
+
+  - sector: nuclear
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "baseload electricity", description: "Nuclear plants contribute to regional electricity supply on which financial operations depend."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "project finance, decommissioning trust management and insurance", description: "Banks, capital markets and asset managers finance nuclear projects and manage decommissioning trust funds; insurers participate in nuclear liability and property coverage."}
+    direct_dependencies: [Nuclear projects depend on long-term financing, Decommissioning trusts depend on investment management]
+    indirect_dependencies: [Regional electricity supply]
+    economic_significance: The relationship is mainly through long-dated project finance, investment management and specialized insurance.
+    shared_infrastructure: [Electric grid]
+    resilience_considerations: [Long-term financial assurance for decommissioning, Grid reliability]
+    cooperation_opportunities: [Information sharing on physical and cyber threats to the grid]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: editorial
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "cash logistics, staff commuting and freight", description: "Armored transport moves cash and valuables, mass transit and roads bring staff to work, and freight moves equipment."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "vehicle and equipment finance, insurance, payments and trade finance", description: "Lenders and lessors finance aircraft, vessels, trucks and rail equipment; insurers cover cargo and liability; payment systems support fares, tolls and freight billing."}
+    direct_dependencies: [Cash distribution depends on secure transport, Transportation firms depend on equipment finance and insurance]
+    indirect_dependencies: [Transit disruption affects staff access during emergencies, Supply chain disruption affects trade finance and borrower credit]
+    economic_significance: Equipment finance and marine, aviation and cargo insurance are significant financial markets tied to transportation.
+    shared_infrastructure: [Roads, rail and ports, Communications and positioning signals]
+    resilience_considerations: [Plan staff access and remote work when transit is unavailable, Cash supply continuity during regional disasters]
+    cooperation_opportunities: [Regional disaster transportation planning, Cargo theft and fraud information sharing]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: to_financial, type: SUPPLIES_CATEGORY, exchanged: "water for cooling and facilities", description: "Data centers and office buildings depend on water and wastewater services for cooling and occupancy."}
+      - {direction: from_financial, type: SUPPLIES_CATEGORY, exchanged: "municipal finance, payments and insurance", description: "Water utilities finance infrastructure through municipal bonds and loans, collect bills through payment systems and purchase insurance."}
+    direct_dependencies: [Data center cooling depends on water supply, Utilities depend on municipal bond markets]
+    indirect_dependencies: [Water outages can force building closures]
+    economic_significance: Water utilities are significant issuers in the municipal bond market; water supply is a facilities dependency for financial operations.
+    shared_infrastructure: [Municipal infrastructure, Electric power]
+    resilience_considerations: [Include water loss in data center and site continuity plans, Water utility cyber incidents can affect local communities and businesses]
+    cooperation_opportunities: [Regional infrastructure resilience planning, Cyber information sharing between utilities and local financial institutions]
+    public_research: [cisa-sectors]
+    confidence: low
+    evidence_status: editorial
+    sources: [cisa-sectors, applied-insight-editorial]
+
+# The "financial value chain": how money moves from sources of funds, through intermediaries, market
+# infrastructure and payment rails, to end uses, supported by enablers. Simplified for teaching.
+supply_chain:
+  nodes:
+    # sources of funds
+    - {key: households, label: Households, layer: sources_of_funds, description: "Savers and consumers who hold deposits, buy insurance, invest in funds and retirement accounts, and borrow."}
+    - {key: businesses, label: Businesses, layer: sources_of_funds, description: "Firms that hold operating cash, pay suppliers and employees, and raise funds by borrowing or issuing securities."}
+    - {key: governments, label: Governments, layer: sources_of_funds, description: "Federal, state and local governments that collect taxes, make payments and borrow in securities markets."}
+    - {key: institutional-investors, label: Institutional investors, layer: sources_of_funds, description: "Pension funds, endowments, sovereign funds and other large pools of capital that invest in markets."}
+    - {key: central-bank, label: Central bank, layer: sources_of_funds, description: "The Federal Reserve, which conducts monetary policy, holds bank reserves and acts as lender of last resort."}
+    # intermediaries
+    - {key: banks, label: Banks and savings institutions, layer: intermediaries, description: "Take deposits, make loans and provide payment services."}
+    - {key: credit-unions, label: Credit unions, layer: intermediaries, description: "Member-owned cooperatives that take deposits and lend to members."}
+    - {key: insurers, label: Insurers, layer: intermediaries, description: "Pool risks through life, property-casualty and reinsurance contracts and invest premiums."}
+    - {key: asset-managers, label: Asset managers and funds, layer: intermediaries, description: "Invest pooled money through mutual funds, ETFs, money market funds and separate accounts."}
+    - {key: broker-dealers, label: Broker-dealers, layer: intermediaries, description: "Buy and sell securities for customers and their own accounts, underwrite issues and make markets."}
+    - {key: nonbank-lenders, label: Nonbank lenders and fintechs, layer: intermediaries, description: "Mortgage companies, finance companies and fintech platforms that lend or provide financial services outside the bank charter."}
+    - {key: housing-finance-agencies, label: Housing finance enterprises, layer: intermediaries, description: "Government-sponsored enterprises and agencies that buy or guarantee mortgages and issue mortgage-backed securities."}
+    # market infrastructure
+    - {key: exchanges-venues, label: Exchanges and trading venues, layer: market_infrastructure, description: "Securities and derivatives exchanges and alternative trading systems where buyers and sellers meet."}
+    - {key: central-counterparties, label: Central counterparties, layer: market_infrastructure, description: "Clearing houses that stand between buyers and sellers, collect margin and manage default risk."}
+    - {key: securities-depositories, label: Securities depositories and settlement, layer: market_infrastructure, description: "Central securities depositories and settlement systems that record ownership and transfer securities."}
+    - {key: securities-markets, label: Securities markets, layer: market_infrastructure, description: "Primary and secondary markets for stocks, bonds and other securities."}
+    - {key: funding-markets, label: Short-term funding markets, layer: market_infrastructure, description: "Repo, commercial paper, federal funds and other markets for overnight and short-term borrowing."}
+    # payment rails
+    - {key: wholesale-rtgs, label: Wholesale real-time gross settlement, layer: payment_rails, description: "High-value systems such as Fedwire Funds that settle large payments individually in central bank money."}
+    - {key: ach-network, label: ACH network, layer: payment_rails, description: "Batch network for payroll, bill payments and other recurring transfers."}
+    - {key: card-networks, label: Card networks, layer: payment_rails, description: "Networks that authorize, clear and settle debit, credit and prepaid card transactions."}
+    - {key: instant-payments, label: Instant payment systems, layer: payment_rails, description: "Services that settle individual payments in seconds around the clock."}
+    - {key: check-cash, label: Checks and cash, layer: payment_rails, description: "Paper checks and physical currency distributed through branches, ATMs and cash logistics."}
+    - {key: payment-messaging, label: Payment messaging, layer: payment_rails, description: "Messaging networks and standards, such as ISO 20022 messages, that carry payment instructions between institutions."}
+    # end uses
+    - {key: consumer-spending, label: Consumer spending and household finance, layer: end_uses, description: "Purchases, bill payments, home buying and other household financial needs."}
+    - {key: business-investment, label: Business investment and operations, layer: end_uses, description: "Payroll, supplier payments, equipment and expansion financed by credit and capital."}
+    - {key: housing, label: Housing, layer: end_uses, description: "Home purchases and rental housing financed by mortgages."}
+    - {key: public-services, label: Public services and infrastructure, layer: end_uses, description: "Government programs and infrastructure funded by taxes and public borrowing."}
+    - {key: risk-transfer, label: Risk protection and retirement security, layer: end_uses, description: "Insurance claims payments, annuities and retirement income that protect households and businesses."}
+    # enablers
+    - {key: regulators, label: Regulators and supervisors, layer: enablers, description: "Agencies that charter, supervise and set rules for institutions and markets."}
+    - {key: technology-providers, label: Technology and cloud providers, layer: enablers, description: "Core processors, software vendors, cloud and data center providers and cybersecurity services."}
+    - {key: data-information, label: Market and reference data, layer: enablers, description: "Prices, identifiers, credit information and economic data used to value, trade and lend."}
+    - {key: critical-utilities, label: Power and telecommunications, layer: enablers, description: "Electric power and communications networks that every financial function depends on."}
+    - {key: information-sharing, label: Information sharing and coordination, layer: enablers, description: "Sector bodies, ISACs and public-private partnerships that share threat information and coordinate response."}
+
+  links:
+    # sources of funds -> intermediaries
+    - {from: households, to: banks, exchanged: "deposits", description: "Households hold checking and savings deposits at banks, which fund bank lending.", confidence: high, evidence_status: widely_accepted, sources: [fdic-qbp, frb-z1]}
+    - {from: households, to: credit-unions, exchanged: "member shares and deposits", description: "Members save at credit unions, which lend those funds to other members.", confidence: high, evidence_status: widely_accepted, sources: [ncua]}
+    - {from: households, to: insurers, exchanged: "premiums", description: "Households pay premiums for life, health, auto and homeowners insurance and buy annuities.", confidence: high, evidence_status: widely_accepted, sources: [naic, frb-z1]}
+    - {from: households, to: asset-managers, exchanged: "fund investments and retirement savings", description: "Households invest in mutual funds, ETFs and money market funds directly and through retirement plans.", confidence: high, evidence_status: widely_accepted, sources: [frb-z1, sec]}
+    - {from: businesses, to: banks, exchanged: "operating deposits and loan demand", description: "Businesses keep operating cash at banks and borrow through credit lines and term loans.", confidence: high, evidence_status: widely_accepted, sources: [fdic-qbp]}
+    - {from: businesses, to: insurers, exchanged: "commercial premiums", description: "Businesses buy property, liability, workers' compensation and other commercial insurance.", confidence: high, evidence_status: widely_accepted, sources: [naic]}
+    - {from: institutional-investors, to: asset-managers, exchanged: "mandates and fund investments", description: "Pension funds and endowments hire asset managers and invest in pooled vehicles.", confidence: high, evidence_status: widely_accepted, sources: [frb-z1]}
+    - {from: institutional-investors, to: securities-markets, exchanged: "investment in stocks and bonds", description: "Large investors buy securities directly in primary and secondary markets.", confidence: high, evidence_status: widely_accepted, sources: [frb-z1]}
+    - {from: central-bank, to: banks, exchanged: "reserves and lender-of-last-resort liquidity", description: "The Federal Reserve holds bank reserve balances and lends to eligible institutions through the discount window and emergency facilities.", confidence: high, evidence_status: documented, sources: [frb-supervision, frb-financial-stability-report]}
+    - {from: central-bank, to: funding-markets, exchanged: "monetary policy operations", description: "The Federal Reserve's policy rate and operations influence short-term funding market rates.", confidence: high, evidence_status: documented, sources: [frb-financial-stability-report]}
+    - {from: governments, to: securities-markets, exchanged: "Treasury and municipal securities", description: "Governments borrow by issuing securities that are held across the financial system.", confidence: high, evidence_status: documented, sources: [treasury-fiscal-data]}
+    # intermediaries -> markets and end uses
+    - {from: banks, to: consumer-spending, exchanged: "consumer credit and accounts", description: "Banks provide credit cards, auto loans and transaction accounts that households use to spend and pay bills.", confidence: high, evidence_status: widely_accepted, sources: [fdic-qbp]}
+    - {from: banks, to: business-investment, exchanged: "commercial and industrial loans", description: "Bank lending finances business working capital and investment.", confidence: high, evidence_status: widely_accepted, sources: [fdic-qbp, frb-z1]}
+    - {from: banks, to: housing, exchanged: "mortgage lending", description: "Banks originate and hold residential mortgages and home equity loans.", confidence: high, evidence_status: widely_accepted, sources: [fdic-qbp]}
+    - {from: banks, to: funding-markets, exchanged: "short-term borrowing and lending", description: "Banks borrow and lend in repo, federal funds and other short-term markets to manage liquidity.", confidence: high, evidence_status: widely_accepted, sources: [frb-financial-stability-report]}
+    - {from: credit-unions, to: consumer-spending, exchanged: "member loans", description: "Credit unions lend to members for vehicles, credit cards and personal needs.", confidence: high, evidence_status: widely_accepted, sources: [ncua]}
+    - {from: credit-unions, to: housing, exchanged: "member mortgages", description: "Credit unions originate residential mortgages for members.", confidence: high, evidence_status: widely_accepted, sources: [ncua]}
+    - {from: insurers, to: risk-transfer, exchanged: "claims payments and annuity income", description: "Insurers pay claims after losses and provide retirement income through annuities.", confidence: high, evidence_status: widely_accepted, sources: [naic, iais]}
+    - {from: insurers, to: securities-markets, exchanged: "investment of premiums", description: "Insurers invest reserves largely in bonds and other securities.", confidence: high, evidence_status: documented, sources: [frb-z1, naic]}
+    - {from: asset-managers, to: securities-markets, exchanged: "portfolio investment", description: "Funds invest pooled money in stocks, bonds and other securities.", confidence: high, evidence_status: widely_accepted, sources: [frb-z1, sec]}
+    - {from: asset-managers, to: funding-markets, exchanged: "money market fund lending", description: "Money market funds lend cash in repo and buy commercial paper and Treasury bills.", confidence: high, evidence_status: documented, sources: [frb-financial-stability-report, sec]}
+    - {from: broker-dealers, to: exchanges-venues, exchanged: "customer and proprietary orders", description: "Broker-dealers route orders to exchanges and alternative trading systems and make markets.", confidence: high, evidence_status: widely_accepted, sources: [sec, finra]}
+    - {from: broker-dealers, to: securities-markets, exchanged: "underwriting and market making", description: "Broker-dealers help issuers bring new securities to market and provide liquidity in trading.", confidence: high, evidence_status: widely_accepted, sources: [sec, finra]}
+    - {from: broker-dealers, to: funding-markets, exchanged: "repo financing", description: "Dealers finance securities inventories and client positions in repo markets.", confidence: high, evidence_status: documented, sources: [frb-financial-stability-report, ofr]}
+    - {from: nonbank-lenders, to: housing, exchanged: "mortgage origination and servicing", description: "Nonbank mortgage companies originate and service a large share of home loans.", confidence: high, evidence_status: documented, sources: [fsoc-annual-report]}
+    - {from: nonbank-lenders, to: consumer-spending, exchanged: "consumer and point-of-sale credit", description: "Finance companies and fintech platforms offer personal loans and other consumer credit.", confidence: medium, evidence_status: widely_accepted, sources: [cfpb]}
+    - {from: housing-finance-agencies, to: housing, exchanged: "mortgage guarantees and purchases", description: "Housing finance enterprises buy or guarantee mortgages, supporting lenders' ability to keep lending.", confidence: high, evidence_status: documented, sources: [fsoc-annual-report]}
+    - {from: housing-finance-agencies, to: securities-markets, exchanged: "agency mortgage-backed securities", description: "Pooled mortgages are issued as agency MBS and sold to investors.", confidence: high, evidence_status: documented, sources: [fsoc-annual-report, frb-z1]}
+    - {from: banks, to: housing-finance-agencies, exchanged: "loans sold for securitization", description: "Lenders sell eligible mortgages to housing finance enterprises or pool them into guaranteed securities.", confidence: high, evidence_status: widely_accepted, sources: [fsoc-annual-report]}
+    # market infrastructure linkages
+    - {from: exchanges-venues, to: central-counterparties, exchanged: "executed trades for clearing", description: "Trades executed on exchanges are sent to clearing houses, which become the counterparty to each side.", confidence: high, evidence_status: documented, sources: [frb-fmu, cpmi-iosco-pfmi]}
+    - {from: central-counterparties, to: securities-depositories, exchanged: "netted settlement obligations", description: "Clearing houses net trades and pass settlement obligations to depositories that transfer securities.", confidence: high, evidence_status: documented, sources: [frb-fmu, cpmi-iosco-pfmi]}
+    - {from: central-counterparties, to: wholesale-rtgs, exchanged: "margin and settlement payments", description: "Clearing members pay margin and cash settlement to clearing houses, often through high-value payment systems.", confidence: high, evidence_status: documented, sources: [frb-fmu, frb-fedwire-funds]}
+    - {from: securities-depositories, to: securities-markets, exchanged: "ownership records and settlement", description: "Depositories record ownership and settle transfers so that traded securities change hands safely.", confidence: high, evidence_status: documented, sources: [frb-fedwire-securities, cpmi-iosco-pfmi]}
+    - {from: funding-markets, to: securities-depositories, exchanged: "collateral movements", description: "Repo transactions require collateral to move between parties through settlement systems.", confidence: high, evidence_status: widely_accepted, sources: [frb-fedwire-securities, ofr]}
+    - {from: securities-markets, to: business-investment, exchanged: "equity and bond financing", description: "Companies raise long-term funds by issuing stocks and bonds.", confidence: high, evidence_status: widely_accepted, sources: [frb-z1, sec]}
+    - {from: securities-markets, to: public-services, exchanged: "public borrowing", description: "Treasury and municipal securities finance government programs and infrastructure.", confidence: high, evidence_status: documented, sources: [treasury-fiscal-data]}
+    # payment rails
+    - {from: banks, to: wholesale-rtgs, exchanged: "high-value payments", description: "Banks send large-value and time-critical payments through real-time gross settlement systems.", confidence: high, evidence_status: documented, sources: [frb-fedwire-funds]}
+    - {from: banks, to: ach-network, exchanged: "batch payments", description: "Banks originate and receive payroll, bill payment and benefit transfers through the ACH network.", confidence: high, evidence_status: documented, sources: [frb-fedach, nacha]}
+    - {from: banks, to: card-networks, exchanged: "card issuing and acquiring", description: "Banks issue cards to consumers and acquire card payments for merchants.", confidence: high, evidence_status: widely_accepted, sources: [frb-payments-study]}
+    - {from: banks, to: instant-payments, exchanged: "instant credit transfers", description: "Participating institutions send and receive payments that settle in seconds.", confidence: high, evidence_status: documented, sources: [frb-fednow]}
+    - {from: banks, to: check-cash, exchanged: "check clearing and cash supply", description: "Banks clear checks and distribute currency through branches and ATMs.", confidence: high, evidence_status: documented, sources: [frb-check, frb-payments-study]}
+    - {from: credit-unions, to: ach-network, exchanged: "member payments", description: "Credit unions send and receive ACH payments for members.", confidence: high, evidence_status: widely_accepted, sources: [nacha]}
+    - {from: central-bank, to: wholesale-rtgs, exchanged: "settlement in central bank money", description: "The Federal Reserve operates Fedwire Funds, where payments settle in reserve balances.", confidence: high, evidence_status: documented, sources: [frb-fedwire-funds]}
+    - {from: central-bank, to: instant-payments, exchanged: "instant payment service", description: "The Federal Reserve operates the FedNow Service for instant payments.", confidence: high, evidence_status: documented, sources: [frb-fednow]}
+    - {from: payment-messaging, to: wholesale-rtgs, exchanged: "payment instructions", description: "Payment instructions travel as standardized messages, increasingly in ISO 20022 format.", confidence: high, evidence_status: documented, sources: [iso-20022, swift]}
+    - {from: payment-messaging, to: banks, exchanged: "cross-border payment messages", description: "Banks exchange cross-border payment instructions over secure messaging networks.", confidence: high, evidence_status: documented, sources: [swift]}
+    - {from: card-networks, to: consumer-spending, exchanged: "point-of-sale and online payments", description: "Card networks let consumers pay merchants in stores and online.", confidence: high, evidence_status: widely_accepted, sources: [frb-payments-study]}
+    - {from: ach-network, to: business-investment, exchanged: "payroll and supplier payments", description: "Businesses pay employees and suppliers by ACH.", confidence: high, evidence_status: widely_accepted, sources: [nacha, frb-fedach]}
+    - {from: ach-network, to: public-services, exchanged: "benefit payments and tax refunds", description: "Government benefits and refunds are commonly delivered by direct deposit.", confidence: high, evidence_status: widely_accepted, sources: [nacha, treasury-fiscal-data]}
+    - {from: instant-payments, to: consumer-spending, exchanged: "real-time transfers", description: "Instant payments support person-to-person transfers and time-sensitive bill payments.", confidence: medium, evidence_status: widely_accepted, sources: [frb-fednow]}
+    - {from: check-cash, to: consumer-spending, exchanged: "cash and check payments", description: "Cash and checks remain payment options, important for some households and during electronic outages.", confidence: high, evidence_status: documented, sources: [frb-payments-study]}
+    # enablers
+    - {from: regulators, to: banks, exchanged: "chartering, supervision and rules", description: "Banking agencies supervise safety and soundness, consumer protection and cybersecurity.", confidence: high, evidence_status: documented, sources: [frb-supervision, occ, fdic-sdi]}
+    - {from: regulators, to: central-counterparties, exchanged: "oversight of financial market utilities", description: "Designated financial market utilities are subject to heightened risk management standards and supervision.", confidence: high, evidence_status: documented, sources: [frb-fmu, fsoc-annual-report]}
+    - {from: regulators, to: broker-dealers, exchanged: "securities regulation", description: "The SEC and FINRA regulate broker-dealers' conduct, capital and customer protection.", confidence: high, evidence_status: documented, sources: [sec, finra]}
+    - {from: regulators, to: insurers, exchanged: "state insurance regulation", description: "State insurance regulators license insurers and set solvency standards coordinated through the NAIC.", confidence: high, evidence_status: documented, sources: [naic]}
+    - {from: technology-providers, to: banks, exchanged: "core processing, cloud and security services", description: "Many institutions run core banking and digital channels on third-party platforms and cloud services.", confidence: high, evidence_status: documented, sources: [treasury-cloud-report, ffiec-it-handbook]}
+    - {from: technology-providers, to: exchanges-venues, exchanged: "trading and data infrastructure", description: "Trading venues and market participants rely on vendors for software, connectivity and data centers.", confidence: medium, evidence_status: widely_accepted, sources: [fsoc-annual-report]}
+    - {from: technology-providers, to: central-counterparties, exchanged: "trade processing software", description: "Clearing members depend on third-party software for trade processing, as the 2023 ION incident showed.", confidence: high, evidence_status: documented, sources: [fsoc-annual-report]}
+    - {from: data-information, to: securities-markets, exchanged: "prices and reference data", description: "Market data and identifiers are needed to price, trade and settle securities.", confidence: high, evidence_status: widely_accepted, sources: [sec]}
+    - {from: data-information, to: banks, exchanged: "credit and identity information", description: "Credit reports and identity verification support lending and account opening.", confidence: high, evidence_status: widely_accepted, sources: [cfpb]}
+    - {from: critical-utilities, to: wholesale-rtgs, exchanged: "power and connectivity", description: "Payment systems depend on continuous power and telecommunications.", confidence: high, evidence_status: documented, sources: [cisa-financial-sector]}
+    - {from: critical-utilities, to: exchanges-venues, exchanged: "power and connectivity", description: "Trading venues and their data centers depend on power and low-latency communications.", confidence: high, evidence_status: documented, sources: [cisa-financial-sector]}
+    - {from: information-sharing, to: banks, exchanged: "threat intelligence and coordination", description: "Institutions receive threat information and coordinate incident response through sector bodies and public-private partnerships.", confidence: high, evidence_status: documented, sources: [fs-isac, fsscc, treasury-ocip]}
+    - {from: information-sharing, to: regulators, exchanged: "sector situational awareness", description: "Sector coordination bodies and Treasury share situational awareness with regulators during major incidents.", confidence: medium, evidence_status: documented, sources: [treasury-ocip, fsscc]}
+
+  strategies:
+    - slug: liquidity-buffers
+      name: Liquidity buffers and contingency funding
+      summary: Holding high-quality liquid assets and pre-arranged borrowing capacity so that an institution can meet withdrawals and payment obligations during stress.
+      details:
+        how_it_helps: Liquidity buys time. It lets an institution pay depositors and counterparties while it raises funds or a disruption passes, instead of selling assets at fire-sale prices.
+        trade_offs: [Liquid assets earn less, Some assets may be hard to sell quickly in a market-wide panic, Operational readiness to borrow from the central bank must be tested in advance]
+      sources: [frb-svb-review-2023, bcbs, frb-supervision]
+    - slug: central-clearing-margin
+      name: Central clearing and margining
+      summary: Routing standardized trades through central counterparties that collect margin and manage member defaults.
+      details:
+        how_it_helps: Netting and margin reduce the exposure each firm has to every other firm, and default procedures limit contagion when a member fails.
+        trade_offs: [Concentrates risk in the clearing house itself, Margin calls can rise sharply in volatile markets and strain liquidity, Not all products are suitable for central clearing]
+      sources: [cpmi-iosco-pfmi, frb-fmu, cftc]
+    - slug: payment-rail-redundancy
+      name: Payment rail redundancy
+      summary: Being able to make critical payments through more than one system or channel, such as wire, ACH, instant payments or manual procedures.
+      details:
+        how_it_helps: If one payment system or connection is unavailable, critical payments such as payroll, margin and settlement can still be made.
+        trade_offs: [Alternative rails have different cut-off times, limits and finality, Each connection needs security controls and testing, Some payments have no practical substitute]
+      sources: [frb-fedwire-funds, frb-fednow, nacha]
+    - slug: third-party-diversification
+      name: Third-party diversification and exit planning
+      summary: Understanding dependencies on technology and service providers, avoiding unnecessary concentration and planning how to switch or operate without a critical provider.
+      details:
+        how_it_helps: Reduces the chance that a single provider outage or compromise stops critical services, and shortens recovery when one does.
+        trade_offs: [Multiple providers increase cost and complexity, Providers may share the same underlying dependencies, Exit from deeply integrated platforms can take years]
+      sources: [treasury-cloud-report, fsoc-annual-report, ffiec-it-handbook]
+    - slug: data-vaulting
+      name: Immutable backups and data vaulting
+      summary: Keeping protected, isolated copies of critical account and transaction data that can be restored even if primary and backup systems are compromised.
+      details:
+        how_it_helps: Allows customer balances and critical records to be reconstructed after destructive cyberattacks so that customers can regain access to funds.
+        trade_offs: [Restoration takes time and must be rehearsed, Vaulted data must be protected and kept current, Restoring data is not the same as restoring full services]
+      sources: [sheltered-harbor, cisa-stopransomware]
+    - slug: geographic-dispersion
+      name: Geographic dispersion of operations
+      summary: Placing backup data centers, operations and staff far enough from primary sites that a regional disaster does not affect both.
+      details:
+        how_it_helps: Keeps critical functions running when a storm, power failure or other regional event disables a primary location.
+        trade_offs: [Distant sites are costly to operate and staff, Synchronizing data over distance is technically challenging, Sites may still share telecommunications or power dependencies]
+      sources: [fema-preparedness, ffiec-it-handbook]
+    - slug: sector-exercises
+      name: Sector-wide exercises and coordinated response
+      summary: Practising responses to severe scenarios together with other institutions, market infrastructure, regulators and government partners.
+      details:
+        how_it_helps: Exercises reveal interdependencies and decision bottlenecks before a real crisis, and build the relationships needed for coordinated decisions such as market closures.
+        trade_offs: [Requires time from senior staff, Findings must be acted on to have value, Realistic scenarios may involve sensitive information that must be protected]
+      sources: [fsscc, treasury-ocip, fs-isac]
+    - slug: information-sharing
+      name: Threat information sharing
+      summary: Sharing indicators, tactics and lessons about cyber threats and fraud schemes across institutions and with government.
+      details:
+        how_it_helps: Early warning lets institutions detect and block threats that have already been seen elsewhere, and speeds coordinated response.
+        trade_offs: [Requires trust and clear rules on confidentiality, Shared information must be timely and actionable, Smaller institutions may need help to use it]
+      sources: [fs-isac, cisa-financial-sector, treasury-ocip]

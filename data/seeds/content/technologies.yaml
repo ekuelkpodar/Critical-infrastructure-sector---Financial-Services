@@ -1,0 +1,1142 @@
+table: technologies
+sources:
+  - {slug: "nist-fips-203", name: "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/fips/203/final", license: "U.S. Government work (public domain)", access_method: "manual", notes: "Published August 13, 2024 together with FIPS 204 and FIPS 205."}
+  - {slug: "nist-fips-140-3", name: "FIPS 140-3, Security Requirements for Cryptographic Modules", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/fips/140-3/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-fednow-launch", name: "Federal Reserve announces that its new system for instant payments, the FedNow Service, is now live (press release, July 20, 2023)", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/newsevents/pressreleases/other20230720a.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "tch-rtp", name: "RTP network", publisher: "The Clearing House", url: "https://www.theclearinghouse.org/payment-systems/rtp", license: "The Clearing House terms of use", access_method: "manual"}
+  - {slug: "frb-cbdc", name: "Central Bank Digital Currency (CBDC)", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/central-bank-digital-currency.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "eo-14178", name: "Executive Order 14178, Strengthening American Leadership in Digital Financial Technology", publisher: "Office of the Federal Register", url: "https://www.federalregister.gov/documents/2025/01/31/2025-02123/strengthening-american-leadership-in-digital-financial-technology", license: "U.S. Government work (public domain)", access_method: "manual", notes: "Signed January 23, 2025; published January 31, 2025."}
+  - {slug: "nist-ai-rmf", name: "AI Risk Management Framework", publisher: "National Institute of Standards and Technology", url: "https://www.nist.gov/itl/ai-risk-management-framework", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "treasury-ai-cyber-report", name: "Managing Artificial Intelligence-Specific Cybersecurity Risks in the Financial Services Sector", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/news/press-releases/jy2212", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-privacy-framework", name: "NIST Privacy Framework", publisher: "National Institute of Standards and Technology", url: "https://www.nist.gov/privacy-framework", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cfpb-1033", name: "Required Rulemaking on Personal Financial Data Rights", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/rules-policy/final-rules/required-rulemaking-on-personal-financial-data-rights/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "owasp-api-security", name: "OWASP API Security Project", publisher: "OWASP Foundation", url: "https://owasp.org/API-Security/", license: "CC BY-SA 4.0", access_method: "manual"}
+  - {slug: "emvco", name: "EMVCo specifications", publisher: "EMVCo", url: "https://www.emvco.com/", license: "EMVCo terms of use", access_method: "manual"}
+items:
+  # -------------------------------------------------------- Banking platforms
+  - slug: core-banking-system
+    name: Core banking system
+    category: Banking platforms
+    summary: The core banking system is the central record-keeping platform of a bank or credit union. It holds customer accounts and balances, posts transactions and calculates interest and fees.
+    details:
+      layer: enterprise_it
+      what_it_does: Maintains the authoritative ledger of deposit and loan accounts, posts debits and credits from every channel, runs end-of-day processing, and produces statements and data for regulatory reporting.
+      why_it_matters: If the core is unavailable or its data is wrong, an institution cannot reliably tell customers what they have or let them use their money. It is the system that most other banking applications depend on.
+      role_in_finance: Sits at the center of a bank's architecture, connected to online and mobile banking, branch and teller systems, card and payment platforms, loan origination and the general ledger. Many community banks and credit unions use cores provided and hosted by specialised core processing companies.
+      related_systems:
+        - Online and mobile banking platforms that read balances and initiate transactions
+        - Payment hubs and ACH, wire and card processing systems
+        - General ledger and regulatory reporting platforms
+        - Customer relationship management and loan origination systems
+      resilience_considerations: Core systems are often decades old, run on mainframes or are outsourced, which concentrates risk in a few providers. Recovery planning must include the ability to restore accurate balances and reconcile transactions after an outage or data integrity event.
+      defensive_practices:
+        - Classify the core as a critical system with the strictest access, change and monitoring controls
+        - Manage core providers under rigorous third-party oversight, including recovery testing
+        - Keep immutable backups and vaulted copies of account data
+        - Reconcile core balances independently with payment and general ledger records
+        - Limit and monitor privileged access to core databases and administration
+      standards_and_resources:
+        - FFIEC IT Examination Handbook, Architecture, Infrastructure, and Operations and Outsourcing Technology Services booklets
+        - Sheltered Harbor data vaulting standard
+        - Interagency Guidance on Third-Party Relationships, Risk Management (2023)
+    sources: [ffiec-it-handbook, sheltered-harbor, federal-register]
+    related:
+      - technology:mainframe-platforms
+      - technology:online-banking-platform
+      - technology:payment-hub
+      - technology:regulatory-reporting-platforms
+      - dependency:core-processing-providers
+      - "PROTECTED_BY control:data-vaulting-restoration"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "PROTECTED_BY control:immutable-backups"
+      - "USED_IN institution:community-bank"
+      - "USED_IN institution:credit-union"
+      - "USED_IN segment:depository-institutions"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: online-banking-platform
+    name: Online banking platform
+    category: Digital channels
+    summary: Online banking platforms let customers view accounts, pay bills, transfer money and manage services through a web browser.
+    details:
+      layer: enterprise_it
+      what_it_does: Authenticates customers, presents account information drawn from the core, and initiates transfers, bill payments and service requests. Business versions add payment file uploads, approval workflows and cash management.
+      why_it_matters: Digital channels are now the primary way many customers interact with their bank, so availability and security directly affect customer trust and access to funds.
+      role_in_finance: Serves as the customer-facing layer of retail and commercial banking, connected to the core, payment systems, fraud analytics and identity services.
+      related_systems:
+        - Core banking system
+        - Identity and access management and customer authentication services
+        - Fraud detection analytics
+        - Payment hubs for ACH, wire and instant payments
+      resilience_considerations: Online platforms are exposed to the internet and can be targeted by denial-of-service attacks and credential abuse. Institutions need alternative channels and clear customer communications if the platform is degraded.
+      defensive_practices:
+        - Apply risk-based customer authentication with step-up checks for high-risk actions
+        - Protect against automated credential attacks and denial of service
+        - Offer business customers dual control and payment verification features
+        - Monitor sessions for signs of account takeover and malware
+      standards_and_resources:
+        - FFIEC guidance on authentication and access to financial institution services and systems (2021)
+        - NIST SP 800-63 digital identity guidelines
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [ffiec, nist-sp-800-63, ffiec-it-handbook]
+    related:
+      - technology:mobile-banking
+      - technology:core-banking-system
+      - technology:fraud-detection-analytics
+      - threat:account-takeover
+      - threat:ddos
+      - "PROTECTED_BY control:customer-authentication"
+      - "PROTECTED_BY control:ddos-detection"
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "USED_IN segment:depository-institutions"
+      - "USED_IN segment:credit-unions"
+    last_verified: 2026-12-20
+
+  - slug: mobile-banking
+    name: Mobile banking
+    category: Digital channels
+    summary: Mobile banking apps give customers account access, payments, check deposit and card controls on smartphones and tablets.
+    details:
+      layer: enterprise_it
+      what_it_does: Provides account information, transfers, person-to-person payments, remote check capture, card controls and alerts through native apps that communicate with the institution's back-end services through APIs.
+      why_it_matters: Mobile apps are a primary banking channel for many customers, and their security depends partly on devices the institution does not control.
+      role_in_finance: Extends digital banking to mobile devices and increasingly serves as the authentication device for other channels, for example by approving logins or payments.
+      related_systems:
+        - Online banking platform and API gateways
+        - Identity services and device-binding mechanisms
+        - Fraud detection analytics
+        - Card authorization platforms for card controls
+      resilience_considerations: App outages and back-end API failures affect large numbers of customers at once. App store distribution and device diversity complicate rapid fixes.
+      defensive_practices:
+        - Harden apps and detect compromised or emulated devices
+        - Bind devices securely and protect re-enrolment
+        - Secure back-end APIs with strong authorisation checks
+        - Use behavioural and device signals in fraud monitoring
+      standards_and_resources:
+        - OWASP Mobile Application Security resources
+        - OWASP API Security Top 10
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [owasp-api-security, ffiec-it-handbook]
+    related:
+      - technology:online-banking-platform
+      - technology:open-banking-apis
+      - threat:banking-malware
+      - threat:account-takeover
+      - "PROTECTED_BY control:api-security"
+      - "PROTECTED_BY control:customer-authentication"
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "USED_IN segment:depository-institutions"
+    last_verified: 2026-12-20
+
+  - slug: open-banking-apis
+    name: Open banking APIs
+    category: Digital channels
+    summary: Open banking APIs let customers authorise third parties, such as budgeting apps or payment services, to access their financial data or initiate actions through secure interfaces instead of sharing passwords.
+    details:
+      layer: cross
+      what_it_does: Exposes account, transaction and product data through standardised, token-based application programming interfaces, with customer consent and permissions that can be limited and revoked.
+      why_it_matters: API-based sharing replaces screen scraping, which required customers to hand over login credentials, and supports competition and new services. It also widens the set of parties that handle customer data.
+      role_in_finance: Connects banks, data aggregators and fintech firms. In the United States, the CFPB's personal financial data rights rule under Section 1033 of the Dodd-Frank Act addresses consumer-authorised data access; industry standards such as those of the Financial Data Exchange support interoperability.
+      related_systems:
+        - API gateways and consent management systems
+        - Identity and access management
+        - Core banking and data platforms
+        - Embedded finance and fintech platforms
+      resilience_considerations: High API volumes from aggregators can stress back-end systems. Institutions need capacity planning, rate limiting and monitoring for abuse.
+      defensive_practices:
+        - Use OAuth-based authorisation with scoped, short-lived tokens
+        - Check authorisation on every request for every object
+        - Give customers clear views of and control over granted access
+        - Assess data recipients under third-party risk management where appropriate
+      standards_and_resources:
+        - CFPB personal financial data rights rule (Section 1033)
+        - OWASP API Security Top 10
+        - NIST SP 800-63 digital identity guidelines
+    sources: [cfpb-1033, owasp-api-security, nist-sp-800-63]
+    related:
+      - technology:embedded-finance
+      - technology:mobile-banking
+      - "PROTECTED_BY control:api-security"
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "GUIDED_BY regulation:cfpb-section-1033-rule"
+      - "USED_IN institution:fintech-platform"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Payments
+  - slug: payment-hub
+    name: Payment hub
+    category: Payment systems
+    summary: A payment hub is the system inside a financial institution that receives, validates, routes and records payments across rails such as ACH, wire, instant payments and book transfers.
+    details:
+      layer: payments
+      what_it_does: Accepts payment instructions from channels and back-office systems, applies validation, sanctions screening and fraud checks, routes payments to the appropriate network and posts results to the core and general ledger.
+      why_it_matters: The payment hub is where money actually leaves and enters the institution. Errors or compromise can cause fraudulent transfers, failed settlement or customer harm.
+      role_in_finance: Connects internal systems to external payment networks such as Fedwire Funds, CHIPS, FedACH, EPN, FedNow and RTP, and to correspondent banks.
+      related_systems:
+        - Core banking system
+        - Fedwire, ACH, instant payment and Swift interfaces
+        - Sanctions screening and AML transaction monitoring
+        - Fraud detection analytics
+      resilience_considerations: Payment hubs must meet strict cut-off times and settlement deadlines. Contingency procedures, such as alternative connections or manual processing, are needed if the hub or its network links fail.
+      defensive_practices:
+        - Isolate payment environments and restrict operator workstations
+        - Enforce dual control and reconcile sent messages against approved instructions
+        - Integrate real-time fraud and sanctions screening
+        - Plan and test contingency processing with payment system operators
+      standards_and_resources:
+        - FFIEC IT Examination Handbook, Wholesale Payment Systems and Retail Payment Systems booklets
+        - Swift Customer Security Controls Framework (for Swift users)
+        - ISO 20022 message standards
+    sources: [ffiec-it-handbook, swift, iso-20022]
+    related:
+      - technology:ach-processing
+      - technology:rtgs-system
+      - technology:swift-messaging
+      - technology:iso-20022
+      - technology:instant-payments-fednow
+      - dependency:payment-messaging-networks
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:payment-verification-procedures"
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "USED_IN segment:payment-systems"
+      - guidance:payment-system-contingency
+    last_verified: 2026-12-20
+
+  - slug: card-authorization-platform
+    name: Card authorization platform
+    category: Payment systems
+    summary: Card authorization platforms decide in real time, usually within a fraction of a second, whether to approve a debit, credit or prepaid card transaction.
+    details:
+      layer: payments
+      what_it_does: Receives authorization requests routed from merchants through acquirers and card networks, checks card status, available funds or credit, PIN or cryptogram validity and fraud scores, and returns an approval or decline.
+      why_it_matters: Cards are among the most widely used payment methods in the United States. Authorization systems must be both highly available and resistant to fraud.
+      role_in_finance: Connects issuers, processors, card networks and acquirers. Many issuers outsource authorization to card processors.
+      related_systems:
+        - Card networks and processors
+        - Hardware security modules for PIN and cryptogram verification
+        - Fraud detection analytics
+        - Core banking or card management systems
+      resilience_considerations: Outages directly prevent customers from paying. Stand-in processing by networks or processors, and defined fallback rules, help maintain service.
+      defensive_practices:
+        - Protect cardholder data and keys under PCI DSS and PCI PIN requirements
+        - Score authorizations for fraud in real time
+        - Support EMV chip, tokenization and 3-D Secure
+        - Test stand-in and failover arrangements
+      standards_and_resources:
+        - PCI DSS and PCI PIN Security Requirements
+        - EMVCo specifications
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [pci-ssc, emvco, ffiec-it-handbook]
+    related:
+      - technology:hardware-security-modules
+      - technology:fraud-detection-analytics
+      - technology:atm-network
+      - threat:atm-and-card-fraud
+      - instrument:payment-card
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:encryption-at-rest-and-in-transit"
+      - "PROTECTED_BY control:key-management"
+      - "GUIDED_BY regulation:pci-dss"
+      - "USED_IN institution:card-network"
+      - "USED_IN institution:payment-processor"
+    last_verified: 2026-12-20
+
+  - slug: ach-processing
+    name: ACH processing
+    category: Payment systems
+    summary: Automated Clearing House (ACH) processing handles batches of electronic credits and debits such as payroll, bill payments and benefit payments between U.S. financial institutions.
+    details:
+      layer: payments
+      what_it_does: Collects ACH entries from originators, formats them into files under Nacha rules, transmits them to an ACH operator, and receives and posts incoming entries and returns.
+      why_it_matters: The ACH Network carries a very large share of U.S. recurring payments, including payroll and government benefits, so disruption affects households and businesses broadly.
+      role_in_finance: Links originating and receiving depository financial institutions through two ACH operators, the Federal Reserve Banks (FedACH) and The Clearing House (EPN). Same Day ACH, introduced in 2016, added settlement windows during the day.
+      related_systems:
+        - Payment hubs and core banking systems
+        - FedACH and EPN operator interfaces
+        - Fraud monitoring and OFAC screening
+      resilience_considerations: ACH runs on scheduled processing windows and settlement times. Contingency arrangements must allow files to be sent or received if normal connections fail.
+      defensive_practices:
+        - Authenticate and validate originator files and protect file transmission
+        - Monitor for unusual originations and returns
+        - Apply risk-based fraud monitoring as required by Nacha rules
+        - Maintain tested contingency transmission arrangements
+      standards_and_resources:
+        - Nacha Operating Rules
+        - Federal Reserve FedACH Services statistics
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [nacha, frb-fedach, ffiec-it-handbook]
+    related:
+      - technology:payment-hub
+      - instrument:ach-payment
+      - org:nacha
+      - org:federal-reserve-banks
+      - org:the-clearing-house
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:payment-verification-procedures"
+      - "GUIDED_BY regulation:regulation-e"
+      - "USED_IN segment:payment-systems"
+    last_verified: 2026-12-20
+
+  - slug: rtgs-system
+    name: Real-time gross settlement (RTGS)
+    category: Payment systems
+    summary: A real-time gross settlement system settles each payment individually and immediately in central bank money, with final and irrevocable settlement. In the United States, the Fedwire Funds Service is the RTGS system.
+    details:
+      layer: payments
+      what_it_does: Transfers funds between participants' accounts at the central bank one payment at a time, as soon as each instruction is processed, so that settlement is final and removes credit risk between participants.
+      why_it_matters: RTGS systems carry high-value, time-critical payments such as interbank transfers, securities settlement and large commercial payments. Their reliability underpins the whole financial system.
+      role_in_finance: The Fedwire Funds Service, operated by the Federal Reserve Banks, settles payments in central bank money. CHIPS, operated by The Clearing House, is a large-value system that uses liquidity-saving mechanisms. The Financial Stability Oversight Council designated CHIPS a systemically important financial market utility under Title VIII of the Dodd-Frank Act.
+      related_systems:
+        - Payment hubs and treasury systems at participants
+        - Central bank account management
+        - Securities settlement systems
+        - ISO 20022 messaging
+      resilience_considerations: RTGS systems need very high availability, geographically separate backup sites and contingency arrangements for participants. Participants also need intraday liquidity to make payments on time.
+      defensive_practices:
+        - Protect participant connections and operator workstations to the highest standard
+        - Reconcile payments sent against approved instructions
+        - Manage intraday liquidity and monitor for payment delays
+        - Test contingency connections and procedures
+      standards_and_resources:
+        - CPMI-IOSCO Principles for Financial Market Infrastructures
+        - Federal Reserve Fedwire Funds Service statistics
+        - FFIEC IT Examination Handbook, Wholesale Payment Systems booklet
+    sources: [frb-fedwire-funds, cpmi-iosco-pfmi, frb-fmu, ffiec-it-handbook]
+    related:
+      - technology:payment-hub
+      - technology:iso-20022
+      - technology:securities-settlement-system
+      - instrument:wire-transfer
+      - safeguard:settlement-finality
+      - dependency:central-bank-liquidity
+      - org:federal-reserve-banks
+      - org:the-clearing-house
+      - "GUIDED_BY regulation:pfmi"
+      - "GUIDED_BY regulation:fsoc-fmu-designation"
+      - "USED_IN segment:financial-market-utilities"
+      - simulation:settlement-liquidity
+    last_verified: 2026-12-20
+
+  - slug: swift-messaging
+    name: Swift messaging
+    category: Payment systems
+    summary: Swift is a member-owned cooperative network that financial institutions worldwide use to send secure, standardised messages about payments, securities and trade transactions.
+    details:
+      layer: payments
+      what_it_does: Carries payment instructions and other financial messages between institutions. Swift transmits messages but does not hold funds or settle payments; settlement happens through correspondent accounts and payment systems.
+      why_it_matters: Most cross-border payments rely on Swift messaging. A fraudulent message sent from a compromised institution can result in a real transfer of funds.
+      role_in_finance: Connects banks, broker-dealers, market infrastructures and corporations internationally, and is migrating cross-border payments to ISO 20022 message formats.
+      related_systems:
+        - Payment hubs and treasury systems
+        - Sanctions screening
+        - Correspondent banking and RTGS systems
+      resilience_considerations: Institutions depend on local Swift infrastructure and service bureaus. Contingency procedures are needed if connectivity fails.
+      defensive_practices:
+        - Follow the Swift Customer Security Programme and its mandatory controls
+        - Isolate Swift-related infrastructure and restrict operator access
+        - Reconcile messages sent against approved instructions and monitor for anomalies
+        - Use multifactor authentication for operators
+      standards_and_resources:
+        - Swift Customer Security Controls Framework
+        - ISO 20022 message standards
+        - FFIEC IT Examination Handbook, Wholesale Payment Systems booklet
+    sources: [swift, iso-20022, ffiec-it-handbook]
+    related:
+      - technology:iso-20022
+      - technology:payment-hub
+      - org:swift
+      - threat:banking-malware
+      - dependency:payment-messaging-networks
+      - "ASSOCIATED_WITH incident:bangladesh-bank-heist-2016"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:payment-verification-procedures"
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "USED_IN segment:payment-systems"
+    last_verified: 2026-12-20
+
+  - slug: iso-20022
+    name: ISO 20022
+    category: Payment systems
+    summary: ISO 20022 is an international standard for financial messaging that uses rich, structured data. It is being adopted by payment systems and networks worldwide.
+    details:
+      layer: cross
+      what_it_does: Defines a common methodology and message catalogue for payments, securities, trade and card messaging, carrying more structured data about parties, purposes and remittance than older formats.
+      why_it_matters: Richer, structured data improves automation, sanctions screening, fraud detection and reconciliation, and makes systems more interoperable.
+      role_in_finance: Used by the Fedwire Funds Service, CHIPS, the FedNow Service and the RTP network, and by Swift for cross-border payments.
+      related_systems:
+        - Payment hubs
+        - RTGS and instant payment systems
+        - Swift messaging
+        - Fraud and AML analytics that use message data
+      resilience_considerations: Migrations require extensive testing because format changes can cause payment failures or data truncation.
+      defensive_practices:
+        - Validate messages strictly against schemas
+        - Use richer data in fraud and sanctions screening
+        - Test translation layers carefully during coexistence periods
+      standards_and_resources:
+        - ISO 20022 standard and message catalogue
+        - Federal Reserve Financial Services ISO 20022 resources
+    sources: [iso-20022, frb-fedwire-funds, swift]
+    related:
+      - technology:swift-messaging
+      - technology:rtgs-system
+      - technology:instant-payments-fednow
+      - technology:payment-hub
+      - "USED_IN segment:payment-systems"
+    last_verified: 2026-12-20
+
+  - slug: atm-network
+    name: ATM network
+    category: Payment systems
+    summary: ATM networks connect automated teller machines to card issuers and processors, letting customers withdraw cash, check balances and make deposits.
+    details:
+      layer: payments
+      what_it_does: Routes ATM transaction requests through acquirers and shared electronic funds transfer networks to card issuers for authorization, and manages devices, software and cash replenishment.
+      why_it_matters: ATMs provide access to cash, including during emergencies when other payment methods may be unavailable.
+      role_in_finance: Combines physical devices, network connections, processors and shared networks. Many institutions outsource ATM driving, monitoring and cash logistics.
+      related_systems:
+        - Card authorization platforms
+        - Hardware security modules for PIN processing
+        - Cash logistics providers
+      resilience_considerations: ATMs depend on power, telecommunications, cash logistics and processors. Severe weather and other disruptions can affect cash availability.
+      defensive_practices:
+        - Apply physical security and anti-skimming measures
+        - Harden ATM software and restrict physical and remote access
+        - Encrypt PIN data and protect keys
+        - Monitor for unusual dispensing patterns and device tampering
+      standards_and_resources:
+        - PCI PIN Security Requirements and PCI PTS device requirements
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [pci-ssc, ffiec-it-handbook]
+    related:
+      - technology:card-authorization-platform
+      - technology:hardware-security-modules
+      - threat:atm-and-card-fraud
+      - dependency:cash-logistics
+      - guidance:atm-physical-protection
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:encryption-at-rest-and-in-transit"
+      - "USED_IN segment:depository-institutions"
+    last_verified: 2026-12-20
+
+  # -------------------------------------------------- Capital markets systems
+  - slug: securities-settlement-system
+    name: Securities settlement system
+    category: Capital markets systems
+    summary: Securities settlement systems transfer ownership of securities and the corresponding cash between buyers and sellers, usually on a delivery-versus-payment basis.
+    details:
+      layer: markets
+      what_it_does: Records holdings in book-entry form, matches settlement instructions and moves securities and cash so that delivery occurs only if payment occurs.
+      why_it_matters: Reliable settlement reduces counterparty risk and supports confidence in markets. Settlement failures can create liquidity strains and chains of fails.
+      role_in_finance: In the United States, the Depository Trust Company acts as the central securities depository for most equities, corporate and municipal bonds, the Fedwire Securities Service settles Treasury and many agency securities, and clearing agencies such as NSCC and FICC net and guarantee trades. U.S. equity settlement moved to a T+1 cycle in May 2024.
+      related_systems:
+        - Central counterparties and clearing systems
+        - RTGS systems for cash settlement
+        - Custody and broker-dealer back-office systems
+      resilience_considerations: Shorter settlement cycles reduce risk but leave less time to resolve operational problems. Settlement systems need robust recovery and contingency arrangements.
+      defensive_practices:
+        - Protect participant connections and instruction workflows
+        - Reconcile positions and holdings independently
+        - Exercise recovery and contingency procedures with participants
+      standards_and_resources:
+        - CPMI-IOSCO Principles for Financial Market Infrastructures
+        - Federal Reserve Fedwire Securities Service statistics
+        - SEC clearing agency standards
+    sources: [cpmi-iosco-pfmi, frb-fedwire-securities, sec, frb-fmu]
+    related:
+      - technology:rtgs-system
+      - org:dtc
+      - org:nscc
+      - org:ficc
+      - org:dtcc
+      - safeguard:central-clearing
+      - safeguard:settlement-finality
+      - "USED_IN institution:central-securities-depository"
+      - "USED_IN institution:central-counterparty"
+      - "USED_IN segment:financial-market-utilities"
+      - "GUIDED_BY regulation:pfmi"
+    last_verified: 2026-12-20
+
+  - slug: order-management-system
+    name: Order management system
+    category: Capital markets systems
+    summary: Order management systems let traders and portfolio managers create, route, track and record orders to buy and sell securities and other instruments.
+    details:
+      layer: markets
+      what_it_does: Captures orders, applies pre-trade risk and compliance checks, routes orders to venues or brokers, tracks executions and allocations, and feeds post-trade processing.
+      why_it_matters: Errors in order systems can cause large unintended trades within seconds, and outages can prevent firms from managing positions.
+      role_in_finance: Used by broker-dealers, asset managers and other market participants, often alongside execution management systems and algorithmic trading engines.
+      related_systems:
+        - Matching engines at exchanges and alternative trading systems
+        - Market data platforms
+        - Risk engines and post-trade systems
+      resilience_considerations: Firms need pre-trade risk limits, kill switches and tested deployment practices so that faulty software cannot send uncontrolled orders.
+      defensive_practices:
+        - Enforce pre-trade risk controls and limits
+        - Use rigorous testing, staged deployment and rollback for software changes
+        - Restrict access and monitor for unusual order activity
+      standards_and_resources:
+        - SEC Market Access Rule (Rule 15c3-5)
+        - FINRA guidance on algorithmic trading supervision
+    sources: [sec, finra]
+    related:
+      - technology:matching-engine
+      - technology:market-data-platform
+      - technology:risk-engines
+      - "ASSOCIATED_WITH incident:knight-capital-2012"
+      - "PROTECTED_BY control:secure-software-development"
+      - "PROTECTED_BY control:secure-configuration"
+      - "USED_IN institution:broker-dealer"
+      - "USED_IN institution:asset-manager"
+      - "USED_IN segment:capital-markets"
+    last_verified: 2026-12-20
+
+  - slug: matching-engine
+    name: Matching engine
+    category: Capital markets systems
+    summary: A matching engine is the core system of an exchange or trading venue that pairs buy and sell orders according to the venue's rules.
+    details:
+      layer: markets
+      what_it_does: Maintains order books, matches orders by price and time priority or other rules, and publishes trades and quotes.
+      why_it_matters: Matching engines determine prices and executions. Their reliability, fairness and speed are central to market integrity.
+      role_in_finance: Operated by exchanges and alternative trading systems; subject to SEC Regulation SCI for covered entities, which requires capacity, resilience and security standards.
+      related_systems:
+        - Order management systems at participants
+        - Market data platforms
+        - Clearing and settlement systems
+        - Market-wide circuit breaker and limit-up/limit-down mechanisms
+      resilience_considerations: Venues need backup sites, capacity planning and procedures for orderly halts and reopening. Market-wide events require coordination across venues.
+      defensive_practices:
+        - Apply strict change management and testing under Regulation SCI
+        - Maintain backup facilities and test failover with participants
+        - Monitor for disorderly trading and apply volatility controls
+      standards_and_resources:
+        - SEC Regulation SCI
+        - CPMI-IOSCO principles where applicable
+    sources: [sec]
+    related:
+      - technology:order-management-system
+      - technology:market-data-platform
+      - safeguard:market-circuit-breakers
+      - "ASSOCIATED_WITH incident:flash-crash-2010"
+      - "GUIDED_BY regulation:regulation-sci"
+      - "PROTECTED_BY control:secure-configuration"
+      - "USED_IN institution:securities-exchange"
+      - "USED_IN institution:alternative-trading-system"
+      - "USED_IN segment:capital-markets"
+    last_verified: 2026-12-20
+
+  - slug: market-data-platform
+    name: Market data platform
+    category: Capital markets systems
+    summary: Market data platforms collect, normalise and distribute prices, quotes, trades and reference data used for trading, valuation and risk management.
+    details:
+      layer: markets
+      what_it_does: Ingests feeds from exchanges and vendors, normalises and distributes them to trading, risk and valuation systems, and maintains reference data about instruments and entities.
+      why_it_matters: Inaccurate or stale data can cause trading errors, mispricing and incorrect risk measures.
+      role_in_finance: Supports trading desks, asset managers, risk and finance functions; depends on exchanges, consolidated feeds and data vendors.
+      related_systems:
+        - Order management systems and matching engines
+        - Risk engines
+        - Accounting and valuation systems
+      resilience_considerations: Firms depend on a limited number of data vendors. Redundant feeds, data quality checks and time synchronisation are important.
+      defensive_practices:
+        - Validate data quality and detect stale or anomalous prices
+        - Use redundant feeds and providers for critical data
+        - Synchronise clocks accurately across systems
+      standards_and_resources:
+        - SEC market data infrastructure rules
+        - FFIEC IT Examination Handbook, Architecture, Infrastructure, and Operations booklet
+    sources: [sec, ffiec-it-handbook]
+    related:
+      - technology:order-management-system
+      - technology:risk-engines
+      - dependency:market-and-reference-data
+      - dependency:time-synchronization
+      - "PROTECTED_BY control:anomaly-detection"
+      - "USED_IN segment:capital-markets"
+      - "USED_IN segment:investment-management"
+    last_verified: 2026-12-20
+
+  - slug: risk-engines
+    name: Risk engines
+    category: Capital markets systems
+    summary: Risk engines calculate exposures, margin requirements, value at risk, stress losses and capital measures across portfolios.
+    details:
+      layer: cross
+      what_it_does: Combines positions, market data and models to compute risk metrics for trading, credit, liquidity and capital management, and margin requirements at clearing organizations.
+      why_it_matters: Decisions about limits, margin, capital and liquidity depend on these calculations; errors or outages can leave firms or markets exposed.
+      role_in_finance: Used by banks, broker-dealers, asset managers, insurers and central counterparties, and feeds supervisory stress testing and regulatory reporting.
+      related_systems:
+        - Market data platforms
+        - Order management and position systems
+        - Regulatory reporting platforms
+      resilience_considerations: Risk calculations often run in demanding overnight or intraday batches. Failover and fallback methods are needed if engines or data are unavailable.
+      defensive_practices:
+        - Govern models under model risk management
+        - Validate input data and reconcile positions
+        - Restrict changes to models and parameters through change control
+      standards_and_resources:
+        - Interagency guidance on model risk management (SR 11-7)
+        - Basel Committee standards on market risk and capital
+        - CPMI-IOSCO Principles for Financial Market Infrastructures (margin)
+    sources: [frb-supervision, bcbs, cpmi-iosco-pfmi]
+    related:
+      - technology:market-data-platform
+      - technology:regulatory-reporting-platforms
+      - safeguard:margin-requirements
+      - safeguard:stress-testing
+      - safeguard:risk-based-capital
+      - "GUIDED_BY regulation:basel-iii"
+      - "PROTECTED_BY control:secure-configuration"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------- Insurance systems
+  - slug: policy-administration-system
+    name: Policy administration system
+    category: Insurance systems
+    summary: Policy administration systems are the core platforms insurers use to quote, issue, change, bill and renew insurance policies.
+    details:
+      layer: enterprise_it
+      what_it_does: Manages the policy life cycle, including rating, underwriting workflows, issuance, endorsements, billing and renewals, and holds policyholder records.
+      why_it_matters: These systems contain large amounts of personal information and drive premium revenue, so their security and availability are essential.
+      role_in_finance: The insurer's equivalent of a core banking system, connected to agent and customer portals, claims systems, reinsurance and financial reporting.
+      related_systems:
+        - Claims management systems
+        - Agent and customer portals
+        - Statutory and financial reporting
+      resilience_considerations: Many insurers run legacy platforms alongside modern systems, which complicates recovery and data protection.
+      defensive_practices:
+        - Classify and protect policyholder data
+        - Control and monitor access by agents and third parties
+        - Maintain tested backups and recovery plans
+      standards_and_resources:
+        - NAIC Insurance Data Security Model Law
+        - NYDFS 23 NYCRR Part 500 (for covered insurers)
+    sources: [naic, nydfs]
+    related:
+      - technology:claims-management-system
+      - "PROTECTED_BY control:data-classification"
+      - "PROTECTED_BY control:least-privilege-access"
+      - "PROTECTED_BY control:immutable-backups"
+      - "USED_IN institution:life-insurer"
+      - "USED_IN institution:property-casualty-insurer"
+      - "USED_IN segment:insurance"
+    last_verified: 2026-12-20
+
+  - slug: claims-management-system
+    name: Claims management system
+    category: Insurance systems
+    summary: Claims management systems record, investigate, adjust and pay insurance claims.
+    details:
+      layer: enterprise_it
+      what_it_does: Captures first notice of loss, assigns adjusters, manages documentation and reserves, detects suspicious claims and issues payments.
+      why_it_matters: Timely claims payment is the core promise of insurance, especially after disasters, and claims systems hold sensitive personal and health information.
+      role_in_finance: Connects policy administration, payment systems, fraud analytics, repair networks and reinsurers.
+      related_systems:
+        - Policy administration systems
+        - Fraud detection analytics
+        - Payment hubs for claim disbursements
+      resilience_considerations: Catastrophe events produce surges in claims; systems and staff need surge capacity and continuity plans.
+      defensive_practices:
+        - Detect fraudulent claims with analytics
+        - Verify changes to payee details before disbursement
+        - Protect personal and health information
+      standards_and_resources:
+        - NAIC Insurance Data Security Model Law
+        - NAIC resources on insurance fraud
+    sources: [naic]
+    related:
+      - technology:policy-administration-system
+      - technology:fraud-detection-analytics
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:payment-verification-procedures"
+      - "USED_IN institution:property-casualty-insurer"
+      - "USED_IN segment:insurance"
+    last_verified: 2026-12-20
+
+  # --------------------------------------------------- Security and compliance
+  - slug: fraud-detection-analytics
+    name: Fraud detection analytics
+    category: Security and compliance systems
+    summary: Fraud detection analytics score transactions, logins and applications for fraud risk using rules, machine learning and shared intelligence.
+    details:
+      layer: cross
+      what_it_does: Analyses transaction, device, behavioural and account data in real time or in batches to flag or block suspicious activity and support investigations.
+      why_it_matters: Fraud losses and customer harm depend heavily on how quickly suspicious activity is detected, particularly for instant payments that cannot be reversed easily.
+      role_in_finance: Used across card, ACH, wire, instant payments, digital banking, account opening and insurance claims.
+      related_systems:
+        - Card authorization platforms and payment hubs
+        - Online and mobile banking
+        - AML transaction monitoring
+        - Case management systems
+      resilience_considerations: Inline fraud scoring must meet tight latency targets and have defined behaviour if unavailable.
+      defensive_practices:
+        - Govern models and monitor for drift and bias
+        - Combine fraud, cyber and AML signals
+        - Tune to balance fraud losses against customer friction
+      standards_and_resources:
+        - Interagency guidance on model risk management (SR 11-7)
+        - NIST AI Risk Management Framework
+        - Nacha Operating Rules (fraud monitoring)
+    sources: [frb-supervision, nist-ai-rmf, nacha]
+    related:
+      - technology:aml-transaction-monitoring
+      - technology:ai-machine-learning
+      - technology:card-authorization-platform
+      - threat:account-takeover
+      - threat:authorized-push-payment-fraud
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:anomaly-detection"
+    last_verified: 2026-12-20
+
+  - slug: aml-transaction-monitoring
+    name: AML transaction monitoring
+    category: Security and compliance systems
+    summary: Anti-money laundering transaction monitoring systems look for patterns that may indicate money laundering, terrorist financing or other illicit activity, supporting suspicious activity reporting.
+    details:
+      layer: cross
+      what_it_does: Applies scenarios, rules and analytics to customer transactions and profiles, generates alerts for investigation and supports the filing of suspicious activity reports with FinCEN.
+      why_it_matters: Bank Secrecy Act compliance is a core obligation, and effective monitoring helps detect criminal use of the financial system.
+      role_in_finance: Used by banks, credit unions, broker-dealers, money services businesses and other covered institutions, alongside customer due diligence and sanctions screening.
+      related_systems:
+        - Core banking and payment systems
+        - Customer due diligence and know-your-customer systems
+        - Sanctions screening
+        - Case management
+      resilience_considerations: Data quality and completeness determine effectiveness; gaps in data feeds can leave activity unmonitored.
+      defensive_practices:
+        - Validate data feeds and scenario coverage regularly
+        - Govern models and tune scenarios using investigation outcomes
+        - Protect sensitive investigation and SAR information
+      standards_and_resources:
+        - Bank Secrecy Act and FinCEN regulations
+        - FFIEC BSA/AML Examination Manual
+    sources: [fincen, ffiec]
+    related:
+      - technology:fraud-detection-analytics
+      - technology:payment-hub
+      - "GUIDED_BY regulation:bank-secrecy-act"
+      - "GUIDED_BY regulation:usa-patriot-act"
+      - "PROTECTED_BY control:data-classification"
+      - course:aml-fundamentals
+    last_verified: 2026-12-20
+
+  - slug: identity-and-access-management
+    name: Identity and access management
+    category: Security and compliance systems
+    summary: Identity and access management systems control who can access which systems and data, for employees, contractors, service accounts and customers.
+    details:
+      layer: cross
+      what_it_does: Manages identities, authentication, single sign-on, multifactor authentication, role assignments, access reviews and privileged access.
+      why_it_matters: Most intrusions and fraud involve misuse of identities. Strong identity controls are a foundation for zero trust.
+      role_in_finance: Serves workforce and customer identity needs across all financial institution types and connects to cloud, mainframe and third-party systems.
+      related_systems:
+        - Directory services and single sign-on
+        - Privileged access management
+        - Customer identity and authentication services
+      resilience_considerations: Identity platforms are single points of failure; outages can lock staff and customers out. Break-glass procedures and redundancy are essential.
+      defensive_practices:
+        - Enforce phishing-resistant multifactor authentication for high-risk access
+        - Automate joiner, mover and leaver processes
+        - Monitor for suspicious authentication and privilege changes
+        - Protect identity infrastructure as a critical system
+      standards_and_resources:
+        - NIST SP 800-63 digital identity guidelines
+        - NIST SP 800-207 Zero Trust Architecture
+        - FFIEC guidance on authentication and access (2021)
+    sources: [nist-sp-800-63, nist-sp-800-207, ffiec]
+    related:
+      - technology:mainframe-platforms
+      - technology:cloud-infrastructure
+      - dependency:identity-verification
+      - "PROTECTED_BY control:multi-factor-authentication"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:least-privilege-access"
+      - "PROTECTED_BY control:zero-trust-architecture"
+    last_verified: 2026-12-20
+
+  - slug: hardware-security-modules
+    name: Hardware security modules
+    category: Security and compliance systems
+    summary: Hardware security modules are tamper-resistant devices that generate, store and use cryptographic keys, for example to verify PINs and protect payment messages.
+    details:
+      layer: cross
+      what_it_does: Performs cryptographic operations inside protected hardware so that keys never appear in plain text outside the device.
+      why_it_matters: Card payments, PIN verification, digital signatures and many secure communications rely on keys that must remain secret.
+      role_in_finance: Used by issuers, processors, card networks, payment systems and institutions for key management and signing.
+      related_systems:
+        - Card authorization platforms and ATM networks
+        - Payment hubs and messaging interfaces
+        - Public key infrastructure
+      resilience_considerations: HSMs need redundancy and secure key backup; losing keys can halt services.
+      defensive_practices:
+        - Use validated devices and manage them under dual control
+        - Maintain secure key backup and recovery
+        - Monitor HSM usage and configuration
+      standards_and_resources:
+        - FIPS 140-3
+        - PCI PTS HSM and PCI PIN Security Requirements
+    sources: [nist-fips-140-3, pci-ssc]
+    related:
+      - technology:card-authorization-platform
+      - technology:atm-network
+      - technology:post-quantum-cryptography
+      - dependency:cryptographic-infrastructure
+      - "PROTECTED_BY control:key-management"
+      - "PROTECTED_BY control:encryption-at-rest-and-in-transit"
+    last_verified: 2026-12-20
+
+  - slug: regulatory-reporting-platforms
+    name: Regulatory reporting platforms
+    category: Security and compliance systems
+    summary: Regulatory reporting platforms gather financial and risk data and produce reports that supervisors require, such as bank Call Reports, holding company reports, broker-dealer filings and insurer statutory statements.
+    details:
+      layer: enterprise_it
+      what_it_does: Extracts data from ledgers and source systems, applies regulatory definitions and validations, and submits reports in required formats.
+      why_it_matters: Supervisors and the public rely on accurate reports to monitor institutions and the financial system; these reports also feed public statistics.
+      role_in_finance: Supports filings such as FFIEC Call Reports for banks, FR Y-9C for holding companies, FOCUS reports for broker-dealers, NCUA Call Reports for credit unions and NAIC statutory statements for insurers.
+      related_systems:
+        - General ledger and core systems
+        - Risk engines
+        - Data warehouses
+      resilience_considerations: Reporting deadlines continue during disruptions; data lineage and controls help ensure accuracy.
+      defensive_practices:
+        - Maintain data lineage and reconciliation controls
+        - Restrict access to reporting data and submission credentials
+        - Review and approve reports before submission
+      standards_and_resources:
+        - FFIEC Central Data Repository and Call Report instructions
+        - SEC EDGAR filing requirements
+        - NAIC statutory reporting
+    sources: [ffiec, ncua, sec-edgar, naic]
+    related:
+      - technology:core-banking-system
+      - technology:risk-engines
+      - "PROTECTED_BY control:least-privilege-access"
+      - "PROTECTED_BY control:data-classification"
+      - course:reading-financial-statistics
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------- Infrastructure
+  - slug: mainframe-platforms
+    name: Mainframe platforms
+    category: Infrastructure
+    summary: Mainframes are high-reliability computers that many large financial institutions and processors use for high-volume transaction processing and record keeping.
+    details:
+      layer: enterprise_it
+      what_it_does: Runs core banking, card processing, settlement and batch workloads with very high throughput and availability.
+      why_it_matters: Many critical financial records and processes still run on mainframes, so their security and skilled support are essential.
+      role_in_finance: Hosts core systems at large banks, processors and insurers, often integrated with distributed and cloud systems through middleware and APIs.
+      related_systems:
+        - Core banking systems
+        - Card and payment processing
+        - Identity and access management
+      resilience_considerations: Specialised skills are scarce. Recovery requires replicated sites and careful batch restart procedures.
+      defensive_practices:
+        - Integrate mainframe access into enterprise identity and privileged access controls
+        - Send mainframe security logs to central monitoring
+        - Protect mainframe connections from distributed networks
+      standards_and_resources:
+        - FFIEC IT Examination Handbook, Architecture, Infrastructure, and Operations booklet
+        - NIST SP 800-53 Rev. 5
+    sources: [ffiec-it-handbook, nist-sp-800-53]
+    related:
+      - technology:core-banking-system
+      - technology:identity-and-access-management
+      - dependency:skilled-workforce
+      - dependency:data-centers
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:log-management"
+    last_verified: 2026-12-20
+
+  - slug: cloud-infrastructure
+    name: Cloud infrastructure
+    category: Infrastructure
+    summary: Cloud infrastructure provides computing, storage, data and application services on demand from providers, used by financial institutions for everything from email to core workloads.
+    details:
+      layer: enterprise_it
+      what_it_does: Supplies infrastructure, platform and software services that institutions configure and operate under a shared responsibility model.
+      why_it_matters: Cloud services can improve resilience and scalability but concentrate dependence on a small number of large providers.
+      role_in_finance: Used across the sector for analytics, digital channels, data storage and increasingly core and market workloads. Treasury's 2023 report examined the sector's adoption of cloud services.
+      related_systems:
+        - Identity and access management
+        - Security monitoring and posture management
+        - Applications and data platforms
+      resilience_considerations: Concentration risk, provider outages and misconfiguration are key concerns. Multi-region designs and exit planning help.
+      defensive_practices:
+        - Define shared responsibilities clearly with each provider
+        - Use continuous posture management and policy-as-code
+        - Treat identity as the main security boundary
+        - Plan for provider and region outages
+      standards_and_resources:
+        - Treasury report on the financial services sector's adoption of cloud services (2023)
+        - FFIEC statement on security in a cloud computing environment (2020)
+        - NIST SP 800-53 Rev. 5
+    sources: [treasury-cloud-report, ffiec, nist-sp-800-53]
+    related:
+      - threat:cloud-misconfiguration
+      - dependency:cloud-services
+      - guidance:third-party-concentration-risk
+      - "PROTECTED_BY control:cloud-security-posture"
+      - "PROTECTED_BY control:secure-configuration"
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "PROTECTED_BY control:zero-trust-architecture"
+      - sector:information-technology
+    last_verified: 2026-12-20
+
+  # --------------------------------------------------- Emerging technologies
+  - slug: ai-machine-learning
+    name: Artificial intelligence and machine learning
+    category: Emerging technologies
+    summary: Machine learning models learn patterns from data and are used in finance for fraud detection, credit decisions, trading, customer service and risk management.
+    details:
+      layer: cross
+      what_it_does: Builds predictive models from historical data to classify, score or forecast, for example scoring a payment for fraud risk or estimating default probability.
+      why_it_matters: AI can improve detection and efficiency but introduces model risk, bias, explainability challenges and new cybersecurity risks such as data poisoning.
+      role_in_finance: Used widely in fraud and AML analytics and increasingly in underwriting, operations and security. Supervisors apply existing model risk management, fair lending and consumer protection expectations to AI.
+      related_systems:
+        - Fraud detection analytics
+        - AML transaction monitoring
+        - Risk engines and underwriting systems
+      resilience_considerations: Model drift, data quality issues and dependence on third-party models and data require monitoring and fallback approaches.
+      defensive_practices:
+        - Govern models through model risk management and AI risk frameworks
+        - Monitor performance, drift and fairness
+        - Protect training data and model pipelines
+      standards_and_resources:
+        - NIST AI Risk Management Framework (2023)
+        - Interagency guidance on model risk management (SR 11-7)
+        - Treasury report on managing AI-specific cybersecurity risks in financial services (2024)
+    sources: [nist-ai-rmf, frb-supervision, treasury-ai-cyber-report]
+    related:
+      - technology:generative-ai
+      - technology:fraud-detection-analytics
+      - technology:aml-transaction-monitoring
+      - "PROTECTED_BY control:anomaly-detection"
+      - "PROTECTED_BY control:fraud-monitoring"
+      - course:emerging-technology-in-finance
+    last_verified: 2026-12-20
+
+  - slug: generative-ai
+    name: Generative AI
+    category: Emerging technologies
+    summary: Generative AI systems, such as large language models, create text, code, images or audio. Financial institutions are exploring them for productivity and customer service, while criminals use them to scale fraud and impersonation.
+    details:
+      layer: cross
+      what_it_does: Produces new content from prompts using models trained on large datasets.
+      why_it_matters: Generative AI can help employees and customers, but also raises risks of inaccurate outputs, data leakage, and AI-enabled phishing, deepfakes and synthetic identities.
+      role_in_finance: Mostly deployed for internal productivity, coding assistance and customer service support, with human oversight. Treasury's 2024 report described both its benefits and AI-specific cybersecurity risks for the sector.
+      related_systems:
+        - Customer service platforms
+        - Software development tools
+        - Knowledge management systems
+      resilience_considerations: Dependence on a few model providers and evolving regulation require careful third-party and model governance.
+      defensive_practices:
+        - Set acceptable use policies and data protection controls for AI tools
+        - Keep humans in the loop for consequential decisions
+        - Strengthen verification against AI-enabled impersonation
+        - Assess AI vendors under third-party risk management
+      standards_and_resources:
+        - NIST AI Risk Management Framework and its generative AI profile
+        - Treasury report on managing AI-specific cybersecurity risks in financial services (2024)
+        - FinCEN alert on fraud schemes involving deepfake media (2024)
+    sources: [nist-ai-rmf, treasury-ai-cyber-report, fincen]
+    related:
+      - technology:ai-machine-learning
+      - threat:synthetic-identity-deepfakes
+      - threat:phishing-social-engineering
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "PROTECTED_BY control:data-classification"
+      - "PROTECTED_BY control:security-awareness-training"
+    last_verified: 2026-12-20
+
+  - slug: instant-payments-fednow
+    name: Instant payments (FedNow and RTP)
+    category: Emerging technologies
+    summary: Instant payment systems let money move between accounts at different institutions within seconds, at any time of day, every day. In the United States, The Clearing House's RTP network launched in 2017 and the Federal Reserve's FedNow Service launched in July 2023.
+    details:
+      layer: payments
+      what_it_does: Transfers funds in real time with immediate availability to the recipient and final settlement, using ISO 20022 messages, around the clock.
+      why_it_matters: Instant payments improve speed and convenience but leave little time to intervene against fraud, and require round-the-clock operations and liquidity management.
+      role_in_finance: The FedNow Service, operated by the Federal Reserve Banks, went live on July 20, 2023. The RTP network, operated by The Clearing House, has operated since 2017. Participation in both is voluntary and growing.
+      related_systems:
+        - Payment hubs
+        - Fraud detection analytics
+        - Liquidity management systems
+        - ISO 20022 messaging
+      resilience_considerations: Continuous operation requires systems, staffing and liquidity arrangements that work outside traditional banking hours.
+      defensive_practices:
+        - Score payments for fraud in real time and set risk-based limits
+        - Monitor receiving accounts for scam proceeds
+        - Use confirmation and warning features to reduce scams
+        - Plan for 24x7 incident response and liquidity management
+      standards_and_resources:
+        - Federal Reserve FedNow Service resources
+        - The Clearing House RTP network resources
+        - ISO 20022 message standards
+    sources: [frb-fednow, frb-fednow-launch, tch-rtp, iso-20022]
+    related:
+      - technology:payment-hub
+      - technology:iso-20022
+      - technology:fraud-detection-analytics
+      - instrument:instant-payment
+      - threat:authorized-push-payment-fraud
+      - org:federal-reserve-banks
+      - org:the-clearing-house
+      - "PROTECTED_BY control:fraud-monitoring"
+      - "PROTECTED_BY control:payment-verification-procedures"
+      - "USED_IN segment:payment-systems"
+      - course:how-payments-work
+    last_verified: 2026-12-20
+
+  - slug: tokenization-dlt
+    name: Tokenization and distributed ledger technology
+    category: Emerging technologies
+    summary: Distributed ledger technology records transactions on a shared ledger maintained by multiple parties, and tokenization represents assets such as deposits, securities or funds as digital tokens on such ledgers.
+    details:
+      layer: cross
+      what_it_does: Uses cryptographic techniques and consensus mechanisms to maintain a shared record of ownership and transfers, potentially enabling programmable and near-real-time settlement.
+      why_it_matters: Tokenization may change how assets are issued, traded and settled, but raises questions about legal finality, interoperability, operational resilience, illicit finance and cybersecurity, including key management.
+      role_in_finance: Institutions are piloting tokenized deposits, tokenized money market funds and Treasury securities, and stablecoins. The GENIUS Act, signed in July 2025, established a federal framework for payment stablecoins.
+      related_systems:
+        - Custody and key management systems
+        - Payment and settlement systems
+        - AML and sanctions screening
+      resilience_considerations: Smart contract errors, key compromise and network outages can cause losses that are hard to reverse.
+      defensive_practices:
+        - Protect private keys with hardware security modules and strong governance
+        - Review and test smart contracts independently
+        - Apply AML, sanctions and third-party risk controls to digital asset activities
+      standards_and_resources:
+        - GENIUS Act (2025)
+        - BIS and CPMI publications on tokenization
+        - FSB recommendations on crypto-asset activities
+    sources: [congress-gov, bis, fsb]
+    related:
+      - technology:cbdc-research
+      - technology:hardware-security-modules
+      - instrument:stablecoin
+      - "GUIDED_BY regulation:genius-act"
+      - "PROTECTED_BY control:key-management"
+      - "PROTECTED_BY control:third-party-risk-management"
+    last_verified: 2026-12-20
+
+  - slug: cbdc-research
+    name: Central bank digital currency research
+    category: Emerging technologies
+    summary: A central bank digital currency (CBDC) would be a digital form of central bank money available to the public. The Federal Reserve researched the topic but has not issued a CBDC, and a January 2025 executive order prohibited federal agencies from taking action to establish one.
+    details:
+      layer: cross
+      what_it_does: Research has examined how a digital form of central bank liability could be designed, distributed and secured, and what its effects on banks, payments and privacy might be.
+      why_it_matters: CBDC choices affect monetary policy, financial stability, privacy and the role of banks; many central banks around the world have studied or piloted them.
+      role_in_finance: The Federal Reserve published a discussion paper on the topic in January 2022 and the Federal Reserve Bank of Boston conducted technical research with MIT (Project Hamilton). Executive Order 14178, signed January 23, 2025, prohibits agencies from undertaking actions to establish, issue or promote a CBDC in the United States.
+      related_systems:
+        - Payment systems
+        - Tokenization and distributed ledger research
+        - Privacy-enhancing technologies
+      resilience_considerations: Any digital money system would require very high availability, offline capability considerations, and strong cyber resilience.
+      defensive_practices:
+        - Track international developments that affect cross-border payments
+        - Understand privacy and cybersecurity design trade-offs studied in research
+      standards_and_resources:
+        - Federal Reserve CBDC resources
+        - Executive Order 14178 (2025)
+        - BIS research on CBDCs
+    sources: [frb-cbdc, eo-14178, bis]
+    related:
+      - technology:tokenization-dlt
+      - technology:privacy-enhancing-technologies
+      - org:federal-reserve-board
+      - org:bis
+    last_verified: 2026-12-20
+
+  - slug: post-quantum-cryptography
+    name: Post-quantum cryptography
+    category: Emerging technologies
+    summary: Post-quantum cryptography uses algorithms designed to resist attacks by future quantum computers. NIST published its first post-quantum standards, FIPS 203, 204 and 205, in August 2024.
+    details:
+      layer: cross
+      what_it_does: Replaces public-key algorithms such as RSA and elliptic curve cryptography, which large quantum computers could break, with quantum-resistant key establishment and digital signature algorithms.
+      why_it_matters: Financial data with long confidentiality needs could be captured now and decrypted later. Migrating the sector's cryptography will take many years.
+      role_in_finance: Institutions are building cryptographic inventories, engaging vendors and planning migration roadmaps; payment networks, HSM vendors and standards bodies are preparing for the transition.
+      related_systems:
+        - Hardware security modules and key management
+        - Public key infrastructure and TLS
+        - Payment and messaging protocols
+      resilience_considerations: Migration affects many systems and partners and must be coordinated to avoid interoperability failures.
+      defensive_practices:
+        - Build an inventory of cryptographic use and dependencies
+        - Design for crypto-agility so algorithms can be changed
+        - Prioritise data and systems with long-lived confidentiality needs
+        - Engage vendors on post-quantum roadmaps
+      standards_and_resources:
+        - NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA)
+        - NIST Post-Quantum Cryptography project
+    sources: [nist-fips-203, nist-pqc]
+    related:
+      - technology:hardware-security-modules
+      - dependency:cryptographic-infrastructure
+      - "PROTECTED_BY control:key-management"
+      - "PROTECTED_BY control:encryption-at-rest-and-in-transit"
+    last_verified: 2026-12-20
+
+  - slug: privacy-enhancing-technologies
+    name: Privacy-enhancing technologies
+    category: Emerging technologies
+    summary: Privacy-enhancing technologies, such as secure multiparty computation, homomorphic encryption, federated learning and differential privacy, let organizations analyse or share data while limiting exposure of the underlying information.
+    details:
+      layer: cross
+      what_it_does: Allows computations or model training across datasets without revealing raw data to all parties, or adds protections that limit what can be learned about individuals.
+      why_it_matters: Collaboration on fraud and financial crime detection is limited by privacy and confidentiality constraints; these technologies may allow more sharing with less risk.
+      role_in_finance: Being explored for cross-institution fraud and AML analytics, data sharing and analytics on sensitive customer information, mostly in research and pilot stages.
+      related_systems:
+        - Fraud and AML analytics
+        - Data platforms
+        - AI and machine learning systems
+      resilience_considerations: Performance overhead, complexity and immature tooling limit current use.
+      defensive_practices:
+        - Evaluate privacy guarantees carefully and validate implementations
+        - Combine with governance and legal agreements
+      standards_and_resources:
+        - NIST Privacy Framework
+        - NIST work on privacy-enhancing cryptography
+    sources: [nist-privacy-framework]
+    related:
+      - technology:ai-machine-learning
+      - technology:aml-transaction-monitoring
+      - "PROTECTED_BY control:data-classification"
+    last_verified: 2026-12-20
+
+  - slug: embedded-finance
+    name: Embedded finance
+    category: Emerging technologies
+    summary: Embedded finance places financial products, such as payments, accounts, cards or loans, inside non-financial platforms, often through partnerships between banks and fintech companies (banking-as-a-service).
+    details:
+      layer: cross
+      what_it_does: Lets businesses offer financial services to their customers through APIs provided by a bank, often with a fintech intermediary managing the customer relationship and technology.
+      why_it_matters: Embedded finance expands access and convenience but complicates compliance, consumer protection, data security and accountability among partners.
+      role_in_finance: Bank-fintech arrangements have attracted supervisory attention, including a 2024 interagency statement on arrangements between banks and third parties to deliver deposit products and services.
+      related_systems:
+        - Open banking APIs
+        - Core banking and ledgering systems
+        - Fraud and AML monitoring
+      resilience_considerations: Reconciliation between bank and fintech ledgers is critical; failure of an intermediary can disrupt customer access to funds.
+      defensive_practices:
+        - Manage fintech partners under third-party risk management
+        - Reconcile customer balances across partner ledgers
+        - Secure APIs and monitor for fraud and AML risk
+      standards_and_resources:
+        - Interagency Guidance on Third-Party Relationships, Risk Management (2023)
+        - OWASP API Security Top 10
+    sources: [federal-register, owasp-api-security, fdic-deposit-insurance]
+    related:
+      - technology:open-banking-apis
+      - institution:fintech-platform
+      - "PROTECTED_BY control:third-party-risk-management"
+      - "PROTECTED_BY control:api-security"
+      - "GUIDED_BY regulation:interagency-tprm-guidance"
+    last_verified: 2026-12-20

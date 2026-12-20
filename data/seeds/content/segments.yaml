@@ -1,0 +1,398 @@
+# Profiles of the nine financial sector components used throughout the Atlas (component_number 1-9).
+# Educational, industry-level descriptions. No statistics are stated here: quantitative figures are served
+# from statistical_observations with provenance. Nothing here describes a specific institution's systems,
+# security posture or locations.
+table: segments
+sources:
+  - {slug: fhfa-home, name: "Federal Housing Finance Agency", publisher: "Federal Housing Finance Agency", url: "https://www.fhfa.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: msrb-home, name: "Municipal Securities Rulemaking Board", publisher: "Municipal Securities Rulemaking Board", url: "https://www.msrb.org/", license: "Publisher terms of use", access_method: manual}
+  - {slug: sipc-home, name: "Securities Investor Protection Corporation", publisher: "Securities Investor Protection Corporation", url: "https://www.sipc.org/", license: "Publisher terms of use", access_method: manual}
+  - {slug: dtcc-home, name: "The Depository Trust & Clearing Corporation", publisher: "DTCC", url: "https://www.dtcc.com/", license: "Publisher terms of use", access_method: manual}
+  - {slug: ginnie-mae-home, name: "Ginnie Mae", publisher: "Government National Mortgage Association", url: "https://www.ginniemae.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+items:
+  - slug: depository-institutions
+    name: Depository institutions
+    category: Banking
+    component_number: 1
+    naics: ["5221", "52211", "52218"]
+    summary: Banks and savings institutions take deposits, make loans and move money for households, businesses and governments. They are the place where most people keep their money and the main channel through which the Federal Reserve's policy reaches the economy.
+    details:
+      what_it_is: The component made up of commercial banks, savings banks and savings associations (thrifts) that accept federally insured deposits and use them to fund loans and investments. In NAICS these institutions are classified under 5221, depository credit intermediation, with commercial banking in 52211 and savings institutions in 52218. Credit unions are also depository institutions but are profiled as their own component because of their cooperative structure and separate regulator.
+      why_it_matters: Deposits are the money most households and firms actually spend, so the safety of banks and the reliability of their payment services are central to everyday economic life. Banks also perform maturity transformation - funding long-term loans with short-term deposits - which supports lending to homes and businesses but creates the liquidity risk that deposit insurance, supervision and the central bank's lender-of-last-resort role exist to manage.
+      major_functions:
+        - "Deposit taking: checking, savings and time deposits for consumers, businesses and public bodies"
+        - "Lending: mortgages, commercial and industrial loans, commercial real estate, consumer and agricultural credit"
+        - "Payments: originating and receiving ACH, wire, card, check and instant payments for customers"
+        - "Treasury and cash management services for businesses and governments"
+        - "Custody, trust and wealth services at larger institutions"
+        - "Holding reserves at the Federal Reserve and transmitting monetary policy to the wider economy"
+      value_chain:
+        - "Funding: deposits, borrowings from Federal Home Loan Banks, wholesale funding and equity capital"
+        - "Origination: underwriting loans and booking them on the balance sheet or selling them to investors"
+        - "Servicing: collecting payments, managing escrow and working with borrowers in difficulty"
+        - "Payments and settlement: moving funds through ACH, Fedwire, card networks and instant payment rails"
+        - "Risk and capital management: liquidity buffers, investment portfolios, interest-rate risk management and capital planning"
+      key_institution_types: [Community banks, Regional banks, Large banking organizations, Savings institutions]
+      trends:
+        - Digital and mobile channels replacing many routine branch transactions
+        - Adoption of instant payments through FedNow and the RTP network
+        - Growing reliance on core processors, cloud providers and other third parties
+        - Partnerships with fintech firms, sometimes described as banking-as-a-service
+        - Renewed attention to uninsured deposits, interest-rate risk and liquidity after the 2023 regional bank stress
+        - Consolidation that steadily reduces the number of separately chartered banks
+      risks_and_resilience: Core risks are credit risk, interest-rate risk, liquidity risk and operational risk, including cyber risk and third-party risk. The U.S. safety net combines capital and liquidity rules, regular supervision and examination, FDIC deposit insurance, prompt corrective action, Federal Reserve discount window lending and an orderly resolution process for failed banks. Operationally, banks are expected to maintain business continuity plans, tested backups, incident response plans and to notify their primary federal regulator of significant computer-security incidents.
+      sections:
+        - "How a bank works :: A bank's balance sheet is the simplest way to understand it. On one side are its liabilities - mostly customer deposits - and its equity capital. On the other side are its assets - loans, securities and reserves held at the Federal Reserve. The bank earns the difference between what it earns on assets and what it pays for funding, and its capital absorbs losses if borrowers do not repay."
+        - "Charters and regulators :: A U.S. bank chooses a national charter from the Office of the Comptroller of the Currency or a state charter from its state banking department. State banks that join the Federal Reserve System are supervised by the Federal Reserve, and other insured state banks by the FDIC, in each case together with the state. Companies that own banks are bank holding companies supervised by the Federal Reserve. This layered arrangement is often called the dual banking system."
+        - "Deposit insurance :: The FDIC insures deposits at member banks and savings institutions up to the standard maximum of $250,000 per depositor, per insured bank, for each account ownership category. Insurance is funded by premiums paid by banks, not by taxpayers, and it is designed to remove the incentive for insured depositors to run on a bank."
+        - "Liquidity and runs :: Because deposits can be withdrawn on demand while loans are repaid over years, a bank that loses depositor confidence can be forced to sell assets at a loss. Banks manage this with liquid asset buffers, diversified funding, contingency funding plans and access to the Federal Reserve discount window. The 2023 regional bank failures showed how quickly uninsured deposits can leave when information spreads through social media and digital banking."
+        - "Size tiers :: Rules scale with size and complexity. Community banks focus on local lending and relationship banking. Regional banks operate across several states. The largest banking organizations are subject to enhanced prudential standards, stress testing, resolution planning and, for the global systemically important banks, additional capital surcharges."
+        - "Payments role :: Banks are the access point to almost every U.S. payment system. They hold the accounts that ACH debits and credits post to, send and receive wires over Fedwire and CHIPS, issue debit and credit cards and connect customers to instant payment services. A bank's operational outage therefore affects not only its own customers but everyone they pay."
+        - "Technology and third parties :: Many banks, especially smaller ones, run their deposit and loan accounts on core banking systems provided by a small number of specialist processors. Online and mobile banking, card processing and fraud analytics are also commonly outsourced. Interagency guidance makes clear that a bank remains responsible for risks arising from these relationships."
+        - "Cybersecurity expectations :: Banks are examined against the FFIEC IT Examination Handbook, must protect customer information under the Gramm-Leach-Bliley Act and must notify their primary federal regulator of a qualifying computer-security incident as soon as possible and no later than 36 hours after determining it occurred. Many also use the NIST Cybersecurity Framework to organize their programs."
+        - "Reading banking statistics :: The FDIC publishes quarterly data on every insured institution, and its Quarterly Banking Profile summarizes industry trends. The Statistics module in this Atlas charts these series with their source, period and definitions so that differences between total assets, deposits, number of institutions and other measures are clear."
+    sources: [fdic-sdi, fdic-qbp, fdic-deposit-insurance, frb-supervision, occ, ffiec-it-handbook, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5221", "BELONGS_TO industry:52211", "BELONGS_TO industry:52218", "institution:community-bank", "institution:regional-bank", "institution:large-banking-organization", "institution:savings-institution", "REGULATED_BY org:occ", "REGULATED_BY org:fdic", "REGULATED_BY org:federal-reserve-board", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:bank-secrecy-act", "REGULATED_BY regulation:basel-iii", "REGULATED_BY regulation:computer-security-incident-notification-rule", "GUIDED_BY regulation:ffiec-it-handbook", "GUIDED_BY regulation:interagency-tprm-guidance", "PROTECTED_BY safeguard:deposit-insurance", "PROTECTED_BY safeguard:lender-of-last-resort", "PROTECTED_BY safeguard:liquidity-coverage-ratio", "PROTECTED_BY safeguard:risk-based-capital", "instrument:demand-deposit", "instrument:savings-deposit", "instrument:certificate-of-deposit", "instrument:commercial-industrial-loan", "technology:core-banking-system", "technology:online-banking-platform", "DEPENDS_ON_CATEGORY dependency:core-processing-providers", "DEPENDS_ON_CATEGORY dependency:central-bank-liquidity", "DEPENDS_ON_CATEGORY dependency:payment-messaging-networks", "threat:ransomware", "threat:account-takeover", "incident:svb-regional-bank-stress-2023", "course:banking-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: credit-unions
+    name: Credit unions
+    category: Banking
+    component_number: 2
+    naics: ["52213"]
+    summary: Credit unions are not-for-profit financial cooperatives owned by their members. They offer savings, loans and payment services much like banks, but return earnings to members through lower loan rates, higher savings rates or lower fees.
+    details:
+      what_it_is: Depository institutions organized as member-owned cooperatives. Each member typically has one vote in electing a volunteer board, regardless of how much money they hold at the credit union. Membership is limited to a defined field of membership, such as employees of an employer, residents of a community or members of an association. NAICS classifies credit unions in 52213.
+      why_it_matters: Credit unions serve a large number of households and are especially important in some communities, workplaces and rural areas. Their cooperative structure and focus on consumer lending make them a distinct part of the deposit and consumer credit system, and the many small credit unions depend heavily on shared service providers.
+      major_functions:
+        - "Share accounts (savings), share draft accounts (checking) and share certificates"
+        - "Consumer lending, especially auto loans, credit cards and personal loans"
+        - "Residential mortgages and, at some credit unions, member business loans"
+        - "Payment services: debit cards, ACH, wires, bill pay and instant payments"
+        - "Financial education and counseling for members"
+      value_chain:
+        - "Member savings provide most of the funding"
+        - "Loans are made to members within the field of membership"
+        - "Corporate credit unions provide liquidity, investment and payment services to member credit unions"
+        - "Credit union service organizations (CUSOs) share technology, lending and back-office capabilities"
+        - "Shared branching and surcharge-free ATM networks extend access across institutions"
+      key_institution_types: [Federal credit unions, State-chartered credit unions, Corporate credit unions]
+      trends:
+        - Continued consolidation through mergers of smaller credit unions
+        - Shared technology platforms and CUSOs that give small institutions modern digital services
+        - Growth in mortgage and member business lending
+        - Adoption of instant payments and mobile-first services
+        - Attention to third-party and vendor oversight, since many credit unions outsource core systems
+      risks_and_resilience: Credit unions face the same credit, interest-rate, liquidity and operational risks as banks, with concentration in consumer lending and a dependence on a small number of core and card processors. Member shares at federally insured credit unions are protected by the National Credit Union Share Insurance Fund, administered by the NCUA. The NCUA's Central Liquidity Facility and access to the Federal Reserve discount window provide liquidity backstops, and federally insured credit unions must report qualifying cyber incidents to the NCUA.
+      sections:
+        - "Cooperative structure :: A credit union is owned by the people who use it. Members elect a board of directors, usually volunteers, on a one-member, one-vote basis. Because there are no outside shareholders to pay, surplus earnings are retained as capital or returned to members."
+        - "Charters and supervision :: Federal credit unions are chartered and supervised by the National Credit Union Administration. State-chartered credit unions are supervised by state regulators, and most are also federally insured by the NCUA, which gives the NCUA an examination role as insurer."
+        - "Share insurance :: Deposits at federally insured credit unions are called shares and are insured by the National Credit Union Share Insurance Fund up to the same $250,000 standard maximum that applies to FDIC-insured banks. The fund is backed by the full faith and credit of the United States."
+        - "Field of membership :: A credit union can serve only people who share a defined common bond, such as working for the same employer, belonging to the same association or living in the same community. This is one of the main legal differences from banks, along with federal tax exemption for credit unions."
+        - "Shared services :: Many credit unions are small, so they rely on corporate credit unions, CUSOs, shared branching networks and third-party core processors. These arrangements make modern services affordable but concentrate operational risk in a few providers, which is why vendor oversight and contingency planning are central resilience topics for the component."
+        - "Consumer lending focus :: Auto loans, credit cards, personal loans and mortgages make up most credit union lending. This concentration ties credit union performance closely to household finances, employment and the auto and housing markets."
+        - "Reading credit union statistics :: The NCUA publishes quarterly call report data for every federally insured credit union. The Statistics module charts selected aggregates with their source and period."
+    sources: [ncua, census-naics, frb-supervision, applied-insight-editorial]
+    related: ["BELONGS_TO industry:52213", "institution:credit-union", "REGULATED_BY org:ncua", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:bank-secrecy-act", "REGULATED_BY regulation:regulation-e", "GUIDED_BY regulation:ffiec-it-handbook", "GUIDED_BY regulation:interagency-tprm-guidance", "PROTECTED_BY safeguard:deposit-insurance", "PROTECTED_BY safeguard:lender-of-last-resort", "instrument:savings-deposit", "instrument:auto-loan", "instrument:credit-card-credit", "instrument:residential-mortgage", "technology:core-banking-system", "technology:mobile-banking", "DEPENDS_ON_CATEGORY dependency:core-processing-providers", "DEPENDS_ON_CATEGORY dependency:cloud-services", "threat:third-party-compromise", "threat:account-takeover", "segment:depository-institutions", "segment:consumer-commercial-credit", "category:depository-credit", "course:banking-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: insurance
+    name: Insurance
+    category: Insurance
+    component_number: 3
+    naics: ["524", "5241", "52411", "52412", "52413", "5242", "52421", "52429"]
+    summary: Insurers pool risk. Households and businesses pay premiums so that the losses of the few who suffer a death, accident, fire, storm or lawsuit can be paid from the premiums of the many. Insurers are also among the largest long-term investors in the economy.
+    details:
+      what_it_is: The component made up of life and health insurers, property and casualty insurers, reinsurers and the agencies, brokers and service firms that support them. NAICS 5241 covers insurance carriers - direct life, health and medical (52411), direct property and casualty and other direct insurers (52412) and reinsurers (52413) - and 5242 covers agencies, brokerages and other insurance-related activities such as claims adjusting and third-party administration.
+      why_it_matters: Insurance lets people and firms take on mortgages, run businesses, build infrastructure and recover from disasters without risking ruin from a single event. Life insurers and annuity writers manage long-term savings and retirement income, and the premiums insurers hold before paying claims are invested in bonds, mortgages and other assets that finance the wider economy.
+      major_functions:
+        - "Underwriting: deciding which risks to accept and at what price"
+        - "Claims: investigating losses and paying policyholders"
+        - "Investment management of premiums and reserves"
+        - "Risk transfer to reinsurers and to capital markets"
+        - "Distribution through agents, brokers, direct channels and digital platforms"
+        - "Retirement and income products such as annuities"
+      value_chain:
+        - "Distribution: agents, brokers and direct channels sell policies"
+        - "Underwriting and pricing using actuarial models and data"
+        - "Policy administration and premium collection"
+        - "Reserving and investment of premiums"
+        - "Reinsurance and catastrophe risk transfer"
+        - "Claims handling, adjusting and payment"
+      key_institution_types: [Life insurers, Property and casualty insurers, Reinsurers, Insurance agencies and brokerages]
+      trends:
+        - Rising attention to losses from severe weather, wildfire and other natural catastrophes
+        - Growth of cyber insurance and the challenge of modeling aggregated cyber risk
+        - Use of data analytics and artificial intelligence in underwriting and claims, with regulatory attention to fairness
+        - Growth of insurance-linked securities such as catastrophe bonds
+        - Life insurers' expanding role in retirement income and in private credit investment
+      risks_and_resilience: Insurers face underwriting risk (claims above expectations), catastrophe risk, investment and interest-rate risk, and operational and cyber risk, especially given the large volumes of personal and health information they hold. In the United States insurance is regulated primarily by the states, which set solvency standards including NAIC risk-based capital requirements and examine insurers. State guaranty associations protect policyholders if an insurer fails. Reinsurance and catastrophe bonds spread large losses across global markets.
+      sections:
+        - "How insurance works :: An insurer collects premiums from many policyholders, sets aside reserves to pay expected future claims and invests the money in the meantime. The law of large numbers makes the total losses of a large pool more predictable than the loss of any single policyholder, which is what makes pooling work."
+        - "Life, health and annuities :: Life insurers pay a benefit when the insured person dies and, through annuities, convert savings into income for retirement. Because these promises can last decades, life insurers invest heavily in long-term bonds and mortgages and are sensitive to interest rates."
+        - "Property and casualty :: Property and casualty insurers cover homes, vehicles, businesses and liability for harm to others. Their policies usually renew each year, and their results are driven by accidents, crime, lawsuits and natural catastrophes."
+        - "Reinsurance :: Reinsurers insure insurers. By taking on part of large or concentrated risks, they let primary insurers write more business and survive extreme events. Reinsurance is a global market, so a disaster in one country is often shared by reinsurers around the world."
+        - "State-based regulation :: Under the McCarran-Ferguson Act of 1945, the business of insurance in the United States is regulated mainly by the states. State insurance commissioners license insurers and agents, approve many rates and policy forms, and monitor solvency. The National Association of Insurance Commissioners coordinates standards such as model laws and risk-based capital. The Federal Insurance Office in the Treasury Department, created by the Dodd-Frank Act, monitors the industry but does not regulate it."
+        - "Policyholder protection :: If an insurer becomes insolvent, state guaranty associations pay covered claims up to limits set by state law, funded by assessments on other insurers licensed in the state."
+        - "Data and cyber risk :: Insurers collect sensitive personal, financial and health information and depend on policy administration and claims systems. Many states have adopted versions of the NAIC Insurance Data Security Model Law, and New York's cybersecurity regulation applies to insurers licensed there. Insurers are also exposed to cyber risk on the other side of the balance sheet through the cyber policies they write."
+        - "Catastrophe and climate :: Severe convective storms, hurricanes, wildfires and floods drive large property losses. Insurers use catastrophe models, reinsurance and capital market instruments to manage this exposure, and rising losses affect the availability and price of coverage in some regions."
+    sources: [naic, iais, census-naics, frb-financial-stability-report, nydfs, applied-insight-editorial]
+    related: ["BELONGS_TO industry:524", "BELONGS_TO industry:5241", "BELONGS_TO industry:5242", "institution:life-insurer", "institution:property-casualty-insurer", "institution:reinsurer", "REGULATED_BY org:naic", "org:us-treasury", "org:iais", "org:amer-council-life-insurers", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:nydfs-part-500", "PROTECTED_BY safeguard:insurance-risk-based-capital", "PROTECTED_BY safeguard:insurance-guaranty-funds", "instrument:life-insurance-policy", "instrument:annuity", "instrument:property-casualty-policy", "instrument:reinsurance-contract", "instrument:catastrophe-bond", "class:insurance-products", "technology:policy-administration-system", "technology:claims-management-system", "guidance:climate-related-financial-risk", "threat:data-breach", "threat:ransomware", "category:insurance-carriers", "category:insurance-agencies-services", "course:insurance-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: capital-markets
+    name: Capital markets
+    category: Markets
+    component_number: 4
+    naics: ["523", "5231", "52315", "52316", "5232", "52321", "52391"]
+    summary: Capital markets are where governments and companies raise money by selling stocks and bonds, and where investors buy, sell and hedge those and related instruments. Broker-dealers, exchanges and trading venues connect buyers and sellers.
+    details:
+      what_it_is: The component that covers primary markets, where new securities are issued, and secondary markets, where existing securities and derivatives are traded. It includes broker-dealers and investment banks (NAICS 52315), commodity contract intermediaries (52316), securities and commodity exchanges (52321) and other intermediaries (52391). Clearing and settlement utilities are profiled separately under financial market utilities, and fund managers under investment management.
+      why_it_matters: Capital markets channel savings into investment. They finance government deficits, corporate expansion, infrastructure and housing, and they provide prices that guide decisions across the economy. The U.S. Treasury market in particular is a benchmark for interest rates worldwide and a key source of safe, liquid collateral.
+      major_functions:
+        - "Capital formation: underwriting initial public offerings, follow-on offerings and bond issues"
+        - "Secondary trading of equities, fixed income, options, futures and other derivatives"
+        - "Market making and liquidity provision"
+        - "Price discovery and publication of market data"
+        - "Brokerage and custody for retail and institutional investors"
+        - "Risk transfer and hedging through derivatives"
+      value_chain:
+        - "Issuers: governments, municipalities and companies seeking funding"
+        - "Underwriters and dealers: price and distribute new securities"
+        - "Trading venues: exchanges, alternative trading systems and dealer networks"
+        - "Brokers: route investor orders and provide access"
+        - "Clearing and settlement: central counterparties and central securities depositories"
+        - "Investors: households, funds, insurers, pensions, banks and foreign investors"
+      key_institution_types: [Broker-dealers, Securities exchanges, Alternative trading systems, Futures commission merchants]
+      trends:
+        - Shortening of the U.S. standard settlement cycle for most securities trades to one business day (T+1) in 2024
+        - Expansion of central clearing for U.S. Treasury cash and repo transactions under SEC rules being phased in
+        - Electronic and algorithmic trading across most asset classes
+        - Growth of retail participation through mobile brokerage apps
+        - Exploration of tokenized securities and distributed ledger settlement
+      risks_and_resilience: Key risks include market risk, liquidity risk, counterparty risk and operational risk in highly automated trading systems, where a software error can create losses within minutes. Resilience tools include market-wide circuit breakers and limit-up/limit-down bands, central clearing with margin requirements, SEC Regulation SCI for critical market systems, FINRA oversight of broker-dealers and SIPC protection for customers of failed brokerages.
+      sections:
+        - "Primary and secondary markets :: In the primary market, an issuer sells new securities to investors, usually with help from an investment bank that underwrites the deal. In the secondary market, investors trade those securities with each other. A deep secondary market makes investors more willing to buy in the primary market, because they know they can sell later."
+        - "Equity markets :: Stocks represent ownership in companies. U.S. equities trade on registered national securities exchanges, on alternative trading systems and through broker-dealers that execute orders internally. A national market system links these venues through rules on order protection and consolidated market data."
+        - "Fixed income markets :: Bonds are mostly traded over the counter between dealers and their clients. The Treasury market is the largest and most liquid, followed by markets for agency mortgage-backed securities, corporate bonds and municipal bonds. Fixed income trading has become increasingly electronic but still relies heavily on dealer balance sheets."
+        - "Derivatives markets :: Futures and listed options trade on exchanges and are centrally cleared. Swaps and other over-the-counter derivatives are traded bilaterally or on swap execution facilities, and since the Dodd-Frank Act many standardized swaps must be centrally cleared and reported to swap data repositories."
+        - "Regulators :: The SEC oversees securities markets under the Securities Act of 1933 and the Securities Exchange Act of 1934. The CFTC oversees futures, options on futures and most swaps under the Commodity Exchange Act. FINRA, a self-regulatory organization overseen by the SEC, writes and enforces rules for broker-dealers, and the Municipal Securities Rulemaking Board writes rules for municipal market dealers."
+        - "Investor protection :: Broker-dealers must keep customer securities and cash separate from their own under the SEC's customer protection rule. If a member brokerage fails, the Securities Investor Protection Corporation works to return customer property and provides protection up to statutory limits. SIPC does not protect against market losses."
+        - "Market structure and stress :: Episodes such as the 2010 flash crash and the March 2020 Treasury market stress showed how quickly liquidity can disappear in electronic markets. Circuit breakers, trading pauses and central bank facilities are designed to slow disorderly declines and restore functioning."
+        - "Operational resilience :: Exchanges, large ATSs, clearing agencies and certain other entities are subject to Regulation SCI, which requires capacity, integrity, resilience and security of their key systems, business continuity testing and notification of systems events. Public companies must also disclose material cybersecurity incidents under SEC rules."
+    sources: [sec, finra, cftc, sipc-home, msrb-home, frb-financial-stability-report, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:523", "BELONGS_TO industry:5231", "BELONGS_TO industry:5232", "institution:broker-dealer", "institution:securities-exchange", "institution:alternative-trading-system", "REGULATED_BY org:sec", "REGULATED_BY org:cftc", "REGULATED_BY org:finra", "org:sifma", "org:nyse", "org:nasdaq", "org:cboe-global-markets", "org:cme-group", "REGULATED_BY regulation:regulation-sci", "REGULATED_BY regulation:sec-cybersecurity-disclosure-rule", "REGULATED_BY regulation:regulation-s-p", "REGULATED_BY regulation:dodd-frank-act", "PROTECTED_BY safeguard:market-circuit-breakers", "PROTECTED_BY safeguard:central-clearing", "PROTECTED_BY safeguard:customer-asset-protection", "instrument:common-stock", "instrument:corporate-bond", "instrument:treasury-note-bond", "instrument:futures-contract", "instrument:options-contract", "technology:matching-engine", "technology:order-management-system", "technology:market-data-platform", "DEPENDS_ON_CATEGORY dependency:market-and-reference-data", "DEPENDS_ON_CATEGORY dependency:time-synchronization", "incident:flash-crash-2010", "incident:knight-capital-2012", "incident:treasury-market-stress-2020", "category:securities-commodities", "course:capital-markets-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: investment-management
+    name: Investment management
+    category: Markets
+    component_number: 5
+    naics: ["5239", "52394", "52399", "525", "5251", "5259"]
+    summary: Investment managers invest money on behalf of others - individuals saving for retirement, pension plans, endowments, insurers and governments - through mutual funds, exchange-traded funds, separately managed accounts and private funds.
+    details:
+      what_it_is: The component made up of asset managers and investment advisers (NAICS 52394), trust, fiduciary and custody activities (within 52399), and the pooled vehicles they run, such as mutual funds, exchange-traded funds, money market funds, pension funds and other funds and trusts (NAICS 525).
+      why_it_matters: Most American households' exposure to stocks and bonds comes through funds and retirement plans rather than direct holdings. Investment managers make allocation decisions that shape capital markets, and the operational reliability of fund administration, pricing and custody affects the savings of millions of people.
+      major_functions:
+        - "Portfolio management and research"
+        - "Fund sponsorship and distribution"
+        - "Fund administration, accounting and daily net asset value calculation"
+        - "Custody and safekeeping of assets, usually by a separate bank custodian"
+        - "Retirement plan recordkeeping and administration"
+        - "Investment advice and financial planning for individuals"
+      value_chain:
+        - "Savers and institutions allocate money to funds or accounts"
+        - "Managers make investment decisions within a stated mandate"
+        - "Orders are executed through broker-dealers and trading venues"
+        - "Trades are cleared and settled through market utilities"
+        - "Custodians hold the assets and administrators value them"
+        - "Transfer agents and recordkeepers track who owns fund shares"
+      key_institution_types: [Asset managers, Registered investment advisers, Custody banks, Pension and retirement plan sponsors]
+      trends:
+        - Long-term shift from actively managed funds toward index funds and ETFs
+        - Growth of private credit, private equity and other alternative strategies
+        - Money market fund reforms aimed at reducing run risk
+        - Direct indexing and model portfolios delivered through technology platforms
+        - Use of data analytics and artificial intelligence in research and operations
+      risks_and_resilience: For investors, the main risks are market and liquidity risk. For the system, concerns include liquidity mismatch in open-end funds that offer daily redemption while holding less liquid assets, leverage in some private funds and hedge funds, and concentration in a few large service providers for custody, pricing, fund accounting and technology. Customer and fund assets are generally held by a separate qualified custodian rather than by the manager.
+      sections:
+        - "Funds as pooling vehicles :: A fund pools money from many investors and invests it according to a stated strategy. Each investor owns shares of the fund, and the fund's net asset value per share reflects the value of its holdings. Pooling gives small investors diversification and professional management at low cost."
+        - "Mutual funds, ETFs and money market funds :: Mutual funds are bought from and sold back to the fund at the end-of-day net asset value. ETF shares trade on exchanges throughout the day, with authorized participants creating and redeeming shares to keep prices close to the value of the underlying holdings. Money market funds invest in short-term, high-quality debt and are used like cash by households and businesses."
+        - "Legal framework :: Registered funds are governed by the Investment Company Act of 1940, and most investment advisers by the Investment Advisers Act of 1940, both administered by the SEC. Retirement plans sponsored by private employers are governed by ERISA, administered by the Department of Labor. Advisers owe their clients a fiduciary duty."
+        - "Custody and the separation of assets :: Investment managers generally do not hold client assets themselves. Banks and trust companies act as custodians, keeping securities in safekeeping, settling trades and collecting income. This separation protects investors if a manager fails or engages in misconduct."
+        - "Private funds :: Hedge funds, private equity, venture capital and private credit funds are offered to institutional and wealthy investors and face lighter disclosure requirements than public funds. Their growth, use of leverage and links to banks and insurers are monitored by the Financial Stability Oversight Council, the Office of Financial Research and the Federal Reserve. The 2021 collapse of a family office that used concentrated, leveraged derivatives positions illustrated how such exposures can surprise prime brokers."
+        - "Operations and cybersecurity :: Fund pricing, transfer agency and recordkeeping run on automated platforms, often outsourced. SEC Regulation S-P requires covered firms to protect customer information and, under 2024 amendments, to maintain incident response programs that include notifying affected individuals."
+    sources: [sec, sec-edgar, frb-financial-stability-report, ofr, fsoc-annual-report, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5239", "BELONGS_TO industry:52394", "BELONGS_TO industry:525", "institution:asset-manager", "REGULATED_BY org:sec", "org:ofr", "org:fsoc", "REGULATED_BY regulation:regulation-s-p", "REGULATED_BY regulation:sec-cybersecurity-disclosure-rule", "REGULATED_BY regulation:dodd-frank-act", "instrument:mutual-fund", "instrument:exchange-traded-fund", "instrument:money-market-fund", "class:pooled-funds", "PROTECTED_BY safeguard:customer-asset-protection", "technology:order-management-system", "technology:risk-engines", "DEPENDS_ON_CATEGORY dependency:market-and-reference-data", "DEPENDS_ON_CATEGORY dependency:cloud-services", "segment:capital-markets", "incident:archegos-2021", "incident:ltcm-1998", "threat:third-party-compromise", "category:investment-management-advice", "category:funds-trusts", "course:capital-markets-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: payment-systems
+    name: Payment systems
+    category: Payments
+    component_number: 6
+    naics: ["5223", "52232"]
+    summary: Payment systems move money between people, businesses and governments. Checks, cards, ACH transfers, wires and instant payments each run on their own networks of rules, operators and technology.
+    details:
+      what_it_is: The networks, operators, processors and rules that transfer funds between accounts. They include the ACH network, wire systems such as Fedwire Funds and CHIPS, card networks, check clearing, the instant payment services FedNow and RTP, and the processors and money transmitters that connect merchants and consumers to them. NAICS classifies financial transaction processing and clearinghouse activities in 52232, within 5223, activities related to credit intermediation.
+      why_it_matters: Every paycheck, rent payment, grocery purchase, tax refund and business invoice depends on a payment system. Payments are also how financial problems spread or are contained - if a large participant cannot pay, others may not be able to pay in turn. For that reason the reliability of payment systems is a core concern of central banks and of critical infrastructure protection.
+      major_functions:
+        - "Initiation: a payer starts a payment by card, app, check, file or instruction"
+        - "Authorization and fraud screening"
+        - "Clearing: exchanging and validating payment information between institutions"
+        - "Settlement: final transfer of funds between institutions, often in central bank money"
+        - "Posting to customer accounts and reconciliation"
+        - "Dispute handling, returns and error resolution"
+      value_chain:
+        - "Payers and payees: consumers, businesses and governments"
+        - "Front-end providers: banks, card issuers, merchant acquirers, processors and fintech apps"
+        - "Networks and operators: card networks, ACH operators, wire and instant payment systems"
+        - "Settlement agents: the Federal Reserve and settlement banks"
+        - "Rule-makers and overseers: Nacha, network operators, the Federal Reserve, the CFPB and other regulators"
+      key_institution_types: [Payment processors, Card networks, Money services businesses, Banks and credit unions as payment providers]
+      trends:
+        - Adoption of real-time payments through FedNow, launched in 2023, and The Clearing House's RTP network
+        - Migration of wire and cross-border messaging to the ISO 20022 standard
+        - Continued long-term decline in check use and growth in card and electronic payments
+        - Digital wallets, tokenized card credentials and embedded payments in apps
+        - A federal framework for payment stablecoins under the GENIUS Act, with implementation by regulators
+        - Industry and regulatory focus on authorized push payment scams and payment fraud
+      risks_and_resilience: Key risks include operational outages, cyberattacks, fraud and, in large-value systems, settlement and liquidity risk. Resilience rests on redundant processing sites, settlement finality, liquidity tools such as intraday credit, network rules on fraud and returns, and contingency arrangements for when a system or a major processor is unavailable. Consumer protections for electronic transfers come from Regulation E.
+      sections:
+        - "Clearing versus settlement :: Clearing is the exchange of payment instructions and the calculation of what each institution owes. Settlement is the actual transfer of funds that discharges the obligation. Some systems settle each payment individually and immediately; others net many payments together and settle the balances later."
+        - "Large-value payments :: Fedwire Funds, operated by the Federal Reserve Banks, is a real-time gross settlement system in which each transfer settles individually and with finality in central bank money. CHIPS, operated by The Clearing House, uses a liquidity-saving design that nets and settles payments throughout the day. Both carry payments for interbank lending, securities settlement and large commercial transactions."
+        - "ACH :: The ACH network processes batches of credits and debits such as payroll direct deposit, bill payments and government benefits. Nacha writes the operating rules, and the Federal Reserve's FedACH service and The Clearing House's Electronic Payments Network act as operators. Same Day ACH allows certain payments to settle on the day they are sent."
+        - "Cards :: When a card is used, the merchant's acquirer sends an authorization request through the card network to the issuing bank, which approves or declines it. Clearing and settlement of card transactions follow later. Card security relies on EMV chips, tokenization, fraud analytics and the PCI Data Security Standard for protecting cardholder data."
+        - "Checks :: Checks are still used for some business, government and person-to-person payments. The Check 21 Act made electronic images legally equivalent to paper, so almost all checks are now cleared electronically. Check fraud, including altered and counterfeit checks, remains a significant concern."
+        - "Instant payments :: The RTP network, launched by The Clearing House in 2017, and the Federal Reserve's FedNow Service, launched in 2023, let participating institutions send payments that settle in seconds at any time of day, every day of the year. Because instant payments are final and irrevocable, strong fraud controls before the payment is sent are essential."
+        - "Money services businesses :: Money transmitters, check cashers, currency exchangers and prepaid access providers are licensed by states and registered with FinCEN. Many digital wallets and remittance apps operate under money transmitter licenses."
+        - "Payment contingency :: Payment operators run backup sites and publish contingency procedures, and banks plan for how they would make critical payments if a network, processor or internal system were unavailable. Sector exercises regularly test these plans."
+    sources: [frb-payments-study, frb-fedwire-funds, frb-fedach, frb-check, frb-fednow, nacha, pci-ssc, cfpb, fincen, iso-20022, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5223", "BELONGS_TO industry:52232", "institution:payment-processor", "institution:card-network", "institution:money-services-business", "org:federal-reserve-banks", "org:the-clearing-house", "org:nacha", "org:visa", "org:mastercard", "org:swift", "REGULATED_BY regulation:regulation-e", "REGULATED_BY regulation:pci-dss", "REGULATED_BY regulation:genius-act", "REGULATED_BY regulation:bank-secrecy-act", "PROTECTED_BY safeguard:settlement-finality", "instrument:ach-payment", "instrument:wire-transfer", "instrument:payment-card", "instrument:check", "instrument:instant-payment", "instrument:stablecoin", "class:payment-instruments", "technology:ach-processing", "technology:rtgs-system", "technology:instant-payments-fednow", "technology:card-authorization-platform", "technology:iso-20022", "DEPENDS_ON_CATEGORY dependency:payment-messaging-networks", "DEPENDS_ON_CATEGORY dependency:telecommunications", "guidance:payment-system-contingency", "threat:authorized-push-payment-fraud", "threat:atm-and-card-fraud", "threat:business-email-compromise", "category:payment-processing", "course:how-payments-work"]
+    last_verified: 2026-12-20
+
+  - slug: financial-market-utilities
+    name: Financial market utilities
+    category: Market infrastructure
+    component_number: 7
+    naics: ["52232", "52399", "521", "5211"]
+    summary: Financial market utilities are the plumbing of the financial system. Central counterparties, securities depositories, settlement systems and large-value payment systems transfer, clear and settle payments, securities and derivatives among financial institutions.
+    details:
+      what_it_is: Multilateral systems that provide the infrastructure for transferring, clearing or settling payments, securities or other financial transactions among financial institutions or between them and the system. Examples include central counterparties (CCPs) that stand between buyers and sellers of securities and derivatives, central securities depositories (CSDs) that hold securities and record ownership electronically, and large-value payment systems. The Federal Reserve Banks operate Fedwire Funds and Fedwire Securities; private utilities are operated by industry-owned or exchange-owned companies.
+      why_it_matters: FMUs concentrate risk and enable enormous volumes of transactions to settle safely. When they work, they reduce counterparty risk and the amount of liquidity each institution needs. If one failed or were disrupted, many institutions could be unable to complete transactions at once. Title VIII of the Dodd-Frank Act lets the Financial Stability Oversight Council designate FMUs as systemically important, subjecting them to heightened risk management standards and supervision.
+      major_functions:
+        - "Central clearing: novation, netting and guaranteeing trades between members"
+        - "Margin collection and default management"
+        - "Securities safekeeping, book-entry transfer and asset servicing"
+        - "Large-value funds transfer and settlement"
+        - "Payment-versus-payment settlement of foreign exchange"
+        - "Delivery-versus-payment settlement of securities"
+      value_chain:
+        - "Trades are executed on exchanges, ATSs or bilaterally"
+        - "Trade details are matched and confirmed"
+        - "A CCP becomes buyer to every seller and seller to every buyer, and calculates net obligations"
+        - "Members post margin and contribute to default funds"
+        - "Securities move at a CSD while cash moves through a payment system, settling delivery versus payment"
+        - "Ownership records and cash accounts are updated with finality"
+      key_institution_types: [Central counterparties, Central securities depositories, Large-value payment systems, Securities settlement systems]
+      trends:
+        - Expansion of central clearing to more of the U.S. Treasury cash and repo markets
+        - Shorter settlement cycles after the 2024 move to T+1
+        - ISO 20022 adoption in payment systems
+        - Supervisory focus on CCP recovery and resolution planning
+        - Exploration of distributed ledger technology and tokenized settlement by some infrastructures
+      risks_and_resilience: FMUs manage credit risk to members, liquidity risk, settlement risk, operational risk and general business risk. International standards set out in the CPMI-IOSCO Principles for Financial Market Infrastructures cover governance, risk management, default procedures, operational resilience and recovery planning. CCPs rely on layered default waterfalls of margin, default fund contributions and their own capital. FMUs maintain geographically separated backup sites with recovery objectives designed to complete settlement by the end of the day even in severe scenarios.
+      sections:
+        - "What a central counterparty does :: When two firms trade, each is exposed to the risk that the other fails before settlement. A CCP removes that bilateral risk by becoming the counterparty to both sides. It then nets each member's trades into a single obligation and protects itself by collecting margin and maintaining a default fund."
+        - "Default waterfall :: If a member defaults, the CCP first uses that member's margin and default fund contribution, then a portion of its own capital, then the default fund contributions of surviving members, and then further recovery tools defined in its rules. The order and size of each layer are published so members understand their exposure."
+        - "Securities depositories and settlement :: A central securities depository immobilizes or dematerializes securities so that ownership changes by book entry rather than by moving paper certificates. Delivery versus payment ensures that securities are delivered only if payment is made, removing principal risk from settlement."
+        - "Systemically important FMUs in the United States :: In 2012 the Financial Stability Oversight Council designated eight FMUs as systemically important, including payment, securities and derivatives clearing and settlement systems. Depending on the utility, the Federal Reserve, the SEC or the CFTC serves as its supervisory agency, and the Federal Reserve has a consultative role across all of them."
+        - "Foreign exchange settlement :: Foreign exchange trades involve paying one currency and receiving another, often in different time zones. A payment-versus-payment system settles both legs simultaneously, so neither side risks paying without being paid - a risk once called Herstatt risk after a 1974 German bank failure."
+        - "International standards :: The Principles for Financial Market Infrastructures, published by the Committee on Payments and Market Infrastructures and IOSCO in 2012, are the global benchmark for FMU risk management and are used by U.S. supervisors. They are complemented by CPMI-IOSCO guidance on cyber resilience."
+        - "Concentration as a resilience issue :: Because each FMU is often the only provider of its service, it cannot be easily substituted. This makes operational resilience, cyber resilience and well-tested recovery plans especially important, and it is why FMU outages are central scenarios in sector exercises."
+    sources: [frb-fmu, cpmi-iosco-pfmi, fsoc-annual-report, frb-fedwire-securities, frb-fedwire-funds, dtcc-home, sec, cftc, bis, applied-insight-editorial]
+    related: ["BELONGS_TO industry:52232", "institution:central-counterparty", "institution:central-securities-depository", "org:federal-reserve-banks", "org:dtcc", "org:dtc", "org:nscc", "org:ficc", "org:cls-bank", "org:the-clearing-house", "org:options-clearing-corporation", "org:ice-clear-credit", "org:cme-group", "org:fsoc", "org:cpmi", "org:iosco", "REGULATED_BY regulation:pfmi", "REGULATED_BY regulation:fsoc-fmu-designation", "REGULATED_BY regulation:dodd-frank-act", "REGULATED_BY regulation:regulation-sci", "PROTECTED_BY safeguard:central-clearing", "PROTECTED_BY safeguard:margin-requirements", "PROTECTED_BY safeguard:settlement-finality", "technology:securities-settlement-system", "technology:rtgs-system", "instrument:repurchase-agreement", "instrument:treasury-note-bond", "instrument:fx-forward-swap", "DEPENDS_ON_CATEGORY dependency:collateral", "DEPENDS_ON_CATEGORY dependency:central-bank-liquidity", "DEPENDS_ON_CATEGORY dependency:data-centers", "guidance:market-wide-disruption-coordination", "threat:destructive-attacks", "threat:ransomware", "incident:ion-markets-ransomware-2023", "course:financial-market-infrastructure"]
+    last_verified: 2026-12-20
+
+  - slug: consumer-commercial-credit
+    name: Consumer and commercial credit
+    category: Credit
+    component_number: 8
+    naics: ["5222", "52221", "52222", "52229", "52239"]
+    summary: This component covers lending to households and businesses outside the traditional deposit-funded bank balance sheet, including credit card issuers, auto and equipment finance companies, consumer and small-business lenders, and the servicers and credit bureaus that support them.
+    details:
+      what_it_is: Nondepository credit intermediation (NAICS 5222) - credit card issuing (52221), sales financing such as auto and equipment loans and leases (52222) and other nondepository credit such as consumer lending, small-business lending and trade finance (52229) - together with supporting activities such as loan servicing and credit reporting (52239). Banks and credit unions are also major consumer and commercial lenders; this component focuses on the credit products and the nonbank lenders and service providers around them.
+      why_it_matters: Credit lets households spread the cost of cars, education and emergencies over time and lets businesses finance inventory, equipment and growth. Credit conditions are a key channel through which interest rates affect spending and employment, and rising delinquencies are an early signal of household and business stress.
+      major_functions:
+        - "Underwriting and credit decisioning, increasingly automated"
+        - "Credit card issuing and revolving credit"
+        - "Auto, equipment and other secured installment lending and leasing"
+        - "Personal loans, point-of-sale financing and small-business lending"
+        - "Loan servicing, collections and hardship assistance"
+        - "Credit reporting and scoring"
+      value_chain:
+        - "Funding: bank deposits, securitization, warehouse lines, corporate bonds and private credit"
+        - "Origination: direct, through dealers and merchants, or through digital platforms"
+        - "Servicing: billing, payment processing, customer service and collections"
+        - "Securitization of pools of loans into asset-backed securities"
+        - "Credit reporting: lenders furnish payment data to consumer reporting agencies"
+      key_institution_types: [Nonbank lenders, Credit card issuers, Captive finance companies, Fintech lending platforms]
+      trends:
+        - Growth of buy-now-pay-later and other point-of-sale credit products
+        - Use of alternative data and machine learning in credit underwriting, with attention to fair lending
+        - Bank-fintech lending partnerships
+        - Growth of private credit funds lending to middle-market companies
+        - Consumer-permissioned data sharing under the CFPB's personal financial data rights rule framework
+      risks_and_resilience: Credit risk dominates, rising when unemployment or interest rates climb. Nonbank lenders that rely on wholesale funding or securitization can lose access to funding in market stress. Operational and conduct risks include data breaches at lenders and credit bureaus, identity fraud and synthetic identities, and unfair or deceptive practices. Consumer protection laws - the Truth in Lending Act, Equal Credit Opportunity Act, Fair Credit Reporting Act and Fair Debt Collection Practices Act - are enforced by the CFPB, the FTC and prudential regulators.
+      sections:
+        - "Revolving versus installment credit :: Revolving credit, such as a credit card, lets a borrower borrow, repay and borrow again up to a limit. Installment credit, such as an auto or student loan, is borrowed once and repaid on a fixed schedule. The Federal Reserve's consumer credit statistics report these two categories separately."
+        - "Credit cards :: Card issuers extend revolving credit and earn interest, fees and a share of interchange. The Credit CARD Act of 2009 added protections on rate increases, fees and disclosures. Card lending is unsecured, so losses rise quickly when households come under stress."
+        - "Auto and equipment finance :: Auto loans and leases are made by banks, credit unions and captive finance companies owned by manufacturers, usually arranged at the dealership. Equipment finance supports businesses buying vehicles, machinery and technology. Both are commonly funded through securitization."
+        - "Student loans :: Most student lending in the United States is made by the federal government through the Department of Education, with private lenders offering additional and refinancing loans. Federal student loans have their own repayment and forgiveness programs administered by servicers under contract."
+        - "Commercial lending :: Businesses borrow through term loans, revolving credit lines and syndicated loans shared among many lenders. Larger, riskier companies borrow in the leveraged loan market, much of which is funded by collateralized loan obligations and private credit funds."
+        - "Credit reporting :: Consumer reporting agencies compile payment histories that lenders use to assess risk. Because these databases hold sensitive information on most adults, they are high-value targets, and breaches can enable identity fraud for years afterward."
+        - "Fair lending and consumer protection :: Lenders must not discriminate on prohibited bases, must disclose costs clearly and must handle errors and disputes fairly. Use of complex models and alternative data raises questions about explainability and fairness that regulators continue to examine."
+    sources: [cfpb, ftc, fred, frb-financial-stability-report, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:5222", "BELONGS_TO industry:52221", "BELONGS_TO industry:52222", "BELONGS_TO industry:52229", "institution:nonbank-lender", "institution:fintech-platform", "REGULATED_BY org:cfpb", "REGULATED_BY org:ftc", "REGULATED_BY regulation:ftc-safeguards-rule", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:cfpb-section-1033-rule", "REGULATED_BY regulation:dodd-frank-act", "instrument:credit-card-credit", "instrument:auto-loan", "instrument:student-loan", "instrument:commercial-industrial-loan", "instrument:syndicated-loan", "instrument:asset-backed-security", "instrument:collateralized-loan-obligation", "class:loans-credit", "technology:fraud-detection-analytics", "technology:open-banking-apis", "technology:ai-machine-learning", "DEPENDS_ON_CATEGORY dependency:identity-verification", "threat:synthetic-identity-deepfakes", "threat:data-breach", "incident:equifax-breach-2017", "incident:capital-one-breach-2019", "category:nondepository-credit", "category:credit-intermediation-support", "course:fraud-prevention-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: housing-finance
+    name: Housing finance
+    category: Credit
+    component_number: 9
+    naics: ["52229", "52231", "52239"]
+    summary: Housing finance is the system that lets people buy homes with mortgages. It links borrowers, lenders, loan servicers, government-sponsored enterprises, federal guarantee programs and investors in mortgage-backed securities.
+    details:
+      what_it_is: The network of mortgage originators, brokers, servicers, government-sponsored enterprises, government agencies and investors that funds residential and multifamily mortgages. Mortgage lending by nonbanks falls in NAICS 52229 (including real estate credit and secondary market financing), mortgage brokers in 52231 and loan servicing in 52239; banks and credit unions also originate and hold many mortgages.
+      why_it_matters: Housing is the largest asset for many households and a major part of economic activity. The U.S. system makes long-term, fixed-rate mortgages widely available largely because most mortgages are pooled into securities guaranteed by Fannie Mae, Freddie Mac or Ginnie Mae and sold to investors worldwide. Problems in housing finance were at the center of the 2007-2009 financial crisis.
+      major_functions:
+        - "Mortgage origination: application, underwriting, appraisal and closing"
+        - "Secondary market: pooling loans into mortgage-backed securities"
+        - "Credit guarantee by the GSEs or by federal insurance and guarantee programs"
+        - "Servicing: collecting payments, managing escrow, loss mitigation and foreclosure"
+        - "Liquidity to member lenders through the Federal Home Loan Banks"
+        - "Investment in mortgage-backed securities by banks, funds, insurers and the Federal Reserve"
+      value_chain:
+        - "Borrowers apply through banks, credit unions, nonbank lenders or brokers"
+        - "Loans are underwritten to investor and agency standards and closed"
+        - "Loans are sold to Fannie Mae or Freddie Mac, or pooled into Ginnie Mae securities, or held in portfolio"
+        - "Mortgage-backed securities trade in the to-be-announced (TBA) and specified pool markets"
+        - "Servicers collect payments and pass principal and interest to investors"
+      key_institution_types: [Government-sponsored enterprises, Nonbank mortgage lenders and servicers, Banks and credit unions, Federal Home Loan Banks]
+      trends:
+        - A large share of origination and servicing now performed by nonbank mortgage companies
+        - Housing affordability pressures from home prices and interest rates
+        - Ongoing policy debate about the future of Fannie Mae and Freddie Mac, in federal conservatorship since 2008
+        - Digital mortgage applications, electronic closings and automated valuation models
+        - Attention to climate and natural-hazard risk in mortgage and insurance markets
+      risks_and_resilience: Risks include credit risk to borrowers, interest-rate and prepayment risk to investors and servicers, liquidity strain on nonbank servicers that must advance payments to investors when borrowers miss them, and operational risk in highly automated origination and servicing platforms. The Federal Housing Finance Agency supervises the GSEs and the Federal Home Loan Banks, the CFPB enforces mortgage consumer protection rules, and state regulators license nonbank mortgage companies.
+      sections:
+        - "Primary and secondary mortgage markets :: In the primary market, a lender makes a loan to a homebuyer. In the secondary market, that loan is sold to an investor or pooled into a security. Selling loans frees the lender's capital to make new loans, which keeps mortgage credit flowing."
+        - "Fannie Mae and Freddie Mac :: These government-sponsored enterprises buy conforming mortgages from lenders, package them into mortgage-backed securities and guarantee timely payment to investors in exchange for a fee. Both have been in conservatorship under the Federal Housing Finance Agency since September 2008."
+        - "Ginnie Mae and government programs :: Ginnie Mae, a government corporation within the Department of Housing and Urban Development, guarantees securities backed by loans insured or guaranteed by federal programs such as FHA and VA loans. Its guarantee carries the full faith and credit of the United States."
+        - "Federal Home Loan Banks :: The regional Federal Home Loan Banks are cooperatives owned by member banks, credit unions and insurers. They provide advances - secured loans - to members, supporting housing finance and serving as an important source of liquidity for many institutions."
+        - "Mortgage servicing :: Servicers collect monthly payments, manage escrow for taxes and insurance, work with borrowers who fall behind and handle foreclosures. Servicing rights are often bought and sold separately from the loans themselves. Large-scale servicing outages or cyber incidents can disrupt payments for many borrowers at once."
+        - "Consumer protections :: Mortgage disclosures, ability-to-repay requirements, servicing standards and fair lending rules come from laws such as the Truth in Lending Act, the Real Estate Settlement Procedures Act, the Equal Credit Opportunity Act and the Home Mortgage Disclosure Act, largely implemented by the CFPB."
+        - "Lessons of 2008 :: Weak underwriting, complex securitizations and high leverage across the system turned a housing downturn into a global financial crisis. Reforms that followed included ability-to-repay rules, stronger capital requirements, stress testing and the conservatorship of the GSEs."
+    sources: [fhfa-home, ginnie-mae-home, cfpb, frb-z1, frb-financial-stability-report, census-naics, applied-insight-editorial]
+    related: ["BELONGS_TO industry:52229", "BELONGS_TO industry:52231", "BELONGS_TO industry:52239", "institution:government-sponsored-enterprise", "institution:nonbank-lender", "REGULATED_BY org:fhfa", "REGULATED_BY org:cfpb", "org:fannie-mae", "org:freddie-mac", "org:ginnie-mae", "org:fhlbanks", "REGULATED_BY regulation:dodd-frank-act", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:ftc-safeguards-rule", "instrument:residential-mortgage", "instrument:agency-mbs", "instrument:commercial-real-estate-loan", "class:securitized-products", "technology:core-banking-system", "DEPENDS_ON_CATEGORY dependency:identity-verification", "DEPENDS_ON_CATEGORY dependency:core-processing-providers", "incident:global-financial-crisis-2008", "threat:business-email-compromise", "threat:ransomware", "guidance:climate-related-financial-risk", "category:real-estate-finance-services", "segment:depository-institutions", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20

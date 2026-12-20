@@ -1,0 +1,940 @@
+# Financial instrument encyclopedia. Educational profiles of instrument TYPES: no prices, positions,
+# holders or market sizes are stored here (quantitative series come from statistical_observations).
+# cfi_category is the ISO 10962 (CFI) category letter and is given only where the mapping is unambiguous;
+# deposits, loans, insurance contracts and payment instruments are not CFI-classified securities and are left null.
+table: financial_instruments
+sources:
+  - {slug: treasurydirect-home, name: "TreasuryDirect", publisher: "U.S. Department of the Treasury, Bureau of the Fiscal Service", url: "https://www.treasurydirect.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+items:
+  # ------------------------------------------------------------------ deposits
+  - slug: demand-deposit
+    name: Demand deposit (checking account)
+    category: Deposits
+    synonyms: [Checking account, Transaction account, Share draft account]
+    classes: [deposits-cash, payment-instruments]
+    cfi_category: null
+    summary: A checking account holds money that can be withdrawn or spent at any time by debit card, check, ACH or transfer. For most people it is the account their pay goes into and their bills come out of.
+    details:
+      what_it_is: A deposit payable on demand at a bank or credit union, used as the main account for receiving and making payments. At credit unions the equivalent is called a share draft account.
+      how_it_works: The customer deposits money and the institution records a liability owed to the customer. Payments draw the balance down; incoming payments add to it. Some accounts pay a small amount of interest. The institution uses deposit funding to make loans and hold reserves and liquid assets.
+      who_uses_it: [Households, Businesses of every size, Governments and nonprofits]
+      economic_role: Demand deposits are the largest part of the money supply that people actually spend. They are the starting and ending point for nearly every non-cash payment.
+      key_risks: [Institution failure above insurance limits, Account takeover and unauthorized transfers, Overdraft fees and errors, Operational outages that block access to funds]
+      how_risks_are_managed: [Deposit insurance up to the standard maximum, Regulation E error resolution for consumer electronic transfers, Customer authentication and fraud monitoring, Bank liquidity and capital requirements, Business continuity planning for customer access]
+      trading_clearing_settlement: Not traded. Balances move through payment systems - ACH, wires, card networks, check clearing and instant payment services - which settle between institutions, usually through accounts at the Federal Reserve.
+      regulatory_oversight: [FDIC, OCC, Federal Reserve and NCUA as prudential supervisors, CFPB for consumer protection, State banking and credit union regulators]
+      segments: [depository-institutions, credit-unions, payment-systems]
+      industries: ["52211", "52213", "52218"]
+    sources: [fdic-deposit-insurance, cfpb, frb-z1, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:deposits-cash", "CLASSIFIED_AS class:payment-instruments", "USED_IN segment:depository-institutions", "USED_IN segment:credit-unions", "PROTECTED_BY safeguard:deposit-insurance", "REGULATED_BY regulation:regulation-e", "instrument:savings-deposit", "instrument:ach-payment", "instrument:payment-card", "threat:account-takeover", "control:customer-authentication"]
+    last_verified: 2026-12-20
+
+  - slug: savings-deposit
+    name: Savings deposit
+    category: Deposits
+    synonyms: [Savings account, Money market deposit account, Share account]
+    classes: [deposits-cash]
+    cfi_category: null
+    summary: A savings account pays interest on money a customer does not need for day-to-day spending, while keeping it safe and accessible.
+    details:
+      what_it_is: An interest-bearing deposit at a bank or credit union intended for saving rather than payments. Money market deposit accounts are a type of savings deposit that typically pays rates linked to market conditions. At credit unions, a basic savings account is a share account that also establishes membership.
+      how_it_works: The institution pays interest on the balance at a rate it sets and can change. Funds can be transferred to a checking account or withdrawn, though some accounts limit certain transfers by contract.
+      who_uses_it: [Households building emergency savings, Businesses holding operating reserves, Nonprofits and public bodies]
+      economic_role: Savings deposits are a stable, low-cost funding source for lending and a safe store of value for households.
+      key_risks: [Interest that does not keep pace with inflation, Balances above insurance limits, Rapid withdrawals when depositors lose confidence]
+      how_risks_are_managed: [Deposit and share insurance, Bank liquidity buffers and contingency funding plans, Clear disclosures under the Truth in Savings Act]
+      trading_clearing_settlement: Not traded. Transfers in and out move through internal book transfers and payment systems.
+      regulatory_oversight: [Prudential bank and credit union supervisors, CFPB, State regulators]
+      segments: [depository-institutions, credit-unions]
+      industries: ["52211", "52213", "52218"]
+    sources: [fdic-deposit-insurance, ncua, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:deposits-cash", "USED_IN segment:depository-institutions", "USED_IN segment:credit-unions", "PROTECTED_BY safeguard:deposit-insurance", "instrument:demand-deposit", "instrument:certificate-of-deposit", "instrument:money-market-fund", "institution:credit-union"]
+    last_verified: 2026-12-20
+
+  - slug: certificate-of-deposit
+    name: Certificate of deposit
+    category: Deposits
+    synonyms: [CD, Time deposit, Share certificate]
+    classes: [deposits-cash]
+    cfi_category: null
+    summary: A certificate of deposit pays a fixed interest rate in exchange for leaving money on deposit for a set period, such as six months or five years.
+    details:
+      what_it_is: A time deposit with a stated maturity and interest rate. Credit unions offer the same product as share certificates. Large negotiable CDs can be sold to other investors before maturity; most retail CDs cannot.
+      how_it_works: The depositor commits funds for the term and receives interest, typically with a penalty for early withdrawal. Some brokered CDs are sold through broker-dealers to investors on behalf of issuing banks.
+      who_uses_it: [Savers seeking a predictable return, Institutional investors in negotiable CDs, Banks raising term funding]
+      economic_role: CDs give banks more predictable funding than demand deposits, helping them match the term of their funding to their loans.
+      key_risks: [Interest-rate risk if rates rise during the term, Early withdrawal penalties, Balances above insurance limits]
+      how_risks_are_managed: [Deposit insurance, Laddering maturities, Interest-rate risk management at the issuing bank]
+      trading_clearing_settlement: Retail CDs are not traded. Brokered and negotiable CDs can be held in brokerage accounts and settle through securities depositories.
+      regulatory_oversight: [Prudential bank and credit union supervisors, CFPB, FINRA for brokered CD sales]
+      segments: [depository-institutions, credit-unions]
+      industries: ["52211", "52213", "52218"]
+    sources: [fdic-deposit-insurance, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:deposits-cash", "USED_IN segment:depository-institutions", "PROTECTED_BY safeguard:deposit-insurance", "instrument:savings-deposit", "instrument:treasury-bill", "institution:community-bank"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ loans and credit
+  - slug: residential-mortgage
+    name: Residential mortgage
+    category: Loans
+    synonyms: [Home loan, Mortgage loan, First lien mortgage]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: A residential mortgage is a loan used to buy or refinance a home, secured by the home itself. If the borrower cannot repay, the lender can take the property through foreclosure.
+    details:
+      what_it_is: A long-term loan secured by a lien on a one-to-four family home or a unit in a multifamily building. In the United States the most common form is the 30-year fixed-rate mortgage; adjustable-rate and shorter terms are also offered.
+      how_it_works: The borrower makes monthly payments of principal and interest, often with an escrow amount for property taxes and insurance. Most loans are sold after origination to Fannie Mae or Freddie Mac, pooled into Ginnie Mae securities, or kept in a bank's portfolio, while a servicer handles the borrower relationship.
+      who_uses_it: [Homebuyers and homeowners, Banks and credit unions, Nonbank mortgage lenders and servicers, Investors in mortgage-backed securities]
+      economic_role: Mortgages make homeownership affordable by spreading the cost over decades. They are one of the largest categories of household debt and a key channel for monetary policy.
+      key_risks: [Borrower default and falling home prices, Interest-rate and prepayment risk for lenders and investors, Servicing errors and fraud, Natural hazard damage to the collateral]
+      how_risks_are_managed: [Ability-to-repay and underwriting standards, Down payments and mortgage insurance, Securitization and GSE credit guarantees, Hazard insurance requirements, Loss mitigation and servicing standards]
+      trading_clearing_settlement: Whole loans can be sold between institutions. Most are pooled into agency mortgage-backed securities that trade in the TBA market and settle through Fedwire Securities and FICC's mortgage-backed securities division.
+      regulatory_oversight: [CFPB, Prudential bank and credit union supervisors, FHFA for Fannie Mae and Freddie Mac, State regulators for nonbank lenders, HUD for FHA programs]
+      segments: [housing-finance, depository-institutions, credit-unions]
+      industries: ["52211", "52213", "52229", "52231", "52239"]
+    sources: [cfpb, fhfa-home, frb-z1, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:housing-finance", "USED_IN segment:depository-institutions", "instrument:agency-mbs", "institution:government-sponsored-enterprise", "institution:nonbank-lender", "org:fannie-mae", "org:freddie-mac", "org:ginnie-mae", "REGULATED_BY org:cfpb", "incident:global-financial-crisis-2008", "threat:business-email-compromise"]
+    last_verified: 2026-12-20
+
+  - slug: commercial-real-estate-loan
+    name: Commercial real estate loan
+    category: Loans
+    synonyms: [CRE loan, Commercial mortgage, Construction and land development loan]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: A loan to buy, build or refinance income-producing property such as offices, apartments, shopping centers, warehouses and hotels. Repayment usually depends on the rent the property earns.
+    details:
+      what_it_is: Credit secured by nonresidential or multifamily real estate, including construction and land development loans. Banks are major CRE lenders, alongside insurers, debt funds and commercial mortgage-backed securities.
+      how_it_works: Lenders size the loan to the property's value and expected income, often with a balloon payment at maturity that the borrower refinances. Construction loans are drawn down as building progresses.
+      who_uses_it: [Real estate developers and investors, Community and regional banks, Life insurers, Commercial mortgage securitizations]
+      economic_role: CRE lending finances the buildings where people work, shop and live, and it is a large share of lending at many community and regional banks.
+      key_risks: [Declines in property values and rents, Refinancing risk when loans mature in a higher-rate environment, Concentration in a single property type or market, Construction delays and cost overruns]
+      how_risks_are_managed: [Loan-to-value and debt-service coverage limits, Concentration risk management and stress testing, Appraisals and ongoing monitoring, Supervisory guidance on CRE concentrations]
+      trading_clearing_settlement: Mostly held on lenders' balance sheets. Some loans are syndicated, sold or pooled into commercial mortgage-backed securities.
+      regulatory_oversight: [Prudential bank supervisors, State insurance regulators for insurer lending, SEC for CMBS disclosure]
+      segments: [depository-institutions, insurance, housing-finance]
+      industries: ["52211", "52218", "52412"]
+    sources: [fdic-qbp, frb-financial-stability-report, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:depository-institutions", "institution:community-bank", "institution:regional-bank", "institution:life-insurer", "PROTECTED_BY safeguard:stress-testing", "PROTECTED_BY safeguard:risk-based-capital", "class:securitized-products"]
+    last_verified: 2026-12-20
+
+  - slug: commercial-industrial-loan
+    name: Commercial and industrial loan
+    category: Loans
+    synonyms: [C&I loan, Business loan, Working capital line of credit, Term loan]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: A loan to a business for purposes other than real estate - such as buying equipment, financing inventory or covering payroll between customer payments.
+    details:
+      what_it_is: Credit extended to businesses, either as a term loan repaid on a schedule or as a revolving line of credit drawn as needed. Loans may be secured by receivables, inventory or equipment, or unsecured for strong borrowers.
+      how_it_works: The lender assesses the firm's cash flow, financial statements and collateral, sets a rate often tied to a benchmark such as the prime rate or SOFR, and monitors covenants during the loan's life.
+      who_uses_it: [Small and mid-sized businesses, Large corporations through revolving facilities, Banks of every size, Nonbank and private credit lenders]
+      economic_role: C&I lending funds business investment and day-to-day operations, so its availability directly affects hiring and growth.
+      key_risks: [Borrower default in downturns, Sudden drawdowns on credit lines in stress, Concentration in particular industries]
+      how_risks_are_managed: [Credit underwriting and covenants, Collateral and guarantees, Diversification and concentration limits, Loan loss allowances and capital]
+      trading_clearing_settlement: Usually held by the originating lender. Larger facilities are syndicated, and participations can be sold to other lenders.
+      regulatory_oversight: [Prudential bank supervisors, SBA for guaranteed small business loans, State lending regulators for nonbanks]
+      segments: [depository-institutions, consumer-commercial-credit]
+      industries: ["52211", "52218", "52229"]
+    sources: [fdic-sdi, fred, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:depository-institutions", "USED_IN segment:consumer-commercial-credit", "instrument:syndicated-loan", "institution:community-bank", "institution:nonbank-lender", "PROTECTED_BY safeguard:risk-based-capital"]
+    last_verified: 2026-12-20
+
+  - slug: credit-card-credit
+    name: Credit card credit
+    category: Loans
+    synonyms: [Revolving credit, Credit card balance, Card lending]
+    classes: [loans-credit, payment-instruments]
+    cfi_category: null
+    summary: Credit card credit is a revolving line that lets cardholders borrow up to a limit, repay and borrow again. Balances not paid in full each month accrue interest.
+    details:
+      what_it_is: Unsecured revolving consumer or business credit accessed through a card. It is both a lending product and a payment instrument.
+      how_it_works: The issuer approves a credit limit, the cardholder makes purchases, and a monthly statement shows the balance, minimum payment and interest. Issuers earn interest, fees and a share of interchange paid by merchants' acquirers.
+      who_uses_it: [Consumers, Small businesses and corporate travelers, Banks, credit unions and specialist card issuers]
+      economic_role: Card credit supports consumer spending and short-term liquidity for households. Delinquency trends are a widely watched indicator of household financial stress.
+      key_risks: [Borrower default, especially in recessions, Card fraud and account takeover, High costs for borrowers who revolve balances, Data breaches exposing card credentials]
+      how_risks_are_managed: [Underwriting and credit line management, Fraud detection analytics and EMV chips, Credit CARD Act and Truth in Lending protections, PCI DSS for cardholder data, Securitization to diversify funding]
+      trading_clearing_settlement: Card purchases clear and settle through card networks. Pools of card receivables are funded through credit card asset-backed securities.
+      regulatory_oversight: [CFPB, Prudential bank and credit union supervisors, Card network rules and PCI DSS]
+      segments: [consumer-commercial-credit, depository-institutions, credit-unions, payment-systems]
+      industries: ["52221", "52211", "52213"]
+    sources: [cfpb, fred, pci-ssc, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:consumer-commercial-credit", "instrument:payment-card", "instrument:asset-backed-security", "institution:card-network", "REGULATED_BY org:cfpb", "REGULATED_BY regulation:pci-dss", "threat:atm-and-card-fraud", "threat:account-takeover", "control:fraud-monitoring"]
+    last_verified: 2026-12-20
+
+  - slug: auto-loan
+    name: Auto loan
+    category: Loans
+    synonyms: [Vehicle loan, Car loan, Auto lease (related)]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: An installment loan used to buy a car or truck, secured by the vehicle. Most are arranged at the dealership and made by banks, credit unions or manufacturers' finance companies.
+    details:
+      what_it_is: Secured consumer installment credit with a fixed term and payment schedule. Leases are a related product in which the customer pays to use the vehicle for a period rather than buying it.
+      how_it_works: The dealer submits the application to one or more lenders, the lender buys the retail installment contract, and the borrower repays monthly. If the borrower defaults, the lender can repossess the vehicle.
+      who_uses_it: [Car buyers, Banks and credit unions, Captive finance companies of manufacturers, Independent finance companies]
+      economic_role: Auto lending supports vehicle sales, a major part of consumer spending and manufacturing employment.
+      key_risks: [Borrower default and falling used-car values, Dealer markups and fair lending concerns, Identity and income fraud]
+      how_risks_are_managed: [Underwriting and loan-to-value limits, Collateral recovery, Fair lending compliance, Identity verification and fraud analytics]
+      trading_clearing_settlement: Held by lenders or pooled into auto asset-backed securities.
+      regulatory_oversight: [CFPB, FTC for certain dealer practices, Prudential supervisors, State regulators]
+      segments: [consumer-commercial-credit, credit-unions, depository-institutions]
+      industries: ["52222", "52213", "52211"]
+    sources: [cfpb, fred, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:consumer-commercial-credit", "USED_IN segment:credit-unions", "instrument:asset-backed-security", "institution:nonbank-lender", "institution:credit-union", "threat:synthetic-identity-deepfakes"]
+    last_verified: 2026-12-20
+
+  - slug: student-loan
+    name: Student loan
+    category: Loans
+    synonyms: [Education loan, Federal Direct Loan, Private student loan]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: A loan to pay for college or other education. Most U.S. student loans are made by the federal government; private lenders offer additional and refinancing loans.
+    details:
+      what_it_is: Unsecured installment credit for education costs. Federal student loans carry terms set by law, including income-driven repayment options; private student loans are priced by lenders based on credit.
+      how_it_works: Funds are disbursed to the school; repayment usually begins after the student leaves school. Federal loans are administered by servicers under contract with the Department of Education.
+      who_uses_it: [Students and parents, U.S. Department of Education, Banks, credit unions and specialist lenders, Loan servicers]
+      economic_role: Student lending finances investment in education and skills. It is a large category of household debt.
+      key_risks: [Borrower default and delinquency, Servicing errors, Scams targeting borrowers]
+      how_risks_are_managed: [Income-driven repayment and deferment for federal loans, Servicing standards and oversight, Consumer education on avoiding scams]
+      trading_clearing_settlement: Federal loans are held by the government. Some private loans are pooled into asset-backed securities.
+      regulatory_oversight: [U.S. Department of Education, CFPB, State regulators]
+      segments: [consumer-commercial-credit]
+      industries: ["52229", "52239"]
+    sources: [cfpb, fred, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:consumer-commercial-credit", "REGULATED_BY org:cfpb", "instrument:asset-backed-security", "threat:phishing-social-engineering"]
+    last_verified: 2026-12-20
+
+  - slug: syndicated-loan
+    name: Syndicated loan
+    category: Loans
+    synonyms: [Leveraged loan, Bank loan, Term loan B]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: A large loan to a company that is shared among a group of lenders, arranged by one or more lead banks. Loans to riskier, highly indebted companies are often called leveraged loans.
+    details:
+      what_it_is: A loan provided by a syndicate of lenders under a single credit agreement, with an administrative agent handling payments and communications. Syndication lets a borrower raise more than any one lender would provide.
+      how_it_works: Arranging banks structure and market the loan, retain revolving credit portions and sell term loan portions to banks, CLOs, mutual funds and other investors. Interest is usually floating, set as a spread over a benchmark rate.
+      who_uses_it: [Large and mid-sized corporations, Private equity-backed companies, Banks, Collateralized loan obligations, Loan mutual funds and private credit funds]
+      economic_role: Syndicated loans finance acquisitions, expansions and refinancing for companies too large for a single lender.
+      key_risks: [Borrower default, Weak covenant protections, Liquidity and long settlement times in secondary trading]
+      how_risks_are_managed: [Credit analysis and diversification, Collateral and seniority, Supervisory guidance on leveraged lending, Loan market standard documentation]
+      trading_clearing_settlement: Traded over the counter in a secondary loan market. Settlement involves assignment of loan interests through the agent and generally takes longer than securities settlement.
+      regulatory_oversight: [Prudential bank supervisors, SEC for funds and CLO managers that hold loans]
+      segments: [consumer-commercial-credit, capital-markets, depository-institutions]
+      industries: ["52211", "52229", "52315"]
+    sources: [frb-financial-stability-report, ofr, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "USED_IN segment:consumer-commercial-credit", "instrument:collateralized-loan-obligation", "instrument:commercial-industrial-loan", "institution:large-banking-organization", "institution:asset-manager"]
+    last_verified: 2026-12-20
+
+  - slug: federal-funds
+    name: Federal funds
+    category: Money market
+    synonyms: [Fed funds, Overnight interbank loan]
+    classes: [loans-credit]
+    cfi_category: null
+    summary: Federal funds are overnight, unsecured loans of reserve balances held at the Federal Reserve. The interest rate on them, the federal funds rate, is the Federal Reserve's main policy rate target.
+    details:
+      what_it_is: Unsecured loans of balances held in accounts at Federal Reserve Banks, typically overnight, between depository institutions and certain other eligible entities such as Federal Home Loan Banks.
+      how_it_works: The Federal Open Market Committee sets a target range for the federal funds rate and uses administered rates, such as the interest it pays on reserve balances and its overnight reverse repurchase facility, to keep the market rate in that range. The effective federal funds rate is published daily by the Federal Reserve Bank of New York.
+      who_uses_it: [Banks managing reserve balances, Federal Home Loan Banks as lenders, Federal Reserve as policymaker]
+      economic_role: The federal funds rate anchors short-term interest rates throughout the economy, influencing loan rates, deposit rates and asset prices.
+      key_risks: [Counterparty credit risk, since loans are unsecured, Funding stress if lenders pull back]
+      how_risks_are_managed: [Counterparty limits, Access to the Federal Reserve discount window as a backstop, Ample reserves in the banking system]
+      trading_clearing_settlement: Negotiated bilaterally or through brokers and settled over Fedwire Funds, with repayment the next business day.
+      regulatory_oversight: [Federal Reserve]
+      segments: [depository-institutions, financial-market-utilities]
+      industries: ["52211", "521"]
+    sources: [fred, frb-fedwire-funds, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:loans-credit", "org:federal-reserve-board", "org:federal-reserve-banks", "org:fhlbanks", "instrument:repurchase-agreement", "technology:rtgs-system", "DEPENDS_ON_CATEGORY dependency:central-bank-liquidity", "PROTECTED_BY safeguard:lender-of-last-resort"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ fixed income
+  - slug: treasury-bill
+    name: Treasury bill
+    category: Government debt
+    synonyms: [T-bill]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: Treasury bills are short-term U.S. government debt with maturities of up to one year. They are sold at a discount and repaid at face value, and they are widely treated as the closest thing to cash in financial markets.
+    details:
+      what_it_is: Zero-coupon securities issued by the U.S. Treasury with maturities from a few weeks up to 52 weeks, plus cash management bills issued as needed.
+      how_it_works: The Treasury sells bills at regular auctions. Investors pay less than face value and receive the full face value at maturity; the difference is their return.
+      who_uses_it: [Money market funds, Banks and corporate treasurers, Foreign central banks, Individuals through TreasuryDirect or brokers, Federal Reserve]
+      economic_role: Bills help the Treasury manage its cash needs and provide the economy with a safe, liquid, short-term asset used as collateral and as a store of liquidity.
+      key_risks: [Operational or market disruptions, Debt ceiling episodes that raise concerns about timely payment, Small interest-rate risk]
+      how_risks_are_managed: [Full faith and credit of the United States, Deep and liquid secondary markets, Expanding central clearing of Treasury transactions]
+      trading_clearing_settlement: Traded over the counter by dealers and on electronic platforms. Settled in book-entry form through Fedwire Securities; many trades are cleared by FICC.
+      regulatory_oversight: [U.S. Treasury, SEC and FINRA for dealers, Federal Reserve Bank of New York as fiscal agent]
+      segments: [capital-markets, investment-management, financial-market-utilities]
+      industries: ["52315", "52394", "521"]
+    sources: [treasury-fiscal-data, treasurydirect-home, frb-fedwire-securities, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "org:us-treasury", "org:ficc", "instrument:money-market-fund", "instrument:repurchase-agreement", "instrument:treasury-note-bond", "technology:securities-settlement-system", "DEPENDS_ON_CATEGORY dependency:collateral"]
+    last_verified: 2026-12-20
+
+  - slug: treasury-note-bond
+    name: Treasury notes and bonds
+    category: Government debt
+    synonyms: [T-note, T-bond, Treasury coupon securities]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: Treasury notes (2 to 10 years) and bonds (20 and 30 years) are longer-term U.S. government debt that pays interest every six months. Their yields are benchmarks for interest rates around the world.
+    details:
+      what_it_is: Fixed-rate coupon securities issued by the U.S. Treasury. Notes mature in 2, 3, 5, 7 or 10 years and bonds in 20 or 30 years. Floating rate notes are a related two-year security.
+      how_it_works: Sold at regular auctions to primary dealers and other bidders, then traded in a large secondary market. Investors receive semiannual interest and principal at maturity.
+      who_uses_it: [Pension funds and insurers, Banks, Mutual funds and ETFs, Foreign official and private investors, Federal Reserve, Hedge funds]
+      economic_role: Treasuries finance the federal government, serve as the benchmark for pricing other debt and are the premier form of collateral in repo, derivatives and central bank operations.
+      key_risks: [Interest-rate risk, Liquidity strains in stress episodes, Settlement failures, Concentration of intermediation in dealers]
+      how_risks_are_managed: [Primary dealer system and regular auctions, Federal Reserve facilities in stress, Central clearing through FICC, Market surveillance by the Treasury, Federal Reserve, SEC and CFTC]
+      trading_clearing_settlement: Traded over the counter and on electronic interdealer platforms. Settled in book-entry form over Fedwire Securities; many transactions are cleared by FICC, with SEC rules expanding mandatory central clearing.
+      regulatory_oversight: [U.S. Treasury, SEC, FINRA, Federal Reserve]
+      segments: [capital-markets, investment-management, financial-market-utilities, insurance]
+      industries: ["52315", "52394", "5241"]
+    sources: [treasury-fiscal-data, treasurydirect-home, frb-fedwire-securities, ofr, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "org:us-treasury", "org:ficc", "org:federal-reserve-banks", "instrument:treasury-bill", "instrument:tips", "instrument:repurchase-agreement", "instrument:futures-contract", "incident:treasury-market-stress-2020", "PROTECTED_BY safeguard:central-clearing"]
+    last_verified: 2026-12-20
+
+  - slug: tips
+    name: Treasury inflation-protected securities
+    category: Government debt
+    synonyms: [TIPS, Inflation-linked Treasuries]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: TIPS are Treasury securities whose principal rises and falls with inflation, protecting investors' purchasing power.
+    details:
+      what_it_is: Treasury notes and bonds whose principal is adjusted according to changes in the Consumer Price Index for All Urban Consumers (CPI-U). A fixed interest rate is paid on the adjusted principal.
+      how_it_works: As consumer prices rise, the principal increases and so do interest payments. At maturity the investor receives the greater of the adjusted principal or the original principal.
+      who_uses_it: [Pension funds and insurers with inflation-linked liabilities, Individual investors, Mutual funds and ETFs, Policymakers who study market-implied inflation expectations]
+      economic_role: TIPS let investors hedge inflation, and the difference between nominal Treasury and TIPS yields provides a market-based measure of expected inflation.
+      key_risks: [Real interest-rate risk, Lower liquidity than nominal Treasuries]
+      how_risks_are_managed: [Treasury backing, Diversification, Matching to inflation-linked liabilities]
+      trading_clearing_settlement: Traded over the counter and settled through Fedwire Securities like other Treasury securities.
+      regulatory_oversight: [U.S. Treasury, SEC and FINRA for dealers]
+      segments: [capital-markets, investment-management]
+      industries: ["52315", "52394"]
+    sources: [treasurydirect-home, treasury-fiscal-data, fred, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "instrument:treasury-note-bond", "org:us-treasury", "course:reading-financial-statistics"]
+    last_verified: 2026-12-20
+
+  - slug: municipal-bond
+    name: Municipal bond
+    category: Government debt
+    synonyms: [Muni bond, General obligation bond, Revenue bond]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: Municipal bonds are issued by states, cities, school districts and public authorities to fund schools, roads, water systems and other public projects. Their interest is often exempt from federal income tax.
+    details:
+      what_it_is: Debt securities of state and local governments and their agencies. General obligation bonds are backed by the issuer's taxing power; revenue bonds are repaid from a specific project's income, such as tolls or water fees.
+      how_it_works: Issuers sell bonds through underwriters in negotiated or competitive sales. Investors receive tax-advantaged interest and principal at maturity. Disclosure documents are published on the MSRB's EMMA website.
+      who_uses_it: [State and local governments, Households in higher tax brackets, Municipal bond funds, Banks and insurers]
+      economic_role: Municipal bonds finance much of the nation's public infrastructure, linking the Financial Services Sector to water, transportation, energy and education.
+      key_risks: [Issuer credit risk, Interest-rate risk, Limited liquidity for many small issues, Cyber incidents affecting issuers' operations and revenues]
+      how_risks_are_managed: [Credit analysis and ratings, Bond insurance for some issues, Continuing disclosure obligations, Diversification through funds]
+      trading_clearing_settlement: Traded over the counter between dealers and customers; trades are reported to the MSRB and settle through DTC.
+      regulatory_oversight: [SEC, MSRB, FINRA, Bank regulators for bank dealers]
+      segments: [capital-markets, investment-management]
+      industries: ["52315", "52394"]
+    sources: [sec, msrb-home, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "REGULATED_BY org:sec", "org:finra", "org:dtc", "sector:water-and-wastewater", "sector:transportation-systems", "sector:government-services-and-facilities"]
+    last_verified: 2026-12-20
+
+  - slug: corporate-bond
+    name: Corporate bond
+    category: Corporate debt
+    synonyms: [Corporate note, Investment-grade bond, High-yield bond]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: A corporate bond is a loan from investors to a company. The company pays interest and returns the principal at maturity, and investors bear the risk that it cannot.
+    details:
+      what_it_is: Debt securities issued by corporations, from highly rated investment-grade issuers to lower-rated high-yield issuers. Terms are set in a legal agreement called an indenture.
+      how_it_works: Companies issue bonds through underwriters, in registered public offerings or in private placements to institutions. Investors receive fixed or floating interest and principal at maturity.
+      who_uses_it: [Corporations, Insurers and pension funds, Bond mutual funds and ETFs, Banks and dealers]
+      economic_role: Bonds provide companies with long-term funding directly from investors, complementing bank loans.
+      key_risks: [Credit and default risk, Interest-rate risk, Liquidity risk in stressed markets]
+      how_risks_are_managed: [Credit research and ratings, Covenants, Diversification, TRACE post-trade transparency]
+      trading_clearing_settlement: Traded over the counter, increasingly electronically. Trades are reported to FINRA's TRACE system and settle through DTC.
+      regulatory_oversight: [SEC, FINRA]
+      segments: [capital-markets, investment-management, insurance]
+      industries: ["52315", "52394", "5241"]
+    sources: [sec, finra, frb-z1, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "REGULATED_BY org:sec", "org:finra", "org:dtc", "institution:broker-dealer", "institution:life-insurer", "instrument:credit-default-swap"]
+    last_verified: 2026-12-20
+
+  - slug: commercial-paper
+    name: Commercial paper
+    category: Money market
+    synonyms: [CP, Asset-backed commercial paper]
+    classes: [fixed-income]
+    cfi_category: D
+    summary: Commercial paper is short-term, unsecured debt that large companies and financial firms issue to fund day-to-day needs, typically for weeks or a few months.
+    details:
+      what_it_is: Promissory notes with short maturities, generally sold at a discount. Maturities are commonly kept under 270 days so the paper qualifies for an exemption from SEC registration. Asset-backed commercial paper is backed by pools of receivables.
+      how_it_works: Issuers sell paper directly or through dealers to institutional investors and roll it over as it matures. Many issuers keep bank credit lines as backup.
+      who_uses_it: [Large corporations and financial companies, Money market funds, Corporate treasurers investing cash]
+      economic_role: Commercial paper provides low-cost short-term funding and a short-term investment for cash-rich institutions.
+      key_risks: [Rollover risk when investors stop buying, Credit risk, Run dynamics in money market funds that hold CP]
+      how_risks_are_managed: [Backup liquidity lines, High credit ratings, Federal Reserve facilities used in past crises]
+      trading_clearing_settlement: Sold primarily in the primary market and held to maturity; settles through DTC.
+      regulatory_oversight: [SEC]
+      segments: [capital-markets, investment-management]
+      industries: ["52315", "52394"]
+    sources: [sec, fred, frb-financial-stability-report, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "instrument:money-market-fund", "org:dtc", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: repurchase-agreement
+    name: Repurchase agreement
+    category: Money market
+    synonyms: [Repo, Reverse repo, Sale and repurchase agreement]
+    classes: [fixed-income]
+    cfi_category: L
+    summary: A repo is a short-term loan backed by securities. One party sells securities and agrees to buy them back later at a slightly higher price - the difference is the interest.
+    details:
+      what_it_is: A collateralized borrowing in which securities, most often Treasuries or agency MBS, are sold with an agreement to repurchase them, usually overnight or for a short term. The lender of cash is said to do a reverse repo.
+      how_it_works: Cash lenders such as money market funds lend to dealers and hedge funds against collateral, with a haircut to protect against falls in collateral value. Repo can be bilateral, triparty with a clearing bank acting as agent, or centrally cleared through FICC.
+      who_uses_it: [Broker-dealers funding securities inventories, Money market funds investing cash, Hedge funds, Banks, Federal Reserve in its standing repo and reverse repo operations]
+      economic_role: Repo funds the inventories that let dealers make markets in Treasuries and other securities and transmits monetary policy to short-term rates. The Secured Overnight Financing Rate (SOFR) is calculated from Treasury repo transactions.
+      key_risks: [Run and fire-sale risk when lenders pull back, Collateral value declines, Counterparty default, Operational dependence on a small number of settlement agents]
+      how_risks_are_managed: [Haircuts and daily margining, Central clearing, Federal Reserve standing repo facility, Expanded clearing requirements for Treasury repo]
+      trading_clearing_settlement: Settled through Fedwire Securities and triparty agents; centrally cleared repo is novated to FICC.
+      regulatory_oversight: [SEC, Federal Reserve, OFR collects data on repo markets]
+      segments: [capital-markets, financial-market-utilities, investment-management]
+      industries: ["52315", "52232", "52394"]
+    sources: [ofr, fred, frb-financial-stability-report, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:fixed-income", "USED_IN segment:capital-markets", "USED_IN segment:financial-market-utilities", "org:ficc", "org:ofr", "instrument:treasury-note-bond", "instrument:money-market-fund", "DEPENDS_ON_CATEGORY dependency:collateral", "PROTECTED_BY safeguard:margin-requirements", "incident:treasury-market-stress-2020"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ securitized products
+  - slug: agency-mbs
+    name: Agency mortgage-backed security
+    category: Securitized
+    synonyms: [Agency MBS, Pass-through security, TBA security]
+    classes: [securitized-products, fixed-income]
+    cfi_category: D
+    summary: Agency mortgage-backed securities are bonds backed by pools of home mortgages and guaranteed by Fannie Mae, Freddie Mac or Ginnie Mae. Investors receive the principal and interest homeowners pay.
+    details:
+      what_it_is: Pass-through securities representing interests in pools of residential mortgages, with timely payment guaranteed by a GSE or, for Ginnie Mae, by the full faith and credit of the United States.
+      how_it_works: Lenders deliver eligible loans into pools, which are securitized. Monthly mortgage payments, less servicing and guarantee fees, pass through to investors. Because borrowers can prepay, cash flows change as interest rates move.
+      who_uses_it: [Banks, Mutual funds and asset managers, Insurers, Foreign investors, Federal Reserve, Mortgage lenders hedging pipelines]
+      economic_role: Agency MBS connect homebuyers to global capital, supporting the availability of long-term fixed-rate mortgages.
+      key_risks: [Prepayment and extension risk, Interest-rate risk, Liquidity in stress, Operational risk at servicers and issuers]
+      how_risks_are_managed: [Government or GSE credit guarantee, Hedging with Treasuries and swaps, TBA market liquidity, Central clearing through FICC's mortgage-backed securities division]
+      trading_clearing_settlement: Most trading occurs in the to-be-announced (TBA) forward market. Settled over Fedwire Securities and centrally cleared by FICC.
+      regulatory_oversight: [FHFA for Fannie Mae and Freddie Mac, HUD for Ginnie Mae, SEC and FINRA for trading]
+      segments: [housing-finance, capital-markets, investment-management]
+      industries: ["52229", "52315", "52394"]
+    sources: [fhfa-home, ginnie-mae-home, frb-fedwire-securities, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:securitized-products", "CLASSIFIED_AS class:fixed-income", "USED_IN segment:housing-finance", "instrument:residential-mortgage", "institution:government-sponsored-enterprise", "org:fannie-mae", "org:freddie-mac", "org:ginnie-mae", "org:ficc", "REGULATED_BY org:fhfa"]
+    last_verified: 2026-12-20
+
+  - slug: asset-backed-security
+    name: Asset-backed security
+    category: Securitized
+    synonyms: [ABS, Auto ABS, Credit card ABS]
+    classes: [securitized-products, fixed-income]
+    cfi_category: D
+    summary: An asset-backed security is a bond repaid from a pool of loans or receivables such as auto loans, credit card balances, student loans or equipment leases.
+    details:
+      what_it_is: Debt securities issued by a special purpose entity that holds a pool of assets. Securities are usually divided into tranches, with senior tranches paid first and junior tranches absorbing losses first.
+      how_it_works: A lender sells receivables to the special purpose entity, which issues securities to investors. A servicer collects borrower payments and distributes them according to the deal's payment rules.
+      who_uses_it: [Banks and finance companies raising funding, Insurers, asset managers and pension funds as investors]
+      economic_role: ABS move consumer and commercial credit from lenders' balance sheets to capital markets, increasing credit availability.
+      key_risks: [Credit losses on underlying loans, Servicer disruption, Complexity and model risk, Liquidity risk]
+      how_risks_are_managed: [Credit enhancement and tranching, Risk retention requirements for sponsors, SEC Regulation AB disclosure, Backup servicer arrangements]
+      trading_clearing_settlement: Issued in registered or private offerings, traded over the counter, reported to TRACE and settled through DTC.
+      regulatory_oversight: [SEC, FINRA, Prudential supervisors for bank sponsors]
+      segments: [consumer-commercial-credit, capital-markets, investment-management]
+      industries: ["52222", "52221", "52315"]
+    sources: [sec, finra, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:securitized-products", "USED_IN segment:consumer-commercial-credit", "instrument:auto-loan", "instrument:credit-card-credit", "instrument:student-loan", "REGULATED_BY org:sec", "REGULATED_BY regulation:dodd-frank-act"]
+    last_verified: 2026-12-20
+
+  - slug: collateralized-loan-obligation
+    name: Collateralized loan obligation
+    category: Securitized
+    synonyms: [CLO]
+    classes: [securitized-products, fixed-income]
+    cfi_category: D
+    summary: A CLO is an actively managed pool of leveraged corporate loans, financed by issuing several tranches of debt and equity to investors with different appetites for risk.
+    details:
+      what_it_is: A securitization vehicle that buys a diversified portfolio of syndicated leveraged loans and issues rated debt tranches and an equity tranche. A collateral manager selects and trades loans within rules set in the deal documents.
+      how_it_works: Loan interest pays the CLO's debt tranches in order of seniority, with remaining cash going to equity. Coverage and quality tests redirect cash to senior holders if the portfolio deteriorates.
+      who_uses_it: [Banks and insurers investing in senior tranches, Asset managers and hedge funds, Leveraged borrowers indirectly through loan demand]
+      economic_role: CLOs are a major source of funding for the leveraged loan market and therefore for many mid-sized and private equity-backed companies.
+      key_risks: [Correlated defaults in a downturn, Complexity and valuation uncertainty, Leverage in junior tranches]
+      how_risks_are_managed: [Diversification and portfolio tests, Subordination, Manager due diligence, Investor stress testing]
+      trading_clearing_settlement: Issued in private offerings, traded over the counter and settled through DTC.
+      regulatory_oversight: [SEC for managers and offerings, Prudential and insurance regulators for investors' holdings]
+      segments: [capital-markets, consumer-commercial-credit, investment-management]
+      industries: ["52315", "52394"]
+    sources: [frb-financial-stability-report, ofr, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:securitized-products", "USED_IN segment:capital-markets", "instrument:syndicated-loan", "institution:asset-manager", "institution:life-insurer"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ equities
+  - slug: common-stock
+    name: Common stock
+    category: Equities
+    synonyms: [Ordinary shares, Equity, Shares]
+    classes: [equities]
+    cfi_category: E
+    summary: Common stock is ownership in a company. Shareholders can vote on major decisions, may receive dividends and gain or lose as the share price changes.
+    details:
+      what_it_is: The basic equity security of a corporation, representing a residual claim on its assets and earnings after creditors and preferred shareholders.
+      how_it_works: Companies issue shares in initial public offerings and later offerings. Shares then trade on exchanges and other venues; price reflects investors' expectations of future earnings.
+      who_uses_it: [Companies raising capital, Households directly and through funds and retirement plans, Institutional investors, Employees through equity compensation]
+      economic_role: Equity provides permanent, risk-bearing capital that funds innovation and growth, and stock prices signal how investors value companies.
+      key_risks: [Market price volatility, Company failure, Liquidity in small stocks, Market disruptions and trading errors]
+      how_risks_are_managed: [Diversification, Disclosure requirements, Market-wide circuit breakers and limit-up/limit-down, Central clearing and SIPC protection at broker-dealers]
+      trading_clearing_settlement: Traded on national securities exchanges, alternative trading systems and through broker-dealers. Cleared by NSCC and settled at DTC on a T+1 cycle.
+      regulatory_oversight: [SEC, FINRA, Exchange self-regulatory rules]
+      segments: [capital-markets, investment-management]
+      industries: ["52315", "52321", "52394"]
+    sources: [sec, sec-edgar, finra, dtcc-home, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:equities", "USED_IN segment:capital-markets", "institution:securities-exchange", "institution:broker-dealer", "org:nyse", "org:nasdaq", "org:nscc", "org:dtc", "PROTECTED_BY safeguard:market-circuit-breakers", "technology:matching-engine", "incident:flash-crash-2010"]
+    last_verified: 2026-12-20
+
+  - slug: preferred-stock
+    name: Preferred stock
+    category: Equities
+    synonyms: [Preferred shares, Preference shares]
+    classes: [equities]
+    cfi_category: E
+    summary: Preferred stock is a type of share that usually pays a fixed dividend and is paid before common stock, but typically carries limited voting rights. It sits between bonds and common stock.
+    details:
+      what_it_is: An equity security with priority over common stock for dividends and in liquidation. Many issues are perpetual and callable; some are convertible into common shares.
+      how_it_works: The issuer pays dividends at a stated rate, which may be cumulative or non-cumulative. Banks and insurers often issue preferred stock as part of their regulatory capital.
+      who_uses_it: [Banks, insurers and utilities raising capital, Income-focused investors, Preferred securities funds]
+      economic_role: Preferred stock provides loss-absorbing capital without diluting common shareholders' votes.
+      key_risks: [Interest-rate sensitivity, Dividend suspension, Subordination to all debt, Call risk]
+      how_risks_are_managed: [Credit analysis, Diversification, Capital rules that define which preferred stock counts as capital]
+      trading_clearing_settlement: Many issues trade on exchanges and settle through NSCC and DTC like common stock.
+      regulatory_oversight: [SEC, FINRA, Bank capital rules for bank issuers]
+      segments: [capital-markets, depository-institutions, insurance]
+      industries: ["52315", "52321"]
+    sources: [sec, finra, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:equities", "USED_IN segment:capital-markets", "instrument:common-stock", "instrument:corporate-bond", "PROTECTED_BY safeguard:risk-based-capital", "REGULATED_BY regulation:basel-iii"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ pooled funds
+  - slug: mutual-fund
+    name: Mutual fund
+    category: Funds
+    synonyms: [Open-end fund, Registered investment company]
+    classes: [pooled-funds]
+    cfi_category: C
+    summary: A mutual fund pools money from many investors to buy a portfolio of stocks, bonds or other assets. Investors buy and redeem shares directly with the fund at the end-of-day price.
+    details:
+      what_it_is: An open-end investment company registered under the Investment Company Act of 1940 that continuously issues and redeems shares at net asset value.
+      how_it_works: The fund calculates net asset value per share after markets close each day. Orders received before the cutoff are processed at that day's price. A board oversees the adviser on investors' behalf.
+      who_uses_it: [Households and retirement savers, 401(k) and other retirement plans, Financial advisers]
+      economic_role: Mutual funds give ordinary savers diversified, professionally managed access to capital markets and are a major channel of retirement saving.
+      key_risks: [Market risk, Liquidity mismatch in funds holding less liquid assets, Operational errors in pricing or transfer agency]
+      how_risks_are_managed: [Diversification requirements, Liquidity risk management programs, Independent custody of assets, Daily valuation procedures, SEC disclosure rules]
+      trading_clearing_settlement: Shares are purchased and redeemed through the fund's transfer agent, often via NSCC's mutual fund processing services.
+      regulatory_oversight: [SEC, FINRA for distributors, Department of Labor for retirement plan use]
+      segments: [investment-management]
+      industries: ["5259", "52394"]
+    sources: [sec, sec-edgar, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:pooled-funds", "USED_IN segment:investment-management", "institution:asset-manager", "REGULATED_BY org:sec", "instrument:exchange-traded-fund", "instrument:common-stock", "instrument:corporate-bond"]
+    last_verified: 2026-12-20
+
+  - slug: exchange-traded-fund
+    name: Exchange-traded fund
+    category: Funds
+    synonyms: [ETF, Index ETF]
+    classes: [pooled-funds]
+    cfi_category: C
+    summary: An exchange-traded fund is a fund whose shares trade on a stock exchange throughout the day, usually tracking an index of stocks or bonds at low cost.
+    details:
+      what_it_is: A registered fund whose shares are listed on an exchange. Most track an index; a growing number are actively managed.
+      how_it_works: Investors buy and sell ETF shares in the secondary market. Large firms called authorized participants create or redeem shares in blocks with the fund, usually by exchanging baskets of securities, which keeps the market price close to net asset value.
+      who_uses_it: [Individual investors, Financial advisers and model portfolios, Institutions for cash management and hedging]
+      economic_role: ETFs offer low-cost, transparent, intraday-tradable diversification and have become a major vehicle for both retail and institutional investing.
+      key_risks: [Market risk, Price deviations from net asset value in stressed markets, Dependence on authorized participants and market makers]
+      how_risks_are_managed: [Creation and redemption arbitrage, Daily portfolio transparency, Exchange listing standards and SEC rules]
+      trading_clearing_settlement: Traded on exchanges, cleared by NSCC and settled at DTC on a T+1 cycle.
+      regulatory_oversight: [SEC, FINRA, Exchange listing rules]
+      segments: [investment-management, capital-markets]
+      industries: ["5259", "52394", "52321"]
+    sources: [sec, dtcc-home, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:pooled-funds", "USED_IN segment:investment-management", "USED_IN segment:capital-markets", "instrument:mutual-fund", "institution:asset-manager", "institution:securities-exchange", "org:nscc"]
+    last_verified: 2026-12-20
+
+  - slug: money-market-fund
+    name: Money market fund
+    category: Funds
+    synonyms: [MMF, Government money market fund, Prime money market fund]
+    classes: [pooled-funds]
+    cfi_category: C
+    summary: A money market fund invests in very short-term, high-quality debt such as Treasury bills and repo, and is used by households and businesses as a place to hold cash.
+    details:
+      what_it_is: A mutual fund that complies with SEC Rule 2a-7, which limits the maturity, credit quality and liquidity of its holdings. Government funds invest almost entirely in government securities and repo; prime funds also hold corporate and bank debt.
+      how_it_works: Many funds seek to maintain a stable net asset value of one dollar per share; institutional prime and tax-exempt funds use a floating net asset value. Funds hold daily and weekly liquid assets to meet redemptions.
+      who_uses_it: [Households, Corporate treasurers, Institutional cash managers, Brokerage sweep programs]
+      economic_role: Money market funds are major lenders in the Treasury bill, repo and commercial paper markets, channeling cash to governments, dealers and companies.
+      key_risks: [Run risk when investors fear losses, Credit and liquidity risk in prime funds, Concentration of short-term funding]
+      how_risks_are_managed: [Rule 2a-7 portfolio limits, Liquidity requirements, Reforms adopted after the 2008 and 2020 stress episodes, Transparency of holdings]
+      trading_clearing_settlement: Shares are bought and redeemed with the fund, often same day; underlying investments settle through Fedwire Securities, DTC and triparty repo.
+      regulatory_oversight: [SEC]
+      segments: [investment-management, capital-markets]
+      industries: ["5259", "52394"]
+    sources: [sec, ofr, frb-financial-stability-report, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:pooled-funds", "USED_IN segment:investment-management", "instrument:treasury-bill", "instrument:repurchase-agreement", "instrument:commercial-paper", "REGULATED_BY org:sec", "incident:global-financial-crisis-2008", "incident:treasury-market-stress-2020"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ derivatives
+  - slug: interest-rate-swap
+    name: Interest rate swap
+    category: Derivatives
+    synonyms: [IRS, Fixed-for-floating swap, SOFR swap]
+    classes: [derivatives]
+    cfi_category: S
+    summary: An interest rate swap is an agreement to exchange interest payments - typically fixed payments for floating ones - on a notional amount, letting firms change their exposure to interest-rate movements.
+    details:
+      what_it_is: An over-the-counter derivative in which two parties exchange streams of interest payments calculated on a notional principal that itself is not exchanged. In U.S. dollar markets the floating leg now generally references SOFR, which replaced U.S. dollar LIBOR.
+      how_it_works: One party pays a fixed rate and receives a floating rate, and the other does the reverse. Payments are netted. The value of the swap changes as market rates move, and parties post margin to cover that value.
+      who_uses_it: [Banks managing interest-rate risk, Corporations hedging floating-rate debt, Insurers and pension funds matching liabilities, Mortgage servicers and investors, Dealers]
+      economic_role: Swaps let institutions separate decisions about funding from decisions about interest-rate risk and are among the most widely used derivatives.
+      key_risks: [Market risk, Counterparty credit risk, Liquidity demands from margin calls, Legal and documentation risk]
+      how_risks_are_managed: [Mandatory central clearing of standardized swaps, Initial and variation margin, Trade reporting to swap data repositories, Netting agreements]
+      trading_clearing_settlement: Executed bilaterally or on swap execution facilities. Many are cleared through CCPs such as CME's clearing house; uncleared swaps are subject to margin rules.
+      regulatory_oversight: [CFTC, Prudential regulators for bank swap dealers]
+      segments: [capital-markets, financial-market-utilities, depository-institutions]
+      industries: ["52315", "52232"]
+    sources: [cftc, bis, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:derivatives", "USED_IN segment:capital-markets", "REGULATED_BY org:cftc", "org:cme-group", "institution:central-counterparty", "PROTECTED_BY safeguard:central-clearing", "PROTECTED_BY safeguard:margin-requirements", "REGULATED_BY regulation:dodd-frank-act", "technology:risk-engines"]
+    last_verified: 2026-12-20
+
+  - slug: credit-default-swap
+    name: Credit default swap
+    category: Derivatives
+    synonyms: [CDS, Index CDS, Single-name CDS]
+    classes: [derivatives]
+    cfi_category: S
+    summary: A credit default swap works like insurance against a borrower's default. The buyer pays a regular premium; the seller pays out if a defined credit event such as default occurs.
+    details:
+      what_it_is: An over-the-counter derivative that transfers the credit risk of a reference entity, or an index of entities, from a protection buyer to a protection seller.
+      how_it_works: The buyer pays a periodic spread. If a credit event occurs, the seller compensates the buyer, usually through a cash settlement based on an auction that determines the recovery value of the defaulted debt.
+      who_uses_it: [Banks hedging loan exposures, Investors hedging or taking credit views, Dealers, Insurers and asset managers]
+      economic_role: CDS let lenders and investors manage credit risk and provide market signals about perceived creditworthiness.
+      key_risks: [Concentrated exposures among sellers, Counterparty risk, Wrong-way risk when seller and reference entity are linked, Liquidity in stress]
+      how_risks_are_managed: [Central clearing of index CDS, Margin requirements, Standardized contracts and settlement auctions, Trade reporting]
+      trading_clearing_settlement: Index CDS are commonly executed on swap execution facilities and cleared by ICE Clear Credit; single-name contracts may be cleared or bilateral.
+      regulatory_oversight: [CFTC for index CDS, SEC for single-name security-based swaps]
+      segments: [capital-markets, financial-market-utilities]
+      industries: ["52315", "52232"]
+    sources: [cftc, sec, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:derivatives", "USED_IN segment:capital-markets", "org:ice-clear-credit", "institution:central-counterparty", "instrument:corporate-bond", "PROTECTED_BY safeguard:central-clearing", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: futures-contract
+    name: Futures contract
+    category: Derivatives
+    synonyms: [Futures, Financial futures, Commodity futures]
+    classes: [derivatives]
+    cfi_category: F
+    summary: A futures contract is a standardized agreement, traded on an exchange, to buy or sell something - a commodity, a Treasury bond, an index or a currency - at a set price on a future date.
+    details:
+      what_it_is: An exchange-traded, centrally cleared forward commitment with standardized size, delivery date and terms. Underlyings include agricultural and energy commodities, metals, interest rates, equity indexes and currencies.
+      how_it_works: Traders post initial margin with their futures commission merchant. Positions are marked to market daily, and gains and losses are paid as variation margin. Most positions are closed before delivery.
+      who_uses_it: [Farmers, producers and manufacturers hedging prices, Asset managers and banks hedging interest-rate and equity risk, Speculators providing liquidity]
+      economic_role: Futures enable price discovery and hedging, connecting the Financial Services Sector with the Food and Agriculture and Energy Sectors.
+      key_risks: [Market volatility and large margin calls, Default of a clearing member, Operational outages on trading or clearing platforms]
+      how_risks_are_managed: [Daily mark-to-market and margin, Clearing house default waterfalls, Position limits and price limits, CFTC oversight]
+      trading_clearing_settlement: Traded on designated contract markets and cleared through derivatives clearing organizations such as CME Clearing.
+      regulatory_oversight: [CFTC, National Futures Association as self-regulatory organization]
+      segments: [capital-markets, financial-market-utilities]
+      industries: ["52316", "52321", "52232"]
+    sources: [cftc, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:derivatives", "USED_IN segment:capital-markets", "REGULATED_BY org:cftc", "org:cme-group", "org:ice", "PROTECTED_BY safeguard:margin-requirements", "PROTECTED_BY safeguard:central-clearing", "sector:food-and-agriculture", "sector:energy"]
+    last_verified: 2026-12-20
+
+  - slug: options-contract
+    name: Options contract
+    category: Derivatives
+    synonyms: [Option, Call option, Put option, Listed option]
+    classes: [derivatives]
+    cfi_category: O
+    summary: An option gives its buyer the right, but not the obligation, to buy (a call) or sell (a put) something at a set price before or on a set date. The buyer pays a premium for that right.
+    details:
+      what_it_is: A derivative contract on an underlying stock, index, ETF, future or currency. The CFI category given here is for exchange-listed options; over-the-counter options are classified separately.
+      how_it_works: The buyer pays a premium to the seller, who takes on the obligation. The option's value depends on the underlying price, time to expiry and expected volatility. Listed options expire on standard dates.
+      who_uses_it: [Investors hedging portfolios, Market makers, Institutional and retail traders, Companies through employee stock options]
+      economic_role: Options allow investors to buy protection against losses or to take defined-risk positions, and option prices reveal markets' expectations of volatility.
+      key_risks: [Leverage and rapid loss of premium, Assignment risk for sellers, Volatility spikes, Complexity for retail investors]
+      how_risks_are_managed: [Central clearing by The Options Clearing Corporation, Margin rules, Broker suitability and approval requirements]
+      trading_clearing_settlement: U.S. listed equity options trade on multiple options exchanges and are all cleared by The Options Clearing Corporation.
+      regulatory_oversight: [SEC for securities options, CFTC for options on futures, FINRA]
+      segments: [capital-markets, financial-market-utilities]
+      industries: ["52315", "52321", "52232"]
+    sources: [sec, cftc, finra, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:derivatives", "USED_IN segment:capital-markets", "org:options-clearing-corporation", "org:cboe-global-markets", "institution:central-counterparty", "PROTECTED_BY safeguard:central-clearing", "instrument:common-stock"]
+    last_verified: 2026-12-20
+
+  - slug: fx-forward-swap
+    name: Foreign exchange forward and swap
+    category: Derivatives
+    synonyms: [FX forward, FX swap, Currency forward, Outright forward]
+    classes: [derivatives]
+    cfi_category: null
+    summary: FX forwards lock in an exchange rate for a future date; FX swaps combine an exchange of currencies today with a reverse exchange later. They are the most heavily used tools in the global currency market.
+    details:
+      what_it_is: Over-the-counter contracts to exchange one currency for another. An outright forward settles once on a future date; an FX swap pairs a near-date exchange with an opposite far-date exchange and functions much like collateralized borrowing in another currency. (These contracts span more than one ISO 10962 category, so no single CFI letter is assigned here.)
+      how_it_works: Rates are agreed at trade time based on the spot rate and the interest-rate difference between the currencies. Settlement involves paying one currency and receiving the other.
+      who_uses_it: [Exporters, importers and multinational companies, Banks managing funding in multiple currencies, Asset managers hedging foreign investments, Central banks]
+      economic_role: FX forwards and swaps support international trade and investment and allow institutions to obtain foreign-currency funding.
+      key_risks: [Settlement (Herstatt) risk across time zones, Counterparty risk, Dollar funding strains in stress]
+      how_risks_are_managed: [Payment-versus-payment settlement through CLS, Netting and collateral agreements, Central bank swap lines in crises]
+      trading_clearing_settlement: Traded over the counter between banks, dealers and clients, increasingly on electronic platforms. A large share of trades in major currencies settles through CLS Bank on a payment-versus-payment basis.
+      regulatory_oversight: [Prudential supervisors of dealer banks, CFTC for reporting and certain requirements, Federal Reserve oversight of CLS]
+      segments: [capital-markets, financial-market-utilities, depository-institutions]
+      industries: ["52211", "52315"]
+    sources: [bis, cftc, frb-fmu, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:derivatives", "USED_IN segment:financial-market-utilities", "org:cls-bank", "institution:large-banking-organization", "PROTECTED_BY safeguard:settlement-finality", "DEPENDS_ON_CATEGORY dependency:payment-messaging-networks", "REGULATED_BY regulation:pfmi"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ insurance
+  - slug: life-insurance-policy
+    name: Life insurance policy
+    category: Insurance
+    synonyms: [Term life insurance, Whole life insurance, Universal life insurance]
+    classes: [insurance-products]
+    cfi_category: null
+    summary: A life insurance policy pays a benefit to named beneficiaries when the insured person dies. Some policies also build cash value over time.
+    details:
+      what_it_is: A contract in which an insurer promises a death benefit in exchange for premiums. Term life covers a set period; permanent policies such as whole and universal life last for life and accumulate cash value. Variable life policies are also securities.
+      how_it_works: Premiums are set using mortality tables, expected investment returns and expenses. The insurer holds reserves and invests them, largely in bonds and mortgages, until claims are paid.
+      who_uses_it: [Families protecting against loss of income, Businesses insuring key people, Estate planners]
+      economic_role: Life insurance protects households from financial hardship and makes life insurers major long-term investors in corporate bonds, mortgages and infrastructure.
+      key_risks: [Mortality and lapse risk for insurers, Interest-rate and investment risk, Insurer insolvency, Fraud and misrepresentation]
+      how_risks_are_managed: [State reserve and risk-based capital requirements, Reinsurance, Asset-liability management, State guaranty association coverage]
+      trading_clearing_settlement: Not traded on markets. Policies are issued and administered by insurers; a secondary market in life settlements exists under state regulation.
+      regulatory_oversight: [State insurance regulators, NAIC standards, SEC and FINRA for variable products]
+      segments: [insurance]
+      industries: ["52411", "52421"]
+    sources: [naic, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:insurance-products", "USED_IN segment:insurance", "institution:life-insurer", "REGULATED_BY org:naic", "org:amer-council-life-insurers", "PROTECTED_BY safeguard:insurance-risk-based-capital", "PROTECTED_BY safeguard:insurance-guaranty-funds", "instrument:annuity"]
+    last_verified: 2026-12-20
+
+  - slug: annuity
+    name: Annuity
+    category: Insurance
+    synonyms: [Fixed annuity, Variable annuity, Indexed annuity, Income annuity]
+    classes: [insurance-products]
+    cfi_category: null
+    summary: An annuity is a contract with an insurer that turns savings into a stream of payments, often for life, helping people avoid outliving their money in retirement.
+    details:
+      what_it_is: An insurance contract in which the buyer pays a lump sum or series of payments and the insurer provides growth and later income. Fixed annuities guarantee rates; variable annuities invest in funds and are regulated as securities; indexed annuities credit returns linked to a market index within limits.
+      how_it_works: During accumulation, the contract value grows. At annuitization or under a guaranteed income rider, the insurer pays income for a period or for life, pooling longevity risk across many contract holders.
+      who_uses_it: [Retirees and pre-retirees, Employers transferring pension obligations, Financial advisers]
+      economic_role: Annuities provide retirement income security and are a major source of long-term funding that insurers invest in bonds, mortgages and private credit.
+      key_risks: [Longevity and interest-rate risk for insurers, Surrender and liquidity risk, Complexity and fees for buyers, Insurer insolvency]
+      how_risks_are_managed: [Reserve and capital rules, Asset-liability management, Suitability and best-interest sales standards, Guaranty association coverage]
+      trading_clearing_settlement: Not exchange-traded. Contracts are issued by insurers; variable annuity subaccounts hold mutual fund shares.
+      regulatory_oversight: [State insurance regulators, NAIC, SEC and FINRA for variable annuities]
+      segments: [insurance, investment-management]
+      industries: ["52411", "52421"]
+    sources: [naic, sec, finra, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:insurance-products", "USED_IN segment:insurance", "institution:life-insurer", "instrument:life-insurance-policy", "instrument:mutual-fund", "REGULATED_BY org:naic", "PROTECTED_BY safeguard:insurance-guaranty-funds"]
+    last_verified: 2026-12-20
+
+  - slug: property-casualty-policy
+    name: Property and casualty insurance policy
+    category: Insurance
+    synonyms: [P&C insurance, Homeowners insurance, Auto insurance, Commercial liability insurance, Cyber insurance]
+    classes: [insurance-products]
+    cfi_category: null
+    summary: Property and casualty insurance pays for damage to homes, cars and businesses and for legal liability when the policyholder causes harm to others.
+    details:
+      what_it_is: Short-term contracts, usually renewed each year, covering property loss and liability. Lines include homeowners, auto, commercial property, general liability, workers' compensation and cyber insurance.
+      how_it_works: Underwriters price policies using loss history, exposure data and catastrophe models. When a loss occurs, the policyholder files a claim and adjusters determine payment under the policy terms.
+      who_uses_it: [Households and drivers, Businesses of every size, Lenders that require coverage on collateral, Governments and public entities]
+      economic_role: P&C insurance enables lending, commerce and recovery after disasters, and it is often legally or contractually required.
+      key_risks: [Catastrophe losses, Inflation in repair and legal costs, Accumulated cyber risk across many policies, Insurance fraud]
+      how_risks_are_managed: [Catastrophe modeling and reinsurance, State rate review and solvency regulation, Claims fraud detection, Risk mitigation incentives for policyholders]
+      trading_clearing_settlement: Not traded. Premiums and claims are paid through ordinary payment systems.
+      regulatory_oversight: [State insurance regulators, NAIC]
+      segments: [insurance, housing-finance]
+      industries: ["52412", "52421", "52429"]
+    sources: [naic, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:insurance-products", "USED_IN segment:insurance", "institution:property-casualty-insurer", "instrument:reinsurance-contract", "instrument:catastrophe-bond", "REGULATED_BY org:naic", "guidance:climate-related-financial-risk", "technology:claims-management-system"]
+    last_verified: 2026-12-20
+
+  - slug: reinsurance-contract
+    name: Reinsurance contract
+    category: Insurance
+    synonyms: [Reinsurance treaty, Facultative reinsurance, Catastrophe excess of loss]
+    classes: [insurance-products]
+    cfi_category: null
+    summary: Reinsurance is insurance for insurance companies. A reinsurer takes on part of an insurer's risks in exchange for part of the premium, helping the insurer absorb large losses.
+    details:
+      what_it_is: A contract between a ceding insurer and a reinsurer. Treaties cover whole books of business; facultative reinsurance covers individual risks. Proportional contracts share premiums and losses; excess-of-loss contracts pay above a threshold.
+      how_it_works: Contracts are typically renewed on annual cycles through brokers. When covered losses occur, the ceding insurer recovers from reinsurers according to the contract.
+      who_uses_it: [Primary insurers, Reinsurers and retrocessionaires, Government insurance programs]
+      economic_role: Reinsurance spreads catastrophe and large-loss risk across the global market, supporting the availability of primary insurance.
+      key_risks: [Correlated catastrophe losses, Reinsurer credit risk, Contract wording disputes]
+      how_risks_are_managed: [Diversification across regions and lines, Collateral and credit-for-reinsurance rules, Catastrophe modeling]
+      trading_clearing_settlement: Placed through brokers and negotiated directly; not exchange-traded.
+      regulatory_oversight: [State insurance regulators, NAIC credit-for-reinsurance standards, International supervisors]
+      segments: [insurance]
+      industries: ["52413", "52421"]
+    sources: [naic, iais, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:insurance-products", "USED_IN segment:insurance", "institution:reinsurer", "institution:property-casualty-insurer", "instrument:catastrophe-bond", "org:iais"]
+    last_verified: 2026-12-20
+
+  - slug: catastrophe-bond
+    name: Catastrophe bond
+    category: Insurance-linked securities
+    synonyms: [Cat bond, Insurance-linked security]
+    classes: [insurance-products, fixed-income]
+    cfi_category: D
+    summary: A catastrophe bond transfers disaster risk from an insurer or government to capital market investors. Investors earn interest but can lose principal if a defined disaster occurs.
+    details:
+      what_it_is: A debt security issued, typically by a special purpose vehicle, whose repayment depends on whether a specified catastrophe - such as a hurricane or earthquake of defined severity - occurs during the bond's term.
+      how_it_works: Investor money is held in collateral, often invested in high-quality short-term securities. The sponsor pays a risk premium that funds interest. If a trigger event occurs, some or all of the collateral goes to the sponsor to pay losses.
+      who_uses_it: [Insurers and reinsurers, Public entities and government insurance programs, Specialist insurance-linked securities funds, Pension funds seeking diversification]
+      economic_role: Cat bonds add capital market capacity to absorb natural catastrophe losses, complementing traditional reinsurance.
+      key_risks: [Loss of principal from a qualifying event, Model risk in estimating event probabilities, Basis risk between the trigger and actual losses]
+      how_risks_are_managed: [Collateral trust structures, Independent risk modeling, Diversification across perils and regions]
+      trading_clearing_settlement: Typically issued in private offerings to qualified institutional buyers and traded over the counter in a limited secondary market.
+      regulatory_oversight: [SEC rules on private offerings, Insurance regulators for sponsors' reinsurance credit]
+      segments: [insurance, capital-markets]
+      industries: ["52413", "52394"]
+    sources: [naic, iais, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:insurance-products", "CLASSIFIED_AS class:fixed-income", "USED_IN segment:insurance", "instrument:reinsurance-contract", "institution:reinsurer", "guidance:climate-related-financial-risk"]
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ payment instruments
+  - slug: ach-payment
+    name: ACH payment
+    category: Payments
+    synonyms: [ACH transfer, Direct deposit, Direct debit, Same Day ACH]
+    classes: [payment-instruments]
+    cfi_category: null
+    summary: ACH payments move money electronically between bank accounts in batches. Payroll direct deposit, recurring bill payments and many government benefit payments use ACH.
+    details:
+      what_it_is: Electronic credit or debit entries sent through the Automated Clearing House network under the Nacha Operating Rules. Credits push money to a receiver; debits pull money with the account holder's authorization.
+      how_it_works: An originator's bank (the ODFI) sends files of entries to an ACH operator - the Federal Reserve's FedACH or The Clearing House's EPN - which sorts and delivers them to receiving banks (RDFIs). Settlement occurs through Federal Reserve accounts on set schedules, including same-day windows.
+      who_uses_it: [Employers paying wages, Consumers paying bills, Governments paying benefits and collecting taxes, Businesses paying suppliers]
+      economic_role: ACH is the backbone of recurring and business-to-business payments in the United States, valued for low cost and reliability.
+      key_risks: [Unauthorized debits, Business email compromise redirecting payments, Account validation errors, Operational outages at operators or processors]
+      how_risks_are_managed: [Nacha rules on authorization, returns and fraud monitoring, Regulation E consumer protections, Account validation, Payment verification procedures]
+      trading_clearing_settlement: Cleared by ACH operators and settled in central bank money on accounts at the Federal Reserve Banks.
+      regulatory_oversight: [Nacha rules, Federal Reserve, CFPB and Regulation E, Bank supervisors]
+      segments: [payment-systems, depository-institutions, credit-unions]
+      industries: ["52232", "52211", "52213"]
+    sources: [nacha, frb-fedach, frb-payments-study, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "org:nacha", "org:federal-reserve-banks", "org:the-clearing-house", "technology:ach-processing", "REGULATED_BY regulation:regulation-e", "threat:business-email-compromise", "control:payment-verification-procedures"]
+    last_verified: 2026-12-20
+
+  - slug: wire-transfer
+    name: Wire transfer
+    category: Payments
+    synonyms: [Funds transfer, Fedwire transfer, CHIPS payment, Cross-border wire]
+    classes: [payment-instruments]
+    cfi_category: null
+    summary: A wire transfer moves money between banks individually and quickly, usually the same day. Wires are used for large or urgent payments such as home closings, business deals and interbank transfers, and are generally final once sent.
+    details:
+      what_it_is: A credit transfer sent through a large-value payment system such as Fedwire Funds or CHIPS, or across borders through correspondent banks using Swift messaging. In the United States, funds transfers are governed largely by Article 4A of the Uniform Commercial Code.
+      how_it_works: The sender instructs its bank, which debits the account and sends a payment message. On Fedwire, the transfer settles immediately and with finality between the banks' Federal Reserve accounts. Cross-border wires may pass through several correspondent banks.
+      who_uses_it: [Businesses and governments, Real estate closings, Banks and financial market participants, Individuals sending large or international payments]
+      economic_role: Wires carry the highest-value payments in the economy, including settlement for securities, interbank lending and FMU obligations.
+      key_risks: [Irrevocability makes fraud losses hard to recover, Business email compromise, Insider and credential misuse, Operational outages]
+      how_risks_are_managed: [Out-of-band verification of payment instructions, Dual approval and limits, Fraud monitoring, Security procedures agreed under UCC Article 4A, Sanctions screening]
+      trading_clearing_settlement: Fedwire Funds is a real-time gross settlement system; CHIPS nets and settles throughout the day. Cross-border payments use correspondent accounts and Swift messaging, increasingly in ISO 20022 format.
+      regulatory_oversight: [Federal Reserve, Bank supervisors, OFAC sanctions compliance, Bank Secrecy Act recordkeeping]
+      segments: [payment-systems, financial-market-utilities, depository-institutions]
+      industries: ["52232", "52211", "521"]
+    sources: [frb-fedwire-funds, swift, iso-20022, fbi-ic3, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "org:federal-reserve-banks", "org:the-clearing-house", "org:swift", "technology:rtgs-system", "technology:swift-messaging", "technology:iso-20022", "threat:business-email-compromise", "control:payment-verification-procedures", "incident:bangladesh-bank-heist-2016", "REGULATED_BY regulation:bank-secrecy-act"]
+    last_verified: 2026-12-20
+
+  - slug: payment-card
+    name: Payment card
+    category: Payments
+    synonyms: [Debit card, Credit card, Prepaid card]
+    classes: [payment-instruments]
+    cfi_category: null
+    summary: Debit, credit and prepaid cards let people pay at stores and online. A card payment runs through a card network that connects the merchant's bank with the cardholder's bank.
+    details:
+      what_it_is: A payment credential, physical or digital, linked to a deposit account (debit), a credit line (credit) or a stored balance (prepaid), and accepted on card network rails.
+      how_it_works: At checkout, the merchant's acquirer sends an authorization request through the network to the issuer, which approves or declines in seconds. Transactions are later cleared and settled, with interchange paid to the issuer.
+      who_uses_it: [Consumers and businesses, Merchants, Issuing banks and credit unions, Acquirers and processors, Card networks]
+      economic_role: Cards are the most widely used non-cash payment for consumer purchases, supporting retail commerce and e-commerce.
+      key_risks: [Counterfeit and card-not-present fraud, Data breaches of card data, Processor or network outages, Skimming at ATMs and terminals]
+      how_risks_are_managed: [EMV chips and contactless cryptograms, Tokenization in digital wallets, PCI DSS, Fraud analytics, Regulation E and Regulation Z protections]
+      trading_clearing_settlement: Cleared through card networks and settled between issuers and acquirers through settlement banks.
+      regulatory_oversight: [CFPB, Federal Reserve for debit interchange rules, Bank supervisors, Card network rules and PCI SSC standards]
+      segments: [payment-systems, depository-institutions, consumer-commercial-credit]
+      industries: ["52232", "52221", "52211"]
+    sources: [pci-ssc, frb-payments-study, cfpb, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "institution:card-network", "institution:payment-processor", "org:visa", "org:mastercard", "org:emvco", "org:pci-ssc", "technology:card-authorization-platform", "REGULATED_BY regulation:pci-dss", "threat:atm-and-card-fraud", "instrument:credit-card-credit"]
+    last_verified: 2026-12-20
+
+  - slug: check
+    name: Check
+    category: Payments
+    synonyms: [Cheque, Paper check, Substitute check]
+    classes: [payment-instruments]
+    cfi_category: null
+    summary: A check is a written order telling a bank to pay a specific amount from the writer's account. Check use has declined for decades, but checks remain common for some business, government and rent payments.
+    details:
+      what_it_is: A negotiable instrument drawn on a deposit account. Since the Check Clearing for the 21st Century Act (Check 21), checks are almost always cleared as electronic images, and a substitute check printed from an image is legally equivalent to the original.
+      how_it_works: The payee deposits the check, often by mobile capture. The bank of first deposit presents it electronically to the paying bank directly, through a clearinghouse or through the Federal Reserve. Funds availability is governed by Regulation CC.
+      who_uses_it: [Businesses paying suppliers, Governments, Landlords and tenants, Consumers]
+      economic_role: Checks remain a fallback payment method accepted almost everywhere and require no network enrollment.
+      key_risks: [Counterfeit, altered and stolen checks, Mobile deposit fraud, Delays and returns]
+      how_risks_are_managed: [Positive pay services for businesses, Image analytics and fraud detection, Funds availability holds where permitted, Secure check stock and mail practices]
+      trading_clearing_settlement: Cleared electronically and settled through Federal Reserve accounts or correspondent arrangements.
+      regulatory_oversight: [Federal Reserve (Regulation CC), Uniform Commercial Code Articles 3 and 4, Bank supervisors]
+      segments: [payment-systems, depository-institutions, credit-unions]
+      industries: ["52232", "52211", "52213"]
+    sources: [frb-check, frb-payments-study, fincen, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "org:federal-reserve-banks", "technology:mobile-banking", "control:fraud-monitoring", "instrument:ach-payment"]
+    last_verified: 2026-12-20
+
+  - slug: instant-payment
+    name: Instant payment
+    category: Payments
+    synonyms: [Real-time payment, FedNow payment, RTP payment]
+    classes: [payment-instruments]
+    cfi_category: null
+    summary: Instant payments move money between accounts in seconds, at any hour, every day of the year, with immediate final settlement. In the United States they run on the RTP network and the Federal Reserve's FedNow Service.
+    details:
+      what_it_is: Credit transfers that are cleared and settled in real time, with funds available to the recipient immediately. The RTP network, operated by The Clearing House, launched in 2017; the FedNow Service, operated by the Federal Reserve Banks, launched in 2023. Both use ISO 20022 messages.
+      how_it_works: The payer's institution sends a payment message; the system checks it, settles it on its books and notifies the payee's institution, which credits the recipient - all within seconds. Request-for-payment messages let billers ask for payment.
+      who_uses_it: [Consumers paying people and bills, Businesses for payroll, disbursements and urgent supplier payments, Insurers and governments for disbursements]
+      economic_role: Instant payments reduce float, improve cash flow for households and small businesses and enable new services.
+      key_risks: [Authorized push payment scams, Irrevocability that leaves little time to stop fraud, Liquidity management around the clock, 24x7 operational resilience]
+      how_risks_are_managed: [Transaction limits and fraud screening before sending, Confirmation of payee and account verification approaches, Liquidity management tools, Always-on operations and monitoring]
+      trading_clearing_settlement: Settled individually and finally in real time - FedNow in central bank money, RTP in a joint account held at a Federal Reserve Bank.
+      regulatory_oversight: [Federal Reserve, Bank supervisors, CFPB and Regulation E for consumer transfers, Network operating rules]
+      segments: [payment-systems, depository-institutions, credit-unions]
+      industries: ["52232", "52211", "52213"]
+    sources: [frb-fednow, frb-payments-study, iso-20022, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "technology:instant-payments-fednow", "technology:iso-20022", "org:federal-reserve-banks", "org:the-clearing-house", "threat:authorized-push-payment-fraud", "control:fraud-monitoring", "PROTECTED_BY safeguard:settlement-finality"]
+    last_verified: 2026-12-20
+
+  - slug: stablecoin
+    name: Payment stablecoin
+    category: Digital assets
+    synonyms: [Stablecoin, Dollar-backed token, Payment stablecoin]
+    classes: [digital-assets, payment-instruments]
+    cfi_category: null
+    summary: A payment stablecoin is a digital token on a blockchain designed to keep a constant value, usually one U.S. dollar, by being backed with reserves of cash and safe short-term assets.
+    details:
+      what_it_is: A digital asset issued on a distributed ledger that the issuer commits to redeem at a fixed value. The GENIUS Act, enacted in 2025, created a federal framework for payment stablecoin issuers in the United States, including reserve, disclosure and supervision requirements that regulators are implementing.
+      how_it_works: Users obtain tokens from an issuer or intermediary in exchange for dollars; the issuer holds reserve assets. Tokens move between digital wallets on the blockchain, and holders can redeem them with the issuer for dollars.
+      who_uses_it: [Crypto-asset trading and settlement, Cross-border and business payments, Fintech platforms and payment processors]
+      economic_role: Stablecoins aim to offer fast, programmable, always-on payments. Their reserves link them to the Treasury bill, repo and bank deposit markets.
+      key_risks: [Run risk if holders doubt the reserves, Operational, cyber and smart contract risk, Illicit finance and sanctions evasion concerns, Consumer protection gaps]
+      how_risks_are_managed: [Reserve backing with high-quality liquid assets, Redemption rights and disclosure, Licensing and supervision, AML/CFT obligations]
+      trading_clearing_settlement: Transferred on public or permissioned blockchains; converted to and from dollars through issuers, exchanges and payment providers.
+      regulatory_oversight: [Federal and state regulators under the GENIUS Act framework, FinCEN for AML obligations, Treasury]
+      segments: [payment-systems]
+      industries: ["52232"]
+    sources: [congress-gov, frb-financial-stability-report, fsb, bis, applied-insight-editorial]
+    related: ["CLASSIFIED_AS class:digital-assets", "CLASSIFIED_AS class:payment-instruments", "USED_IN segment:payment-systems", "REGULATED_BY regulation:genius-act", "REGULATED_BY regulation:bank-secrecy-act", "technology:tokenization-dlt", "instrument:treasury-bill", "instrument:money-market-fund", "org:fincen", "course:emerging-technology-in-finance"]
+    last_verified: 2026-12-20

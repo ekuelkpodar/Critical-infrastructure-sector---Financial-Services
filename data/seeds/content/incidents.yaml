@@ -1,0 +1,491 @@
+table: incidents
+# Historical financial-sector incidents summarized from official and public investigation sources
+# (agency reports, enforcement orders, court charging documents and official statements) for lessons learned.
+# Facts verified on 2026-12-20 against the cited pages unless listed under `unknowns`.
+# No causes are stated beyond what investigators or regulators published. No attack, fraud or evasion
+# procedures are described. Charging documents contain allegations; convictions are noted only where reported.
+# Where only the year is stated in `date`, the exact day is not tied to an official source here.
+sources:
+  - {slug: fcic-report, name: "The Financial Crisis Inquiry Report (January 2011)", publisher: Financial Crisis Inquiry Commission (via GovInfo), url: "https://www.govinfo.gov/app/details/GPO-FCIC", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frh-great-recession, name: "The Great Recession and Its Aftermath", publisher: Federal Reserve History (Federal Reserve System), url: "https://www.federalreservehistory.org/essays/great-recession-of-200709", license: Federal Reserve History terms of use, access_method: manual}
+  - {slug: frh-ltcm, name: "Near Failure of Long-Term Capital Management", publisher: Federal Reserve History (Federal Reserve System), url: "https://www.federalreservehistory.org/essays/ltcm-near-failure", license: Federal Reserve History terms of use, access_method: manual}
+  - {slug: cftc-sec-flash-crash-2010, name: "Findings Regarding the Market Events of May 6, 2010 (report of the staffs of the CFTC and SEC)", publisher: U.S. Commodity Futures Trading Commission and U.S. Securities and Exchange Commission, url: "https://www.sec.gov/news/studies/2010/marketevents-report.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sec-knight-capital-2013, name: "SEC press release 2013-222 - SEC Charges Knight Capital With Violations of Market Access Rule", publisher: U.S. Securities and Exchange Commission, url: "https://www.sec.gov/news/press-release/2013-222", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-iran-ddos-2016, name: "Seven Iranians Working for Islamic Revolutionary Guard Corps-Affiliated Entities Charged for Conducting Coordinated Campaign of Cyber Attacks Against U.S. Financial Sector", publisher: U.S. Department of Justice, url: "https://www.justice.gov/opa/pr/seven-iranians-working-islamic-revolutionary-guard-corps-affiliated-entities-charged", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doj-park-jin-hyok-2018, name: "North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions", publisher: U.S. Department of Justice, url: "https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gao-18-559, name: "GAO-18-559 Data Protection - Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach", publisher: U.S. Government Accountability Office, url: "https://www.gao.gov/products/gao-18-559", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: occ-capital-one-2020, name: "OCC News Release 2020-101 - OCC Assesses $80 Million Civil Money Penalty Against Capital One", publisher: Office of the Comptroller of the Currency, url: "https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: capital-one-incident-2019, name: "Capital One Announces Data Security Incident (company statement, 29 July 2019)", publisher: Capital One, url: "https://www.capitalone.com/about/newsroom/capital-one-announces-data-security-incident/", license: Company statement (summarised only), access_method: manual}
+  - {slug: iawg-treasury-2021, name: "Recent Disruptions and Potential Reforms in the U.S. Treasury Market - A Staff Progress Report (November 2021)", publisher: "Inter-Agency Working Group on Treasury Market Surveillance (Treasury, Federal Reserve Board, FRBNY, SEC, CFTC)", url: "https://home.treasury.gov/system/files/136/IAWG-Treasury-Report.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-fomc-2020-03-15, name: "Federal Reserve issues FOMC statement (15 March 2020)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sec-archegos-2022, name: "SEC press release 2022-70 - SEC Charges Archegos and its Founder with Massive Market Manipulation Scheme", publisher: U.S. Securities and Exchange Commission, url: "https://www.sec.gov/newsroom/press-releases/2022-70", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-svb-review-2023, name: "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank (April 2023)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/publications/review-of-the-federal-reserves-supervision-and-regulation-of-silicon-valley-bank.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-joint-statement-2023-03-12, name: "Joint Statement by Treasury, Federal Reserve, and FDIC (12 March 2023)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-btfp-2023, name: "Federal Reserve Board announces it will make available additional funding to eligible depository institutions (Bank Term Funding Program, 12 March 2023)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312a.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsoc-2023-annual-report, name: "FSOC 2023 Annual Report (including Box H - ION Case Study)", publisher: Financial Stability Oversight Council, url: "https://home.treasury.gov/system/files/261/FSOC2023AnnualReport.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fsoc-2024-annual-report, name: "FSOC 2024 Annual Report", publisher: Financial Stability Oversight Council, url: "https://home.treasury.gov/system/files/261/FSOC2024AnnualReport.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cftc-ion-statement-2023, name: "CFTC Staff Statement on ION and the Impact to the Derivatives Markets (2 February 2023)", publisher: U.S. Commodity Futures Trading Commission, url: "https://www.cftc.gov/PressRoom/SpeechesTestimony/cftcstatement020223", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-crowdstrike-2024, name: "Widespread IT Outage Due to CrowdStrike Update (alert, 19 July 2024)", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: gao-03-251, name: "GAO-03-251 Potential Terrorist Attacks - Additional Actions Needed to Better Prepare Critical Financial Market Participants", publisher: U.S. Government Accountability Office, url: "https://www.gao.gov/products/gao-03-251", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: interagency-sound-practices-2003, name: "Interagency Paper on Sound Practices to Strengthen the Resilience of the U.S. Financial System (April 2003)", publisher: "Federal Reserve Board, OCC and SEC", url: "https://www.sec.gov/news/studies/34-47638.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sec-bcp-joint-review-2013, name: "SEC press release 2013-158 - Regulators Issue Joint Staff Review of Firms' Business Continuity and Disaster Recovery Planning", publisher: U.S. Securities and Exchange Commission, url: "https://www.sec.gov/newsroom/press-releases/2013-158", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: finra-notice-13-25, name: "FINRA Regulatory Notice 13-25 - FINRA, the SEC and CFTC Issue Joint Advisory on Business Continuity Planning", publisher: FINRA, url: "https://www.finra.org/rules-guidance/notices/13-25", license: FINRA terms of use, access_method: manual}
+items:
+  - slug: global-financial-crisis-2008
+    name: Global financial crisis (2007-2009)
+    category: Financial stability
+    summary: Losses on U.S. housing-related assets spread through a highly leveraged and interconnected financial system, leading to failures and emergency rescues of major firms and a deep recession. The acute phase followed the bankruptcy of Lehman Brothers in September 2008.
+    date: "2008-09-15"
+    incident_category: financial_stability
+    investigation_status: Financial Crisis Inquiry Commission final report published January 2011
+    official_url: "https://www.govinfo.gov/app/details/GPO-FCIC"
+    details:
+      documented_facts:
+        - The crisis followed a housing boom and a rise in mortgage lending with weakening standards, much of it packaged into securities.
+        - Lehman Brothers filed for bankruptcy on 15 September 2008, and stresses spread rapidly through funding markets; the failures of Bear Stearns and Lehman Brothers and the rescue of AIG all occurred in 2008.
+        - The Federal Reserve, Treasury and FDIC took extraordinary actions, including emergency lending programs and guarantees, to stabilize the system.
+        - The U.S. recession associated with the crisis lasted from December 2007 to June 2009.
+        - Congress created the Financial Crisis Inquiry Commission to examine the causes; it reported in January 2011.
+      consequences: Failures and forced mergers of major financial firms, a sharp contraction in credit, a severe recession with high unemployment and a wave of foreclosures, and a broad overhaul of U.S. and international financial regulation.
+      findings:
+        - The FCIC majority concluded that the crisis was avoidable.
+        - The FCIC cited widespread failures in financial regulation and supervision, and dramatic failures of corporate governance and risk management at systemically important institutions.
+        - Excessive borrowing, risky investments and a lack of transparency put the financial system on a collision course with crisis.
+        - Over-the-counter derivatives and failures at credit rating agencies were identified as contributing factors.
+      unknowns:
+        - Commissioners did not agree on the relative weight of causes; dissenting views were published alongside the majority report.
+      remediation: The Dodd-Frank Wall Street Reform and Consumer Protection Act (2010) created FSOC and the Office of Financial Research, introduced stress testing and resolution planning for large firms, and required central clearing of many swaps. Internationally, the Basel III framework strengthened bank capital and liquidity standards.
+    lessons:
+      - {lesson: "Leverage and reliance on short-term wholesale funding can turn asset losses into a system-wide run; capital and liquidity buffers must be sized for stress, not normal conditions.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Supervisors need a system-wide view of risk that crosses firm and agency boundaries, including nonbank activities.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Boards should require risk information that captures concentrations and tail scenarios, and act on it.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Credible resolution plans reduce the pressure for ad hoc rescues of large failing firms.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [fcic-report, frh-great-recession, fsoc-annual-report]
+    related: ["safeguard:stress-testing", "safeguard:resolution-planning", "safeguard:liquidity-coverage-ratio", "safeguard:risk-based-capital", "safeguard:central-clearing", "safeguard:lender-of-last-resort", "regulation:dodd-frank-act", "regulation:basel-iii", "org:fsoc", "org:ofr", "org:federal-reserve-board", "org:fdic", "segment:housing-finance", "instrument:agency-mbs", "instrument:credit-default-swap", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  - slug: ltcm-1998
+    name: Near failure of Long-Term Capital Management (1998)
+    category: Financial stability
+    summary: A highly leveraged hedge fund suffered heavy losses after Russia's 1998 default and devaluation. The Federal Reserve Bank of New York brought together a group of private firms that recapitalized the fund to avoid a disorderly collapse.
+    date: "1998-09-23"
+    incident_category: financial_stability
+    investigation_status: Reviewed by the President's Working Group on Financial Markets (report April 1999)
+    official_url: "https://www.federalreservehistory.org/essays/ltcm-near-failure"
+    details:
+      documented_facts:
+        - LTCM was a hedge fund founded in 1994 that used models to trade on temporary price differences between related securities.
+        - At the end of 1997 the fund held roughly 30 dollars of debt for every dollar of capital and used derivatives extensively.
+        - After Russia devalued its currency and halted debt payments in August 1998, investors fled to safe and liquid assets and the fund's positions moved sharply against it.
+        - On 23 September 1998, 14 banks and brokerage firms recapitalized the fund in exchange for most of its ownership; the New York Fed convened the parties but committed no public funds.
+      consequences: Heightened market volatility and reduced liquidity during autumn 1998, and concern that a disorderly liquidation would trigger fire sales affecting many counterparties.
+      findings:
+        - High leverage and concentrated, similar positions held across many market participants amplified losses when markets became illiquid.
+        - Counterparties had limited visibility into the fund's total exposures.
+        - The Federal Reserve History essay notes the case for an established mechanism to handle fire-sale risks rather than last-minute private solutions.
+      unknowns: []
+      remediation: The President's Working Group report on hedge funds, leverage and the lessons of LTCM (April 1999) addressed counterparty risk management and disclosure. The consortium was repaid by the end of 1999.
+    lessons:
+      - {lesson: "Counterparty credit risk management should assess a client's total leverage and positions, not just the exposure to one dealer.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Crowded trades can become illiquid at the same moment; stress tests should assume market liquidity disappears.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Collateral and margin practices for derivatives reduce the contagion from a single large failure.", kind: resilience_lesson, evidence_status: verified}
+    sources: [frh-ltcm]
+    related: ["safeguard:margin-requirements", "safeguard:stress-testing", "instrument:interest-rate-swap", "class:derivatives", "org:federal-reserve-banks", "institution:asset-manager", "segment:capital-markets", "course:financial-stability-systemic-risk", "simulation:interbank-contagion"]
+    last_verified: 2026-12-20
+
+  - slug: flash-crash-2010
+    name: May 6, 2010 "flash crash"
+    category: Market disruption
+    summary: U.S. equity index futures and many stocks fell steeply within minutes on the afternoon of 6 May 2010 and then largely recovered. A joint CFTC-SEC staff report described how liquidity evaporated across linked futures and equity markets.
+    date: "2010-05-06"
+    incident_category: market
+    investigation_status: Joint CFTC-SEC staff report published 30 September 2010
+    official_url: "https://www.sec.gov/news/studies/2010/marketevents-report.pdf"
+    details:
+      documented_facts:
+        - On 6 May 2010, major equity indices already down over 4 percent fell a further 5 to 6 percent in minutes before rebounding.
+        - Over 20,000 trades across more than 300 securities were executed at prices more than 60 percent away from their values moments before, some at a penny or less.
+        - The staff report describes a large automated sell program in E-Mini S&P 500 futures beginning at 2:32 p.m. during a period of unusual volatility and thinning liquidity.
+        - A five-second automatic trading pause in the E-Mini at 2:45:28 p.m. was followed by stabilization and recovery.
+      consequences: Loss of investor confidence, thousands of trades later cancelled as clearly erroneous, and a reassessment of market structure in fragmented, highly automated markets.
+      findings:
+        - Liquidity providers widened quotes, reduced activity or withdrew when prices moved abruptly and data reliability was uncertain.
+        - Cross-market linkages transmitted stress from futures to equities and exchange-traded funds.
+        - Trades executed against placeholder "stub quotes" produced extreme prices.
+      unknowns: []
+      remediation: Regulators and exchanges subsequently introduced single-stock circuit breakers (later replaced by the limit up-limit down mechanism), revised market-wide circuit breakers, clarified rules for breaking clearly erroneous trades and prohibited stub quotes.
+    lessons:
+      - {lesson: "Automated pauses and price bands give markets time to attract liquidity and reduce disorderly price moves.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Execution algorithms should account for price and liquidity, not only volume, and include risk limits.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Surveillance of linked markets needs consolidated data to reconstruct and understand events quickly.", kind: resilience_lesson, evidence_status: verified}
+    sources: [cftc-sec-flash-crash-2010, sec, cftc]
+    related: ["safeguard:market-circuit-breakers", "technology:matching-engine", "technology:market-data-platform", "instrument:futures-contract", "instrument:exchange-traded-fund", "org:sec", "org:cftc", "org:cme-group", "segment:capital-markets", "course:capital-markets-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: knight-capital-2012
+    name: Knight Capital trading malfunction (2012)
+    category: Operational failure
+    summary: A software deployment error caused a broker-dealer's order router to send millions of unintended orders in the first minutes of trading on 1 August 2012, producing large losses. The SEC later brought its first enforcement action under the market access rule.
+    date: "2012-08-01"
+    incident_category: operational
+    investigation_status: SEC settled administrative proceeding, October 2013
+    official_url: "https://www.sec.gov/news/press-release/2013-222"
+    details:
+      documented_facts:
+        - On 1 August 2012 the firm's automated equity router malfunctioned after the market opened.
+        - According to the SEC, in about 45 minutes the router sent more than 4 million orders while trying to fill 212 customer orders, and the firm lost more than 460 million dollars.
+        - The SEC found the problem involved defective legacy code left in the router combined with a new code deployment in late July 2012.
+        - Automated emails flagging an error were generated before the market opened but were not acted upon.
+        - The firm agreed to pay a 12 million dollar penalty and retain an independent consultant, without admitting or denying the findings.
+      consequences: Severe financial losses that threatened the firm's survival, and regulatory sanctions.
+      findings:
+        - The SEC found inadequate pre-trade controls and inadequate controls and testing for code deployment.
+        - The firm lacked sufficient written procedures for responding to technology incidents.
+        - Reviews of market access controls focused on inventorying controls rather than on risks such as router malfunctions.
+      unknowns: []
+      remediation: The firm was required to retain an independent consultant to review its controls. The SEC adopted Regulation SCI in 2014, setting technology resilience and change management requirements for key market systems.
+    lessons:
+      - {lesson: "Software deployments to trading systems need verification across every server, rollback plans and removal of obsolete code.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Pre-trade risk controls should be able to stop orders automatically when exposure limits are exceeded.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Automated alerts are only useful if someone is responsible for reviewing and escalating them.", kind: resilience_lesson, evidence_status: verified}
+    sources: [sec-knight-capital-2013, sec]
+    related: ["technology:order-management-system", "regulation:regulation-sci", "control:secure-software-development", "control:secure-configuration", "control:security-monitoring", "control:incident-response-plan", "institution:broker-dealer", "org:sec", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: operation-ababil-ddos-2012
+    name: DDoS campaign against U.S. financial institutions (2011-2013)
+    category: Cyber incident
+    summary: A sustained campaign of distributed denial-of-service attacks between late 2011 and mid-2013 disrupted public websites and online banking at many U.S. financial institutions. In 2016 the Justice Department charged seven Iranian nationals working for IRGC-affiliated companies.
+    date: "2012"
+    incident_category: cyber
+    investigation_status: Federal indictment unsealed March 2016; defendants not in U.S. custody
+    official_url: "https://www.justice.gov/opa/pr/seven-iranians-working-islamic-revolutionary-guard-corps-affiliated-entities-charged"
+    details:
+      documented_facts:
+        - The Justice Department described a coordinated campaign of DDoS attacks on the U.S. financial sector from late 2011 to mid-2013.
+        - The attacks interfered with customers' ability to use online banking.
+        - The Justice Department stated the attacks did not result in theft of customer account data.
+        - An indictment against seven Iranian nationals was unsealed in March 2016.
+      consequences: Repeated disruption of online customer services and significant mitigation costs for affected institutions.
+      findings:
+        - The campaign showed that availability attacks on customer-facing channels can be sustained over long periods.
+        - Charging documents attribute the campaign to individuals working for IRGC-affiliated companies; these are allegations.
+      unknowns:
+        - Individual institutions' full costs were not published.
+      remediation: Institutions and providers expanded DDoS mitigation capacity, upstream filtering and information sharing through FS-ISAC and government partners.
+    lessons:
+      - {lesson: "Customer-facing services need DDoS mitigation capacity arranged in advance with providers and upstream carriers.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Sector information sharing helps institutions recognize campaign patterns early.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Customer communications should be prepared for prolonged online outages.", kind: defensive_recommendation, evidence_status: preliminary}
+    sources: [doj-iran-ddos-2016, fs-isac]
+    related: ["threat:ddos", "control:ddos-detection", "control:threat-intelligence-sharing", "control:crisis-communications", "technology:online-banking-platform", "org:fs-isac", "guidance:customer-access-during-disruptions", "course:financial-threat-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: bangladesh-bank-heist-2016
+    name: Bangladesh Bank payment fraud (2016)
+    category: Cyber incident
+    summary: In February 2016 attackers who had compromised Bangladesh Bank's systems sent fraudulent payment instructions over the bank's Swift connection, and tens of millions of dollars were stolen. The case drove a global program to strengthen security at payment-network endpoints.
+    date: "2016"
+    incident_category: cyber
+    investigation_status: U.S. criminal complaint unsealed September 2018; defendant not in U.S. custody
+    official_url: "https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and"
+    details:
+      documented_facts:
+        - In February 2016 fraudulent payment messages were sent from Bangladesh Bank's environment to transfer funds from its account at the Federal Reserve Bank of New York.
+        - The Justice Department stated that 81 million dollars was stolen.
+        - In September 2018 the Justice Department unsealed charges against a North Korean programmer for a conspiracy that it alleged included this theft, the 2014 Sony Pictures attack and the 2017 WannaCry ransomware.
+      consequences: Loss of central bank funds, lengthy recovery efforts and global attention to the security of institutions connecting to payment messaging networks.
+      findings:
+        - The compromise occurred at the user's local environment; the case highlighted that network security depends on the security of every connected endpoint.
+        - Charging documents allege a state-backed conspiracy; these are allegations.
+      unknowns:
+        - Full recovery amounts and the complete intrusion timeline were not established in the cited sources.
+      remediation: Swift launched its Customer Security Programme with mandatory security controls for users; institutions strengthened payment verification, reconciliation and monitoring.
+    lessons:
+      - {lesson: "Payment-system endpoints need strong segmentation, privileged access control and monitoring because they can originate high-value transfers.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Independent reconciliation and out-of-band verification of unusual payments can detect fraud before settlement is final.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Incident response plans should include rapid contact with correspondent banks to attempt recall of fraudulent payments.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [doj-park-jin-hyok-2018, swift]
+    related: ["technology:swift-messaging", "dependency:payment-messaging-networks", "control:payment-verification-procedures", "control:privileged-access-management", "control:network-segmentation", "control:fraud-monitoring", "threat:banking-malware", "org:swift", "org:federal-reserve-banks", "segment:payment-systems"]
+    last_verified: 2026-12-20
+
+  - slug: equifax-breach-2017
+    name: Equifax data breach (2017)
+    category: Cyber incident
+    summary: Attackers gained access through an internet-facing dispute portal at a consumer reporting agency and extracted personal information on at least 145.5 million people. GAO reviewed the response by the company and federal agencies.
+    date: "2017"
+    incident_category: cyber
+    investigation_status: GAO report published August 2018; subsequent regulatory settlements
+    official_url: "https://www.gao.gov/products/gao-18-559"
+    details:
+      documented_facts:
+        - Equifax system administrators discovered the breach in July 2017.
+        - Attackers gained unauthorized access through an online dispute portal reachable from the internet.
+        - GAO reported that personally identifiable information on at least 145.5 million individuals was compromised.
+        - Federal agencies that used Equifax identity-verification services reviewed its controls and modified contracts; the CFPB and FTC opened investigations in September 2017.
+      consequences: Exposure of sensitive identity data used across consumer credit, heightened identity-theft risk for consumers and extensive regulatory and legal action.
+      findings:
+        - Equifax's own investigation identified four major factors - identification, detection, segmenting of access to databases, and data governance.
+      unknowns:
+        - GAO made no recommendations in this report.
+      remediation: Equifax reported steps to mitigate the four factors; federal customers added breach notification requirements to contracts.
+    lessons:
+      - {lesson: "Internet-facing applications need timely patching and an accurate inventory so that known vulnerabilities are not missed.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Segmenting access to databases limits how much data one compromise can reach.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Data governance - knowing what sensitive data is held and where - shapes both prevention and notification.", kind: resilience_lesson, evidence_status: verified}
+    sources: [gao-18-559]
+    related: ["threat:data-breach", "control:patch-management", "control:vulnerability-management", "control:asset-inventory", "control:network-segmentation", "control:data-classification", "dependency:identity-verification", "regulation:glba", "org:cfpb", "org:ftc", "segment:consumer-commercial-credit"]
+    last_verified: 2026-12-20
+
+  - slug: capital-one-breach-2019
+    name: Capital One cloud data breach (2019)
+    category: Cyber incident
+    summary: An outside individual obtained personal information from credit card applications stored in a large bank's cloud environment. The OCC later found the bank had not established effective risk assessment before migrating significant IT operations to the public cloud.
+    date: "2019"
+    incident_category: cyber
+    investigation_status: Company disclosure July 2019; OCC civil money penalty August 2020; criminal case prosecuted
+    official_url: "https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html"
+    details:
+      documented_facts:
+        - The company announced on 29 July 2019 that an outside individual had obtained personal information, mostly from credit card applications.
+        - The company stated that a configuration vulnerability was reported to it through its responsible disclosure program.
+        - The company stated that about 100 million people in the United States and about 6 million in Canada were affected.
+        - On 6 August 2020 the OCC assessed an 80 million dollar civil money penalty against the bank.
+      consequences: Exposure of consumer personal information, notification and remediation costs, regulatory penalties and litigation.
+      findings:
+        - The OCC found the bank failed to establish effective risk assessment processes before migrating significant IT operations to the public cloud and failed to correct deficiencies in a timely manner.
+        - The OCC cited a violation of the Interagency Guidelines Establishing Information Security Standards.
+      unknowns: []
+      remediation: The OCC required improvements to risk management; the case is widely used to illustrate the shared responsibility model in cloud computing.
+    lessons:
+      - {lesson: "Cloud migrations need a risk assessment and security architecture review before significant workloads move.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Continuous cloud configuration monitoring helps detect misconfigurations that expose data.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "A responsible disclosure channel can bring problems to light that internal monitoring misses.", kind: resilience_lesson, evidence_status: verified}
+    sources: [occ-capital-one-2020, capital-one-incident-2019, treasury-cloud-report]
+    related: ["threat:cloud-misconfiguration", "threat:data-breach", "control:cloud-security-posture", "control:least-privilege-access", "control:risk-assessment", "technology:cloud-infrastructure", "dependency:cloud-services", "regulation:glba", "org:occ", "institution:large-banking-organization"]
+    last_verified: 2026-12-20
+
+  - slug: treasury-market-stress-2020
+    name: U.S. Treasury market disruption (March 2020)
+    category: Market disruption
+    summary: As the COVID-19 shock spread, investors rushed to raise cash and sold Treasury securities heavily, and liquidity in the world's deepest bond market deteriorated sharply. Forceful official action, including large Federal Reserve purchases, restored functioning.
+    date: "2020-03"
+    incident_category: market
+    investigation_status: Inter-agency staff progress report published November 2021
+    official_url: "https://home.treasury.gov/system/files/136/IAWG-Treasury-Report.pdf"
+    details:
+      documented_facts:
+        - Beginning in late February 2020, the pandemic triggered extreme volatility; within weeks Treasury market functioning was significantly disrupted.
+        - Rather than a flight to safety, a broad range of investors sold liquid assets, often Treasuries, to raise cash.
+        - Intermediaries' capacity did not keep up with selling pressure and the cash-futures basis widened sharply.
+        - The Federal Reserve announced large-scale purchases of Treasury and agency mortgage-backed securities on 15 March 2020 and further actions afterward.
+      consequences: Severe strain on a market that underpins global finance, with spillovers to money market funds and short-term funding markets.
+      findings:
+        - The inter-agency report highlighted limits on dealer intermediation capacity, data gaps that hindered real-time assessment, and questions about central clearing, trading venue transparency and leverage.
+      unknowns:
+        - The report represents staff views; the agencies expressed no view on its conclusions.
+      remediation: Agencies pursued workstreams on market intermediation, data, central clearing, trading venues and leverage. The SEC adopted rules in December 2023 to expand central clearing of eligible Treasury transactions.
+    lessons:
+      - {lesson: "Even the safest, most liquid markets can become illiquid when many holders need cash at the same time.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Timely, comprehensive transaction data helps authorities assess stress in real time.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Contingency funding plans should not assume that high-quality securities can always be sold quickly at stable prices.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [iawg-treasury-2021, frb-fomc-2020-03-15, fsoc-annual-report]
+    related: ["instrument:treasury-note-bond", "instrument:treasury-bill", "instrument:repurchase-agreement", "instrument:money-market-fund", "safeguard:central-clearing", "safeguard:lender-of-last-resort", "guidance:contingency-funding-plans", "guidance:pandemic-preparedness", "org:us-treasury", "org:federal-reserve-board", "org:ficc", "org:sec"]
+    last_verified: 2026-12-20
+
+  - slug: archegos-2021
+    name: Archegos Capital Management collapse (2021)
+    category: Market disruption
+    summary: A family office that had built very large, concentrated equity exposures through swaps with several banks failed to meet margin calls in March 2021, leaving its prime brokers with large losses. Regulators later charged the firm and its founder with fraud and market manipulation.
+    date: "2021-03"
+    incident_category: market
+    investigation_status: SEC, CFTC and criminal charges filed April 2022; founder convicted at trial in 2024
+    official_url: "https://www.sec.gov/newsroom/press-releases/2022-70"
+    details:
+      documented_facts:
+        - According to the SEC, from March 2020 to March 2021 the firm bought total return swaps on margin that gave it concentrated exposure to a small number of stocks.
+        - The SEC alleged the firm misled counterparties about its exposure, concentration and liquidity to obtain more trading capacity.
+        - The firm collapsed in late March 2021 when it could not meet margin calls and counterparties liquidated positions.
+        - The SEC, CFTC and federal prosecutors filed parallel charges on 27 April 2022.
+        - A federal jury convicted the founder on most counts in July 2024.
+      consequences: Large losses at several global banks acting as prime brokers, and sharp price moves in the affected stocks.
+      findings:
+        - Swap exposures allowed concentrated positions to be built without counterparties seeing the full picture across dealers.
+        - The case showed how fraud about exposure can defeat counterparty risk controls.
+      unknowns:
+        - Counterparty-specific losses are drawn from company disclosures rather than the cited regulatory sources.
+      remediation: The case prompted reviews of prime brokerage counterparty risk management by firms and supervisors, and continuing policy discussion about transparency of large swap positions.
+    lessons:
+      - {lesson: "Counterparty risk management should account for concentration and liquidity of a client's positions, not just margin coverage.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Clients with limited public disclosure require stronger due diligence and independent verification of exposures.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Firms that are slow to act on a defaulting counterparty can bear larger losses than those that close out promptly.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [sec-archegos-2022, sec, cftc]
+    related: ["instrument:common-stock", "class:derivatives", "safeguard:margin-requirements", "institution:broker-dealer", "institution:asset-manager", "org:sec", "org:cftc", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: svb-regional-bank-stress-2023
+    name: Silicon Valley Bank failure and regional bank stress (2023)
+    category: Financial stability
+    summary: Silicon Valley Bank failed on 10 March 2023 after a rapid run on uninsured deposits, followed by the failure of Signature Bank. Authorities invoked a systemic risk exception to protect all depositors and the Federal Reserve created a new lending facility.
+    date: "2023-03-10"
+    incident_category: financial_stability
+    investigation_status: Federal Reserve and FDIC reviews published April 2023
+    official_url: "https://www.federalreserve.gov/publications/review-of-the-federal-reserves-supervision-and-regulation-of-silicon-valley-bank.htm"
+    details:
+      documented_facts:
+        - On 8 March 2023 the bank's parent announced a balance sheet restructuring including securities sales and a plan to raise capital.
+        - According to the Federal Reserve review, deposit outflows were over 40 billion dollars on 9 March and management expected over 100 billion dollars more the next day.
+        - The California Department of Financial Protection and Innovation closed the bank on 10 March 2023.
+        - On 12 March 2023, Treasury, the Federal Reserve and the FDIC announced actions to protect all depositors of Silicon Valley Bank and Signature Bank, and the Federal Reserve announced the Bank Term Funding Program.
+      consequences: Two of the largest bank failures in U.S. history at the time, broad stress on regional bank stocks and deposits, and a reassessment of supervision and liquidity rules.
+      findings:
+        - The Federal Reserve review found the bank's board and management failed to manage interest rate and liquidity risks.
+        - Supervisors did not fully appreciate the extent of the vulnerabilities as the bank grew in size and complexity, and did not take sufficient steps when vulnerabilities were identified.
+        - The review found that changes in regulatory and supervisory policy impeded effective supervision.
+        - Social media and a concentrated, networked depositor base contributed to an unprecedented speed of withdrawals.
+      unknowns: []
+      remediation: Agencies reviewed supervision and the treatment of uninsured deposits and proposed changes to requirements for large regional banks; in June 2024 the FDIC approved a final rule strengthening resolution planning for insured depository institutions with at least 50 billion dollars in assets.
+    lessons:
+      - {lesson: "Concentrated, uninsured deposit bases can run far faster than traditional assumptions; liquidity planning should test that speed.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Interest rate risk must be managed for rising-rate scenarios, not only for profitability in the short run.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Banks should be operationally ready to borrow from the discount window and other contingency sources at short notice.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [frb-svb-review-2023, frb-joint-statement-2023-03-12, frb-btfp-2023, fsoc-2024-annual-report, fdic-failed-banks]
+    related: ["safeguard:deposit-insurance", "safeguard:lender-of-last-resort", "safeguard:liquidity-coverage-ratio", "safeguard:stress-testing", "guidance:contingency-funding-plans", "dependency:central-bank-liquidity", "institution:regional-bank", "org:federal-reserve-board", "org:fdic", "org:us-treasury", "instrument:demand-deposit", "segment:depository-institutions", "simulation:bank-run-liquidity"]
+    last_verified: 2026-12-20
+
+  - slug: icbc-fs-ransomware-2023
+    name: ICBC Financial Services ransomware attack (2023)
+    category: Cyber incident
+    summary: In November 2023 the U.S. broker-dealer subsidiary of the Industrial and Commercial Bank of China experienced a ransomware attack that disrupted some of its systems, including those used to clear U.S. Treasury trades for clients. FSOC cited it as an example of operational events underscoring the need for resilience.
+    date: "2023-11"
+    incident_category: cyber
+    investigation_status: Referenced in the FSOC 2024 Annual Report; no public investigation report
+    official_url: "https://home.treasury.gov/system/files/261/FSOC2024AnnualReport.pdf"
+    details:
+      documented_facts:
+        - The FSOC 2024 Annual Report states that the U.S. broker-dealer of ICBC experienced a ransomware attack in November 2023.
+      consequences: Disruption of some of the firm's systems; press reports described effects on settlement of Treasury trades it handled for clients, but no official report quantifies the market impact.
+      findings:
+        - FSOC listed the event among several episodes demonstrating the importance of operational resilience and the ability to recover from operational and third-party outages.
+      unknowns:
+        - The intrusion vector and the full market impact were not confirmed in an official public report; press reports on these points are not relied on here.
+      remediation: No official remediation report has been published. FSOC cited the event alongside other 2023-2024 operational episodes when emphasizing operational resilience and recovery from outages.
+    lessons:
+      - {lesson: "Firms that clear for others should plan how clients and counterparties will be kept informed and how obligations will be met if core systems are unavailable.", kind: resilience_lesson, evidence_status: preliminary}
+      - {lesson: "Ransomware recovery depends on isolated, tested backups and rehearsed restoration of critical clearing functions.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Early, coordinated communication with regulators and market infrastructure limits uncertainty during a member's outage.", kind: resilience_lesson, evidence_status: preliminary}
+    sources: [fsoc-2024-annual-report, cisa-stopransomware]
+    related: ["threat:ransomware", "control:immutable-backups", "control:recovery-planning", "control:regulatory-incident-notification", "control:crisis-communications", "instrument:treasury-note-bond", "institution:broker-dealer", "org:ficc", "org:us-treasury", "org:fsoc", "regulation:computer-security-incident-notification-rule", "course:incident-response-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: ion-markets-ransomware-2023
+    name: ION Cleared Derivatives ransomware attack (2023)
+    category: Cyber incident
+    summary: A ransomware attack on a software provider used by many futures commission merchants disrupted cleared derivatives trade processing for about three weeks. Firms fell back on manual processes and no defaults occurred, but the CFTC's weekly Commitments of Traders report was delayed.
+    date: "2023-01-30"
+    incident_category: cyber
+    investigation_status: Described in a CFTC staff statement and the FSOC 2023 Annual Report (Box H)
+    official_url: "https://home.treasury.gov/system/files/261/FSOC2023AnnualReport.pdf"
+    details:
+      documented_facts:
+        - On the evening of 30 January 2023 the provider was affected by a ransomware attack that affected its cleared derivatives trade processing software.
+        - FSOC reported that 16 of the approximately 60 FCMs registered with the CFTC used the affected software, with varying severity.
+        - Most services were not restored until 19 February 2023; affected firms performed trade matching, clearing, margin and reporting manually.
+        - On 2 February 2023 CFTC staff announced that the Commitments of Traders report would be delayed until all trades could be reported.
+        - FSOC reported that FCMs met margin obligations in a timely manner and no defaults occurred.
+      consequences: Weeks of manual processing at affected firms, delayed regulatory data and heightened attention to third-party concentration in market infrastructure.
+      findings:
+        - Disaster recovery planning, effective manual workarounds and assistance from central counterparties enabled firms to continue meeting obligations.
+        - The provider and its forensic vendors concluded no data had been exfiltrated.
+      unknowns: []
+      remediation: Many CCPs, FCMs and market participants initiated cybersecurity and disaster recovery reviews of internal and vendor systems.
+    lessons:
+      - {lesson: "A single software vendor used by many firms is a concentration risk; map such dependencies across the sector.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Documented, practised manual workarounds can keep critical obligations such as margin payments on track.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Third-party contracts and oversight should cover vendor recovery capabilities and incident notification.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [fsoc-2023-annual-report, cftc-ion-statement-2023, cftc]
+    related: ["threat:ransomware", "threat:third-party-compromise", "control:third-party-risk-management", "control:recovery-planning", "guidance:third-party-concentration-risk", "dependency:software-supply-chain", "institution:central-counterparty", "org:cftc", "instrument:futures-contract", "regulation:interagency-tprm-guidance", "course:third-party-risk-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: crowdstrike-outage-2024
+    name: CrowdStrike software update outage (2024)
+    category: Operational failure
+    summary: On 19 July 2024 a faulty content update to a widely used endpoint security product crashed millions of Windows computers worldwide. It was not a cyberattack, but it disrupted banking apps, ATMs, trading software and payments at some financial firms and their providers.
+    date: "2024-07-19"
+    incident_category: operational
+    investigation_status: Vendor root cause analysis published August 2024; discussed in the FSOC 2024 Annual Report
+    official_url: "https://www.cisa.gov/news-events/alerts/2024/07/19/widespread-it-outage-due-crowdstrike-update"
+    details:
+      documented_facts:
+        - CISA stated the outage resulted from a CrowdStrike Falcon content update and was not malicious cyber activity.
+        - Microsoft estimated that 8.5 million Windows devices were affected, as cited by CISA and FSOC.
+        - FSOC reported impacts across the financial sector including website and mobile banking, ATMs, trading software and payments.
+        - CISA warned that threat actors exploited the outage for phishing and other malicious activity.
+      consequences: Widespread, simultaneous outages across many sectors; some financial firms were affected directly and many through their third parties (fourth-party risk).
+      findings:
+        - FSOC noted systemic vulnerabilities from reliance on single points of failure in the supply chain and limited visibility into systems provided by third parties.
+        - FSOC suggested firms assess the criticality of third and fourth parties, including cybersecurity service providers not historically considered critical.
+      unknowns: []
+      remediation: The vendor published a root cause analysis on 6 August 2024 attributing the outage to a logic error in a sensor configuration file. FSOC encouraged firms to vet supply chains and assess the criticality of third and fourth parties.
+    lessons:
+      - {lesson: "Security tools run with deep system privileges, so their updates need staged rollout and rapid rollback just like other critical changes.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Map fourth-party dependencies; an outage at a provider's provider can stop critical services.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "During a major outage, warn staff and customers about related phishing and use only official guidance.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-crowdstrike-2024, fsoc-2024-annual-report]
+    related: ["threat:third-party-compromise", "threat:phishing-social-engineering", "control:supply-chain-risk-management", "control:endpoint-protection", "control:recovery-planning", "guidance:third-party-concentration-risk", "guidance:mapping-and-dependencies", "dependency:software-supply-chain", "technology:atm-network", "technology:mobile-banking", "org:cisa"]
+    last_verified: 2026-12-20
+
+  - slug: september-11-market-closure-2001
+    name: September 11 attacks and financial market disruption (2001)
+    category: Physical disruption
+    summary: The 11 September 2001 terrorist attacks in New York destroyed and damaged buildings and infrastructure in Lower Manhattan, closing U.S. stock markets for several days and disrupting payments and securities settlement. The experience reshaped U.S. financial sector business continuity expectations.
+    date: "2001-09-11"
+    incident_category: physical
+    investigation_status: Reviewed by GAO (2003) and interagency sound practices paper (April 2003)
+    official_url: "https://www.gao.gov/products/gao-03-251"
+    details:
+      documented_facts:
+        - U.S. stock markets closed after the attacks and reopened on 17 September 2001 (widely reported; not stated on the cited official pages).
+        - GAO concluded that September 11 exposed the vulnerability of U.S. financial markets to wide-scale disasters.
+        - The interagency sound practices paper noted that the events underscored that the financial system operates as a network of interrelated markets and participants, and referred to liquidity dislocations immediately afterward.
+      consequences: Loss of life, damage to telecommunications and facilities concentrated in one area, disruption of clearing and settlement, and liquidity dislocations that required central bank support.
+      findings:
+        - GAO recommended the SEC work with industry on goals and strategies for resuming trading, sound business continuity practices and testing of resumption strategies.
+        - The interagency paper set recovery goals for core clearing and settlement organizations and firms with significant roles in critical markets, and emphasized geographically separate backup sites that do not share the same infrastructure.
+      unknowns: []
+      remediation: Regulators issued the 2003 sound practices paper; industry-wide resumption testing began, and broker-dealer business continuity rules were adopted.
+    lessons:
+      - {lesson: "Backup sites and staff must not depend on the same infrastructure, transportation or geographic area as primary sites.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Recovery and resumption arrangements should be tested with markets, clearing organizations and third-party providers.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Central bank liquidity can contain payment and funding dislocations after a physical catastrophe.", kind: resilience_lesson, evidence_status: verified}
+    sources: [gao-03-251, interagency-sound-practices-2003]
+    related: ["guidance:business-continuity-planning", "guidance:alternate-sites-and-remote-work", "guidance:market-wide-disruption-coordination", "guidance:sector-exercises", "dependency:telecommunications", "dependency:central-bank-liquidity", "safeguard:lender-of-last-resort", "org:sec", "org:federal-reserve-board", "org:nyse"]
+    last_verified: 2026-12-20
+
+  - slug: superstorm-sandy-closure-2012
+    name: Superstorm Sandy market closure (2012)
+    category: Physical disruption
+    summary: Hurricane Sandy closed U.S. equity and options markets for two days in October 2012. A joint SEC, CFTC and FINRA review drew lessons on business continuity for widespread regional disruption.
+    date: "2012-10-29"
+    incident_category: physical
+    investigation_status: Joint SEC-CFTC-FINRA staff advisory issued August 2013
+    official_url: "https://www.sec.gov/newsroom/press-releases/2013-158"
+    details:
+      documented_facts:
+        - The SEC stated that Hurricane Sandy closed U.S. equity and options markets for two days in October 2012.
+        - In August 2013 SEC, CFTC and FINRA staff issued a joint advisory on business continuity and disaster recovery planning based on the aftermath.
+      consequences: Market closure, displaced staff, and region-wide loss of power, transportation, telecommunications and fuel affecting firms and their vendors.
+      findings:
+        - Firms should plan for region-wide loss of telecommunications, transportation, power, office space, fuel and water.
+        - Backup sites should be geographically diverse and not depend on the same utilities as primary sites.
+        - Critical vendors may face the same disruptions and should have adequate continuity plans.
+        - Reliance on a single telecommunications carrier was a weakness.
+      unknowns: []
+      remediation: Regulators encouraged firms to review business continuity plans against widespread disruption scenarios and to test them at least annually.
+    lessons:
+      - {lesson: "Plan for regional disasters that take out power, transport, fuel and telecommunications at the same time.", kind: resilience_lesson, evidence_status: verified}
+      - {lesson: "Diversify telecommunications carriers and confirm vendors' continuity capabilities.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep customers informed of operating status and alternative access routes during closures.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [sec-bcp-joint-review-2013, finra-notice-13-25, fema-preparedness]
+    related: ["guidance:severe-weather-preparedness", "guidance:business-continuity-planning", "guidance:alternate-sites-and-remote-work", "guidance:customer-access-during-disruptions", "dependency:electric-power", "dependency:telecommunications", "dependency:water-and-facilities", "org:sec", "org:cftc", "org:finra", "org:nyse"]
+    last_verified: 2026-12-20

@@ -1,0 +1,1871 @@
+table: learning_courses
+sources:
+  - {slug: treasury-ofac, name: "Office of Foreign Assets Control (OFAC)", publisher: "U.S. Department of the Treasury", url: "https://ofac.treasury.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: fatf, name: "Financial Action Task Force (FATF)", publisher: "FATF", url: "https://www.fatf-gafi.org/", license: "Publicly available", access_method: manual}
+items:
+  # ------------------------------------------------------------------ BEGINNER
+  - slug: intro-financial-services-sector
+    name: Introduction to the financial services sector
+    category: Beginner
+    level: beginner
+    summary: What the financial services sector does, how the Atlas organizes it into nine components, and why money, credit and risk transfer are treated as critical infrastructure.
+    details:
+      objectives:
+        - Explain in plain language why financial services are one of the 16 U.S. critical infrastructure sectors
+        - Name the nine sector components used throughout the Atlas and give an example institution for each
+        - Describe the four core economic functions of finance - payments, saving and investing, credit, and risk transfer
+        - Identify the federal agency that leads coordination for the sector and the role of private owners and operators
+      further_reading:
+        - "CISA: Financial Services Sector (sector overview page)"
+        - "U.S. Department of the Treasury, Office of Cybersecurity and Critical Infrastructure Protection (OCIP) program pages"
+        - "Financial Stability Oversight Council Annual Report"
+        - "Federal Reserve Board: Financial Stability Report"
+    sources: [cisa-financial-sector, cisa-sectors, treasury-ocip, fsoc-annual-report, applied-insight-editorial]
+    related:
+      - "segment:depository-institutions"
+      - "segment:payment-systems"
+      - "segment:capital-markets"
+      - "segment:insurance"
+      - "org:us-treasury"
+      - "org:treasury-ocip"
+      - "org:fsscc"
+      - "org:fs-isac"
+      - "sector:financial-services"
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-finance-is-critical-infrastructure
+        title: Why finance is critical infrastructure
+        body:
+          - "Critical infrastructure is the set of systems a society depends on so heavily that losing them would seriously harm security, the economy, public health or safety. Most people think first of power plants and water systems, but the ability to get paid, buy groceries, borrow for a home or insure a car depends on financial systems that run every minute of every day."
+          - "U.S. national policy groups critical infrastructure into 16 sectors, and Financial Services is one of them. The sector includes banks, credit unions, insurers, securities firms, asset managers, payment companies and the specialized utilities that clear and settle transactions between them. Together they move and safeguard the money and financial assets that every other sector relies on."
+          - "What makes finance unusual is that much of its value is information and trust rather than physical goods. A deposit balance is a record in a computer system; a stock is an entry at a securities depository. If people lose confidence that those records are accurate and available, they may rush to withdraw funds or sell assets, and a technical problem can quickly become an economic one."
+          - "Like most critical infrastructure in the United States, the financial sector is mostly owned and operated by private companies. Government sets rules, supervises institutions, provides some core infrastructure such as the Federal Reserve's payment services, and coordinates preparedness. Protection therefore depends on partnership between the public and private sectors."
+        key_terms:
+          - {term: Critical infrastructure, definition: "Systems and assets whose loss or disruption would have a debilitating effect on security, the economy, public health or safety."}
+          - {term: Financial intermediation, definition: "The process by which institutions channel money from savers and investors to borrowers and businesses."}
+          - {term: Confidence, definition: "Public trust that financial records are accurate and that money can be accessed when needed; a foundation of financial stability."}
+        see_also: [/overview, /cross-sector, /ecosystem]
+      - slug: the-nine-components
+        title: The nine components of the sector
+        body:
+          - "The Atlas organizes the sector into nine components so that learners can see how its parts fit together. They are depository institutions (banks and savings institutions), credit unions, insurance, capital markets, investment management, payment systems, financial market utilities, consumer and commercial credit, and housing finance."
+          - "Depository institutions and credit unions take deposits and make loans. Insurance companies pool risk so that individuals and businesses can recover from losses. Capital markets connect companies and governments that need funding with investors, while investment management firms such as mutual fund and pension managers invest money on behalf of others."
+          - "Payment systems move money between people and organizations, from card payments and ACH transfers to large-value wires. Financial market utilities are the specialized systems that clear and settle payments, securities and derivatives between institutions. Consumer and commercial credit covers lenders beyond banks, and housing finance covers the mortgage system, including the government-sponsored enterprises."
+          - "These components overlap. A large banking organization may operate a bank, a broker-dealer and an asset manager, and nearly every component depends on payment systems and market utilities. The component pages in the Atlas show these links so you can trace how a disruption in one area might affect others."
+        key_terms:
+          - {term: Sector component, definition: "One of the nine groupings the Atlas uses to organize the financial services sector, such as insurance or payment systems."}
+          - {term: Financial market utility, definition: "A multilateral system that transfers, clears or settles payments, securities or other financial transactions among financial institutions."}
+          - {term: Government-sponsored enterprise, definition: "A privately owned, federally chartered company created to support a specific credit market, such as housing finance."}
+        see_also: [/segments/depository-institutions, /segments/payment-systems, /segments/financial-market-utilities, /institutions, /atlas]
+      - slug: who-coordinates-the-sector
+        title: Who coordinates the sector
+        body:
+          - "Each critical infrastructure sector has a designated federal lead called a Sector Risk Management Agency. For Financial Services, that agency is the U.S. Department of the Treasury, which carries out the role largely through its Office of Cybersecurity and Critical Infrastructure Protection. The Cybersecurity and Infrastructure Security Agency (CISA) acts as the national coordinator across all sectors."
+          - "Financial regulators such as the Federal Reserve, the FDIC, the OCC, the NCUA, the SEC, the CFTC and state agencies supervise institutions for safety, soundness, market integrity and consumer protection. The Financial Stability Oversight Council brings these regulators together to watch for risks to the system as a whole."
+          - "On the private side, the Financial Services Sector Coordinating Council brings firms and trade associations together to work with government on preparedness, and the Financial Services Information Sharing and Analysis Center (FS-ISAC) helps member firms share threat information. Industry initiatives such as Sheltered Harbor focus on specific resilience problems like protecting customer account data."
+          - "Because the sector is so interconnected with energy, communications and information technology, coordination also reaches across sectors. The Cross-Sector page of the Atlas shows these dependencies and is designed to connect with the other 15 sectors in the wider platform."
+        key_terms:
+          - {term: Sector Risk Management Agency, definition: "The federal department or agency designated to lead coordination for a critical infrastructure sector; for Financial Services it is the Treasury Department."}
+          - {term: FSSCC, definition: "The Financial Services Sector Coordinating Council, the industry body that partners with government on sector preparedness and resilience."}
+          - {term: FS-ISAC, definition: "The Financial Services Information Sharing and Analysis Center, a member organization for sharing cyber and physical threat information."}
+        see_also: [/organizations, /cross-sector, /graph]
+    quiz:
+      - q: Which federal department is the Sector Risk Management Agency for the Financial Services Sector?
+        options: ["The Department of Commerce", "The Department of Energy", "The Department of the Treasury", "The Department of Labor"]
+        answer: 2
+        explain: Treasury is the designated Sector Risk Management Agency for Financial Services and works largely through its Office of Cybersecurity and Critical Infrastructure Protection.
+      - q: Which of these is one of the nine sector components used in the Atlas?
+        options: ["Payment systems", "Retail grocery", "Telecommunications", "Electric generation"]
+        answer: 0
+        explain: Payment systems is one of the nine components; the others listed belong to different sectors.
+      - q: Why can a technical problem at a financial institution become an economic problem?
+        options: ["Because banks own most power plants", "Because financial systems never use computers", "Because regulators require it", "Because financial value rests heavily on trust in accurate, available records"]
+        answer: 3
+        explain: Much of finance is information and trust; if people doubt records are accurate or accessible, they may withdraw funds or sell assets.
+      - q: What is the main purpose of FS-ISAC?
+        options: ["Issuing currency", "Helping member firms share cyber and physical threat information", "Setting interest rates", "Insuring deposits"]
+        answer: 1
+        explain: FS-ISAC is an information sharing and analysis center for the financial sector.
+      - q: Who owns and operates most of the U.S. financial sector?
+        options: ["The Treasury Department", "The military", "State governments only", "Private companies"]
+        answer: 3
+        explain: Like most critical infrastructure, the financial sector is mostly private, which is why public-private partnership matters.
+      - q: What does a financial market utility do?
+        options: ["Sells insurance to households", "Writes accounting standards", "Transfers, clears or settles transactions among financial institutions", "Generates electricity for banks"]
+        answer: 2
+        explain: Financial market utilities are the shared systems that clear and settle payments, securities and derivatives.
+
+  - slug: how-payments-work
+    name: How payments work
+    category: Beginner
+    level: beginner
+    summary: A plain-language tour of how money moves - cash, checks, cards, ACH, wires and instant payments - and the difference between authorizing, clearing and settling a payment.
+    details:
+      objectives:
+        - Distinguish authorization, clearing and settlement in a payment
+        - Compare checks, cards, ACH, wire transfers and instant payments by speed, cost and typical use
+        - Explain the role of central bank money and the Federal Reserve's payment services
+        - Describe basic protections consumers have for electronic payments and how to recognize payment fraud
+      further_reading:
+        - "Federal Reserve Payments Study"
+        - "Federal Reserve Financial Services: Fedwire Funds Service, FedACH Services and FedNow Service pages"
+        - "Nacha Operating Rules overview"
+        - "CPMI: Principles for Financial Market Infrastructures"
+    sources: [frb-payments-study, frb-fedwire-funds, frb-fedach, frb-fednow, frb-check, nacha, cfpb]
+    related:
+      - "segment:payment-systems"
+      - "instrument:ach-payment"
+      - "instrument:wire-transfer"
+      - "instrument:payment-card"
+      - "instrument:check"
+      - "instrument:instant-payment"
+      - "technology:ach-processing"
+      - "technology:rtgs-system"
+      - "technology:instant-payments-fednow"
+      - "org:nacha"
+      - "org:the-clearing-house"
+      - "REGULATED_BY regulation:regulation-e"
+    last_verified: 2026-12-20
+    modules:
+      - slug: anatomy-of-a-payment
+        title: The anatomy of a payment
+        body:
+          - "Every payment answers a simple question: how does value leave one account and arrive in another? Handing over cash settles the payment instantly and in person. Almost every other payment is a set of messages between institutions that update account records, and those messages pass through several stages."
+          - "Authorization is the check that a payment is allowed - for example, a card issuer confirming that a card is valid and the account has available credit. Clearing is the exchange and reconciliation of payment information between the institutions involved, often in batches. Settlement is the final transfer of funds between those institutions, which discharges the obligation."
+          - "Settlement between banks usually happens in central bank money - balances that banks hold in accounts at the Federal Reserve. This matters because a payment settled in central bank money carries no risk that the settlement asset itself will fail. Systems that settle each payment individually and immediately in central bank money are called real-time gross settlement systems."
+          - "Understanding these stages explains everyday puzzles. A card purchase can be approved in seconds even though the merchant receives funds later, and a deposited check may show as pending before it is final. Each stage has its own risks, rules and operators."
+        key_terms:
+          - {term: Authorization, definition: "Approval that a payment may proceed, such as a card issuer confirming the account is valid and has funds or credit."}
+          - {term: Clearing, definition: "Transmitting, reconciling and sometimes netting payment instructions before settlement."}
+          - {term: Settlement, definition: "The final transfer of funds that discharges the payment obligation between institutions."}
+          - {term: Real-time gross settlement (RTGS), definition: "Settlement of each payment individually and immediately, typically in central bank money."}
+        see_also: [/financial-flows, /segments/payment-systems, /instruments/wire-transfer]
+      - slug: payment-rails
+        title: Payment rails compared
+        body:
+          - "Checks are paper or image-based orders to pay. They are cleared today mostly as electronic images, through the Federal Reserve's check services and private networks. Check use has declined for many years but remains important for some businesses and government payments."
+          - "Card payments run over card networks that connect cardholders' banks (issuers) with merchants' banks (acquirers). The network routes authorization messages in real time, and clearing and settlement between banks follow later. Rules from the networks and the PCI Security Standards Council shape how card data must be protected."
+          - "The Automated Clearing House (ACH) network handles payroll direct deposits, bill payments and many business payments in batches. It operates under the Nacha Operating Rules, with the Federal Reserve's FedACH and The Clearing House's EPN acting as ACH operators. Same Day ACH lets eligible payments settle within the same business day."
+          - "Wire transfers are used for large or time-critical payments. The Fedwire Funds Service, operated by the Federal Reserve Banks, is an RTGS system, and CHIPS, operated by The Clearing House, settles large-value payments with liquidity-saving features. Instant payment services - the RTP network launched by The Clearing House in 2017 and the Federal Reserve's FedNow Service launched in 2023 - let eligible payments settle within seconds, around the clock."
+        key_terms:
+          - {term: ACH, definition: "Automated Clearing House, a batch electronic payment network used for payroll, bills and business payments."}
+          - {term: Issuer and acquirer, definition: "In card payments, the issuer is the cardholder's bank and the acquirer is the merchant's bank."}
+          - {term: Instant payment, definition: "A payment in which funds are cleared and settled within seconds and made available to the recipient right away, at any time."}
+        see_also: [/instruments/ach-payment, /instruments/payment-card, /instruments/instant-payment, /technology]
+      - slug: protections-and-fraud
+        title: Payment protections and recognizing fraud
+        body:
+          - "Consumers in the United States have specific protections for electronic fund transfers under the Electronic Fund Transfer Act and the CFPB's Regulation E, including procedures for reporting errors and unauthorized transfers. Credit cards carry separate protections under other rules. Protections depend on how quickly a problem is reported, so reviewing statements promptly matters."
+          - "Faster payments are convenient but leave less time to stop a mistaken or fraudulent transfer. Instant payments and wires are generally final once sent. That is why scammers try to persuade victims to send money through these rails themselves - a pattern called authorized push payment fraud."
+          - "Common warning signs include unexpected urgency, a request to keep the payment secret, a sudden change to a supplier's bank details, or someone claiming to be from your bank or a government agency asking you to move money to a safe account. Legitimate institutions do not ask customers to move funds this way."
+          - "Institutions defend payments with layered controls: strong customer authentication, payment verification procedures such as calling back a known number before changing payment details, fraud monitoring that looks for unusual patterns, and education for customers and staff."
+        key_terms:
+          - {term: Regulation E, definition: "The CFPB rule implementing the Electronic Fund Transfer Act, which sets consumer rights and error-resolution procedures for electronic transfers."}
+          - {term: Payment finality, definition: "The point at which a payment can no longer be reversed or revoked."}
+          - {term: Authorized push payment fraud, definition: "Fraud in which a victim is deceived into sending a payment themselves to an account controlled by a criminal."}
+        see_also: [/regulations, /cyber-defense, /instruments/check]
+    quiz:
+      - q: Which stage of a payment is the final transfer of funds that discharges the obligation?
+        options: ["Settlement", "Authorization", "Clearing", "Routing"]
+        answer: 0
+        explain: Settlement is the final transfer of funds between institutions.
+      - q: What type of system is the Fedwire Funds Service?
+        options: ["A check imaging archive", "A real-time gross settlement system", "A card network", "A credit bureau"]
+        answer: 1
+        explain: Fedwire Funds settles each payment individually and immediately in central bank money.
+      - q: Which payment rail is most associated with payroll direct deposit?
+        options: ["Paper checks only", "Wire transfers", "ACH", "Stablecoins"]
+        answer: 2
+        explain: ACH is the batch network used for most payroll direct deposits in the United States.
+      - q: Which service did the Federal Reserve launch in 2023?
+        options: ["Fedwire Securities", "FedACH", "CHIPS", "FedNow"]
+        answer: 3
+        explain: The FedNow Service is the Federal Reserve's instant payment service, launched in 2023.
+      - q: Which is a warning sign of authorized push payment fraud?
+        options: ["A monthly statement arriving on schedule", "A caller urging you to move money to a safe account quickly and secretly", "A merchant giving a receipt", "A bank posting interest"]
+        answer: 1
+        explain: Urgency, secrecy and requests to move funds to a safe account are classic signs of this scam.
+      - q: Why are instant payments a target for scams?
+        options: ["They are usually final once sent", "They are always reversible", "They require paper forms", "They only work during business hours"]
+        answer: 0
+        explain: Finality and speed leave little time to stop a fraudulent payment, so prevention and verification are key.
+
+  - slug: banking-fundamentals
+    name: Banking fundamentals
+    category: Beginner
+    level: beginner
+    summary: How banks and credit unions take deposits, make loans and manage the risks of doing both, and how deposit insurance, capital and liquidity rules keep the system safe.
+    details:
+      objectives:
+        - Explain how a bank's balance sheet works, including deposits, loans, securities and capital
+        - Describe maturity transformation and why it creates liquidity risk
+        - Compare banks, savings institutions and credit unions and name their primary regulators
+        - Explain how deposit insurance, capital requirements and liquidity requirements protect depositors
+      further_reading:
+        - "FDIC Quarterly Banking Profile"
+        - "FDIC: Understanding Deposit Insurance"
+        - "Basel Committee on Banking Supervision: Basel III framework"
+        - "NCUA: Share Insurance Fund overview"
+    sources: [fdic-qbp, fdic-deposit-insurance, fdic-bankfind, ncua, occ, frb-supervision, bcbs]
+    related:
+      - "segment:depository-institutions"
+      - "segment:credit-unions"
+      - "institution:community-bank"
+      - "institution:regional-bank"
+      - "institution:large-banking-organization"
+      - "institution:savings-institution"
+      - "institution:credit-union"
+      - "instrument:demand-deposit"
+      - "instrument:savings-deposit"
+      - "instrument:commercial-industrial-loan"
+      - "safeguard:deposit-insurance"
+      - "safeguard:risk-based-capital"
+      - "safeguard:liquidity-coverage-ratio"
+      - "safeguard:lender-of-last-resort"
+      - "org:fdic"
+      - "org:occ"
+      - "org:ncua"
+      - "REGULATED_BY regulation:basel-iii"
+    last_verified: 2026-12-20
+    modules:
+      - slug: the-bank-balance-sheet
+        title: The bank balance sheet
+        body:
+          - "A bank's balance sheet has two sides. Liabilities are what the bank owes - mainly customer deposits, plus borrowings. Assets are what the bank owns - loans to households and businesses, securities such as Treasury bonds, cash and reserves held at the Federal Reserve. Capital, or equity, is the difference between the two and belongs to the bank's owners."
+          - "Banks earn money largely from the spread between the interest they receive on loans and securities and the interest they pay on deposits, plus fees for services such as payments and account management. This is called net interest income, and it is a key line in bank financial reports."
+          - "Capital acts as a cushion. If some loans are not repaid, losses are absorbed first by the bank's capital before they reach depositors or creditors. A bank with more capital relative to its risks can absorb more losses and still meet its obligations."
+          - "The FDIC's Quarterly Banking Profile summarizes the combined balance sheets and earnings of all FDIC-insured institutions each quarter. When you see figures for industry assets, deposits or net income in the Atlas, they come from sources like this and are labeled with their reporting period."
+        key_terms:
+          - {term: Deposit, definition: "Money a customer places with a bank or credit union, recorded as a liability of the institution."}
+          - {term: Capital, definition: "The owners' stake in a bank - assets minus liabilities - which absorbs losses before depositors are affected."}
+          - {term: Net interest income, definition: "The difference between interest earned on loans and securities and interest paid on deposits and borrowings."}
+        see_also: [/segments/depository-institutions, /statistics, /instruments/demand-deposit]
+      - slug: maturity-transformation-and-liquidity
+        title: Maturity transformation and liquidity
+        body:
+          - "Most deposits can be withdrawn at any time, but many loans, such as mortgages, last for years. Turning short-term funding into long-term lending is called maturity transformation. It is one of the most useful things banks do for the economy, and it is also the source of their main vulnerability."
+          - "If many depositors try to withdraw at once, a bank may not have enough cash and easily sold assets to pay them, even if its loans are sound. Selling assets quickly can mean selling at a loss. This is liquidity risk, and a sudden wave of withdrawals is called a bank run."
+          - "Banks manage liquidity by holding high-quality liquid assets, diversifying their funding, monitoring concentrations of large or uninsured deposits, and maintaining contingency funding plans. Large banks are subject to quantitative requirements such as the liquidity coverage ratio."
+          - "The Federal Reserve can lend to sound banks against collateral through the discount window, a role known as lender of last resort. Being ready to use this facility, with collateral pre-positioned, is part of good liquidity planning. The Simulation Laboratory's fictional bank-run model lets you explore how these defenses interact."
+        key_terms:
+          - {term: Maturity transformation, definition: "Funding long-term loans with short-term liabilities such as deposits."}
+          - {term: Bank run, definition: "A rapid wave of withdrawals driven by fear that a bank may not be able to pay depositors."}
+          - {term: Discount window, definition: "The Federal Reserve facility through which eligible institutions can borrow against collateral."}
+        see_also: [/simulation, /stability, /safeguards]
+      - slug: banks-credit-unions-and-safety-net
+        title: Banks, credit unions and the safety net
+        body:
+          - "Commercial banks are owned by shareholders and may hold national charters (supervised by the OCC) or state charters (supervised by state agencies together with the Federal Reserve or the FDIC). Savings institutions historically focused on home lending. Credit unions are member-owned cooperatives, chartered federally by the NCUA or by states, and typically serve a defined field of membership."
+          - "Deposit insurance protects depositors if an insured institution fails. The FDIC insures deposits at banks and savings institutions, and the NCUA's Share Insurance Fund insures credit union accounts. The standard coverage amount is $250,000 per depositor, per insured institution, for each account ownership category."
+          - "Prudential rules aim to make failures less likely. Risk-based capital requirements tie the amount of capital to the riskiness of assets, the leverage ratio sets a simple floor, and stress tests check whether large banks could withstand a severe downturn. Many of these standards trace to the international Basel III framework adopted after the 2008 crisis."
+          - "When a bank does fail, the FDIC acts as receiver and usually arranges for another institution to take over insured deposits so customers keep access to their money. Large banking organizations also prepare resolution plans describing how they could be wound down in an orderly way."
+        key_terms:
+          - {term: Credit union, definition: "A member-owned, not-for-profit cooperative financial institution."}
+          - {term: Deposit insurance, definition: "Government-backed protection of deposits up to a set limit if an insured institution fails."}
+          - {term: Stress test, definition: "An exercise that estimates how an institution's capital would hold up under hypothetical severe economic conditions."}
+        see_also: [/segments/credit-unions, /institutions, /safeguards, /regulations]
+    quiz:
+      - q: On a bank's balance sheet, customer deposits are recorded as what?
+        options: ["Assets", "Revenue", "Liabilities", "Capital"]
+        answer: 2
+        explain: Deposits are money the bank owes back to customers, so they are liabilities.
+      - q: What is maturity transformation?
+        options: ["Funding long-term loans with short-term deposits", "Converting dollars into foreign currency", "Moving a bank's charter to another state", "Replacing paper checks with images"]
+        answer: 0
+        explain: Banks turn short-term funding into long-term lending, which is useful but creates liquidity risk.
+      - q: What is the standard FDIC deposit insurance amount?
+        options: ["$100,000 per bank", "$1 million per account", "Unlimited for all deposits", "$250,000 per depositor, per insured bank, per ownership category"]
+        answer: 3
+        explain: The standard coverage is $250,000 per depositor, per insured bank, for each account ownership category.
+      - q: Which agency charters and supervises federal credit unions?
+        options: ["The SEC", "The NCUA", "The FDIC", "The OCC"]
+        answer: 1
+        explain: The National Credit Union Administration charters federal credit unions and runs the Share Insurance Fund.
+      - q: What is the main purpose of bank capital?
+        options: ["To pay employee salaries", "To set interest rates", "To fund marketing", "To absorb losses before depositors are affected"]
+        answer: 3
+        explain: Capital is the loss-absorbing cushion between asset losses and depositors or creditors.
+      - q: What role does the Federal Reserve's discount window play?
+        options: ["Insuring deposits", "Approving mergers", "Lending to eligible institutions against collateral", "Printing checks"]
+        answer: 2
+        explain: The discount window lets sound institutions borrow against collateral, part of the lender-of-last-resort role.
+
+  - slug: insurance-fundamentals
+    name: Insurance fundamentals
+    category: Beginner
+    level: beginner
+    summary: How insurance pools risk, the differences between life, property and casualty, and reinsurance, and how state-based regulation keeps insurers able to pay claims.
+    details:
+      objectives:
+        - Explain risk pooling, premiums, reserves and claims in plain language
+        - Distinguish life insurance and annuities, property and casualty insurance, and reinsurance
+        - Describe the state-based U.S. insurance regulatory system and the role of the NAIC
+        - Identify how insurers manage catastrophe risk, investment risk and operational risk
+      further_reading:
+        - "NAIC: Insurance Topics pages"
+        - "NAIC: Risk-Based Capital overview"
+        - "IAIS: Insurance Core Principles"
+        - "Federal Insurance Office Annual Report on the Insurance Industry"
+    sources: [naic, iais, fsoc-annual-report, applied-insight-editorial]
+    related:
+      - "segment:insurance"
+      - "institution:life-insurer"
+      - "institution:property-casualty-insurer"
+      - "institution:reinsurer"
+      - "instrument:life-insurance-policy"
+      - "instrument:annuity"
+      - "instrument:property-casualty-policy"
+      - "instrument:reinsurance-contract"
+      - "instrument:catastrophe-bond"
+      - "safeguard:insurance-risk-based-capital"
+      - "safeguard:insurance-guaranty-funds"
+      - "technology:policy-administration-system"
+      - "technology:claims-management-system"
+      - "org:naic"
+      - "org:iais"
+    last_verified: 2026-12-20
+    modules:
+      - slug: how-insurance-works
+        title: How insurance works
+        body:
+          - "Insurance turns an uncertain, potentially large loss into a known, smaller cost. Many policyholders pay premiums into a pool, and the insurer pays claims to the relatively few who suffer covered losses in a given period. Because losses across a large group are more predictable than losses for any one person, the pool can be priced and managed."
+          - "Insurers estimate expected claims using historical data and models, then set premiums to cover those claims, operating costs and a margin for uncertainty. Money collected before claims are paid is invested, so investment income is an important part of insurer earnings."
+          - "Reserves are the amounts insurers set aside for claims they expect to pay, including claims that have happened but have not yet been reported. Setting reserves accurately is one of the most important judgments an insurer makes, because under-reserving can hide problems until it is too late."
+          - "Insurance supports the wider economy. Lenders usually require property insurance before making a mortgage, businesses need liability coverage to operate, and life insurance and annuities help households plan for death and retirement. In this sense, insurance is a quiet enabler of credit and investment."
+        key_terms:
+          - {term: Premium, definition: "The price a policyholder pays for insurance coverage."}
+          - {term: Risk pooling, definition: "Combining many similar risks so that losses become more predictable and can be shared."}
+          - {term: Reserves, definition: "Funds an insurer sets aside to pay expected future claims and benefits."}
+        see_also: [/segments/insurance, /instruments/property-casualty-policy]
+      - slug: lines-of-insurance
+        title: Life, property and casualty, and reinsurance
+        body:
+          - "Life insurers sell life insurance, annuities and related products. Their obligations often last decades, so they invest heavily in long-term bonds and other assets that match the timing of future payments. Interest rate changes and longevity - how long people live - are central risks."
+          - "Property and casualty insurers cover homes, vehicles, businesses and liability. Their policies are usually shorter, often a year, but they face the risk of large, correlated losses from hurricanes, wildfires, floods and other catastrophes. Cyber insurance is a growing line that covers some costs of cyber incidents."
+          - "Reinsurers insure insurers. By transferring part of their risk to reinsurers, primary insurers can write more policies and protect themselves against very large losses. Some catastrophe risk is also transferred to capital market investors through instruments such as catastrophe bonds, which pay investors unless a defined disaster occurs."
+          - "Insurers also run large technology operations: policy administration systems that manage policies and billing, and claims management systems that handle claims. These systems hold sensitive personal and health information, which makes cybersecurity and data protection a core concern."
+        key_terms:
+          - {term: Annuity, definition: "A contract in which an insurer makes a series of payments, often for retirement income, in exchange for premiums."}
+          - {term: Reinsurance, definition: "Insurance purchased by an insurer to transfer part of its own risk to another company."}
+          - {term: Catastrophe bond, definition: "A security that transfers a defined catastrophe risk from an insurer to investors."}
+        see_also: [/instruments/annuity, /instruments/reinsurance-contract, /instruments/catastrophe-bond, /institutions]
+      - slug: insurance-regulation
+        title: How insurance is regulated
+        body:
+          - "In the United States, insurance is regulated mainly by the states. Each state has an insurance commissioner or department that licenses insurers, reviews rates and forms in many lines, examines insurers' finances and handles consumer complaints."
+          - "The National Association of Insurance Commissioners (NAIC) is the standard-setting organization of state regulators. It develops model laws, accounting rules and financial analysis tools that states adopt, including the risk-based capital system that signals when an insurer's capital is too low relative to its risks."
+          - "If an insurer becomes insolvent, state guaranty associations pay certain covered claims up to limits set by state law. This is a different system from federal deposit insurance, and coverage varies by state and by line of insurance."
+          - "At the federal level, the Treasury's Federal Insurance Office monitors the industry and represents the United States internationally, and FSOC considers insurance in its view of systemic risk. Internationally, the International Association of Insurance Supervisors (IAIS) publishes Insurance Core Principles."
+        key_terms:
+          - {term: NAIC, definition: "The National Association of Insurance Commissioners, the organization of state insurance regulators that develops model laws and standards."}
+          - {term: Risk-based capital (insurance), definition: "A formula-based measure of the capital an insurer needs given its risks, used by regulators to trigger action."}
+          - {term: Guaranty association, definition: "A state-level system that pays certain claims of insolvent insurers, up to statutory limits."}
+        see_also: [/regulations, /safeguards, /organizations]
+    quiz:
+      - q: Why does pooling many policyholders make insurance workable?
+        options: ["Losses across a large group are more predictable", "It eliminates all losses", "It removes the need for premiums", "It guarantees investment returns"]
+        answer: 0
+        explain: The law of large numbers makes total losses in a big pool more predictable than for one person.
+      - q: Who is the primary regulator of insurance companies in the United States?
+        options: ["The Federal Reserve", "State insurance departments", "The SEC", "The FDIC"]
+        answer: 1
+        explain: Insurance is regulated mainly at the state level, coordinated through the NAIC.
+      - q: What is reinsurance?
+        options: ["A second policy bought by a consumer", "A government bailout fund", "Insurance purchased by an insurer to transfer part of its risk", "A type of bank deposit"]
+        answer: 2
+        explain: Reinsurers insure insurers, helping them manage very large or concentrated losses.
+      - q: Which risk is most central for a property and casualty insurer?
+        options: ["Longevity risk", "Mortgage prepayment", "Exchange listing risk", "Large correlated catastrophe losses"]
+        answer: 3
+        explain: Hurricanes, wildfires and floods can cause many claims at once, a key P&C risk.
+      - q: What protects policyholders if an insurer becomes insolvent?
+        options: ["FDIC deposit insurance", "State guaranty associations", "The discount window", "Circuit breakers"]
+        answer: 1
+        explain: State guaranty associations pay certain covered claims up to limits set by state law.
+      - q: What does a catastrophe bond do?
+        options: ["Transfers a defined catastrophe risk from an insurer to investors", "Funds disaster relief agencies directly", "Insures bank deposits", "Pays a fixed rate regardless of events"]
+        answer: 0
+        explain: Investors receive interest but may lose principal if the defined catastrophe occurs.
+
+  - slug: capital-markets-fundamentals
+    name: Capital markets fundamentals
+    category: Beginner
+    level: beginner
+    summary: How stocks, bonds, funds and derivatives are issued and traded, who the main participants are, and how trading, clearing and settlement fit together.
+    details:
+      objectives:
+        - Distinguish primary and secondary markets and debt and equity
+        - Describe the roles of issuers, investors, broker-dealers, exchanges, asset managers and clearinghouses
+        - Explain the trade lifecycle from order to settlement
+        - Identify the main U.S. market regulators and self-regulatory organizations
+      further_reading:
+        - "SEC: Investor.gov introductions to stocks, bonds and funds"
+        - "FINRA: Investor Insights"
+        - "CFTC: Basics of Futures Trading"
+        - "Office of Financial Research: Annual Report to Congress"
+    sources: [sec, finra, cftc, ofr, sec-edgar]
+    related:
+      - "segment:capital-markets"
+      - "segment:investment-management"
+      - "class:equities"
+      - "class:fixed-income"
+      - "class:derivatives"
+      - "class:pooled-funds"
+      - "instrument:common-stock"
+      - "instrument:corporate-bond"
+      - "instrument:treasury-note-bond"
+      - "instrument:exchange-traded-fund"
+      - "instrument:futures-contract"
+      - "institution:broker-dealer"
+      - "institution:securities-exchange"
+      - "institution:asset-manager"
+      - "technology:order-management-system"
+      - "technology:matching-engine"
+      - "org:sec"
+      - "org:finra"
+      - "org:cftc"
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-capital-markets-do
+        title: What capital markets do
+        body:
+          - "Capital markets connect organizations that need long-term funding with investors who have money to put to work. When a company issues shares or bonds for the first time, that is the primary market. When investors later buy and sell those securities among themselves, that is the secondary market."
+          - "Equity, such as common stock, represents ownership in a company and a claim on its future profits. Debt, such as a corporate or Treasury bond, is a loan that the issuer promises to repay with interest. Debt holders are paid before equity holders if a company fails, which is why bonds are usually considered less risky than stocks from the same issuer."
+          - "The U.S. Treasury market is especially important. Treasury securities finance the federal government, serve as a benchmark for interest rates across the economy and are widely used as collateral. Strains in this market, such as those seen in March 2020, matter for the whole financial system."
+          - "Pooled vehicles like mutual funds, exchange-traded funds and money market funds let investors own diversified portfolios. Investment management firms run these funds and manage money for pensions, endowments and individuals."
+        key_terms:
+          - {term: Primary market, definition: "The market in which new securities are first sold by issuers to investors."}
+          - {term: Secondary market, definition: "The market in which investors trade existing securities with each other."}
+          - {term: Equity, definition: "An ownership stake in a company, such as common stock."}
+          - {term: Bond, definition: "A debt security in which the issuer promises to pay interest and repay principal."}
+        see_also: [/segments/capital-markets, /instruments/common-stock, /instruments/treasury-note-bond, /segments/investment-management]
+      - slug: participants-and-venues
+        title: Participants and trading venues
+        body:
+          - "Broker-dealers buy and sell securities for customers and for their own accounts. Some act as market makers, standing ready to buy and sell to keep trading smooth. Exchanges such as those operated by NYSE, Nasdaq and Cboe provide regulated venues where orders meet, and alternative trading systems offer other ways to match buyers and sellers."
+          - "Trading today is overwhelmingly electronic. Order management systems route orders, and matching engines at trading venues pair buy and sell orders according to set rules. Market data platforms distribute prices so that participants can see what is happening in real time."
+          - "Derivatives are contracts whose value depends on something else, such as an interest rate, a stock index or a commodity price. Futures and many options trade on regulated exchanges, while swaps are often negotiated between parties and, since the Dodd-Frank Act, many standardized swaps must be centrally cleared."
+          - "Because markets are so automated, technology failures can have market-wide effects. Events like the 2010 flash crash and the 2012 Knight Capital trading error led to stronger safeguards, including market-wide circuit breakers and the SEC's Regulation SCI for key market systems."
+        key_terms:
+          - {term: Broker-dealer, definition: "A firm that buys and sells securities on behalf of customers and for its own account."}
+          - {term: Matching engine, definition: "The software at a trading venue that pairs buy and sell orders according to set rules."}
+          - {term: Derivative, definition: "A contract whose value is derived from an underlying asset, rate or index."}
+        see_also: [/institutions, /technology, /instruments/futures-contract, /incidents]
+      - slug: trade-lifecycle-and-oversight
+        title: The trade lifecycle and market oversight
+        body:
+          - "A trade has a lifecycle. After execution, trade details are confirmed and matched, then cleared - the clearinghouse calculates what each party owes - and finally settled, when securities and cash change hands. In the United States, most securities trades settle one business day after the trade date, a standard known as T+1 adopted in 2024."
+          - "Central counterparties stand between buyers and sellers, becoming the buyer to every seller and the seller to every buyer. This reduces the risk that one party's failure leaves the other unpaid. Central securities depositories hold securities electronically and record ownership changes."
+          - "The SEC oversees securities markets, exchanges, broker-dealers, investment advisers and funds. The CFTC oversees futures, options on futures and most swaps. FINRA is a self-regulatory organization that writes and enforces rules for broker-dealers under SEC oversight."
+          - "Public companies file disclosures with the SEC through its EDGAR system, giving investors information about their finances and risks, including material cybersecurity incidents under rules adopted in 2023. Good disclosure is a foundation of fair and efficient markets."
+        key_terms:
+          - {term: T+1, definition: "Settlement one business day after the trade date."}
+          - {term: Central counterparty (CCP), definition: "A clearinghouse that becomes the buyer to every seller and the seller to every buyer, managing counterparty risk."}
+          - {term: Self-regulatory organization, definition: "An industry body, such as FINRA, that writes and enforces rules for its members under government oversight."}
+        see_also: [/segments/financial-market-utilities, /regulations, /organizations]
+    quiz:
+      - q: What is the primary market?
+        options: ["Where existing securities are traded between investors", "A market for groceries", "Where new securities are first sold by issuers", "The Federal Reserve's payment system"]
+        answer: 2
+        explain: Issuers sell new stocks and bonds to investors in the primary market.
+      - q: If a company fails, who is generally paid first?
+        options: ["Bondholders", "Common stockholders", "Preferred stock analysts", "Nobody is paid"]
+        answer: 0
+        explain: Debt holders rank ahead of equity holders in a company's capital structure.
+      - q: Which agency primarily oversees futures markets?
+        options: ["The FDIC", "The NCUA", "The OCC", "The CFTC"]
+        answer: 3
+        explain: The Commodity Futures Trading Commission oversees futures, options on futures and most swaps.
+      - q: What does a central counterparty do?
+        options: ["Writes accounting standards", "Becomes the buyer to every seller and seller to every buyer", "Issues Treasury bonds", "Insures deposits"]
+        answer: 1
+        explain: By interposing itself, a CCP manages the risk that one party fails to perform.
+      - q: What is FINRA?
+        options: ["A federal bank regulator", "A stock exchange", "A credit rating agency", "A self-regulatory organization for broker-dealers"]
+        answer: 3
+        explain: FINRA writes and enforces rules for broker-dealers under SEC oversight.
+      - q: Most U.S. securities trades now settle on what cycle?
+        options: ["Same instant", "T+3", "T+1", "T+5"]
+        answer: 2
+        explain: The U.S. moved most securities trades to T+1 settlement in 2024.
+
+  # ------------------------------------------------------------------ INTERMEDIATE (infrastructure and stability)
+  - slug: financial-market-infrastructure
+    name: Financial market infrastructure
+    category: Intermediate
+    level: intermediate
+    summary: The systems that clear and settle payments, securities and derivatives - RTGS systems, central counterparties, securities depositories and messaging networks - and the international principles that govern them.
+    details:
+      objectives:
+        - Identify the main types of financial market infrastructure and what each does
+        - Explain why FMIs concentrate risk and why their resilience is a public concern
+        - Describe the Principles for Financial Market Infrastructures and FSOC designation under Title VIII of the Dodd-Frank Act
+        - Explain settlement finality, default management and the role of collateral and margin
+      further_reading:
+        - "CPMI-IOSCO: Principles for Financial Market Infrastructures (2012)"
+        - "Federal Reserve Board: Designated Financial Market Utilities pages"
+        - "Financial Stability Oversight Council Annual Report"
+        - "CPMI-IOSCO: Guidance on cyber resilience for financial market infrastructures"
+    sources: [cpmi-iosco-pfmi, frb-fmu, fsoc-annual-report, frb-fedwire-funds, frb-fedwire-securities, bis, swift, iso-20022]
+    related:
+      - "segment:financial-market-utilities"
+      - "segment:payment-systems"
+      - "institution:central-counterparty"
+      - "institution:central-securities-depository"
+      - "technology:rtgs-system"
+      - "technology:securities-settlement-system"
+      - "technology:swift-messaging"
+      - "technology:iso-20022"
+      - "safeguard:central-clearing"
+      - "safeguard:margin-requirements"
+      - "safeguard:settlement-finality"
+      - "dependency:payment-messaging-networks"
+      - "dependency:central-bank-liquidity"
+      - "dependency:collateral"
+      - "org:dtcc"
+      - "org:cls-bank"
+      - "org:the-clearing-house"
+      - "org:options-clearing-corporation"
+      - "GUIDED_BY regulation:pfmi"
+      - "REGULATED_BY regulation:fsoc-fmu-designation"
+    last_verified: 2026-12-20
+    modules:
+      - slug: types-of-fmi
+        title: Types of financial market infrastructure
+        body:
+          - "Financial market infrastructures (FMIs) are the shared systems that institutions use to exchange payments, securities and derivatives with one another. Most of the public never sees them, yet almost every financial transaction passes through at least one. In U.S. law, many are called financial market utilities."
+          - "Payment systems transfer funds between participants; the Federal Reserve's Fedwire Funds Service and The Clearing House's CHIPS are the main U.S. large-value systems. Central securities depositories hold securities in electronic form and record transfers of ownership; the Depository Trust Company plays this role for most U.S. equities and corporate bonds, while Fedwire Securities handles Treasury and many agency securities."
+          - "Central counterparties stand between the two sides of a trade. Examples include the National Securities Clearing Corporation and the Fixed Income Clearing Corporation for securities, the Options Clearing Corporation for listed options, and derivatives clearinghouses at CME Group and ICE. CLS Bank settles foreign exchange transactions on a payment-versus-payment basis to reduce the risk that one side pays and the other does not."
+          - "Messaging networks such as SWIFT carry the instructions that drive many payments and securities transactions across borders, increasingly using the ISO 20022 message standard. They do not hold funds, but their availability and integrity are essential to the systems that do."
+        key_terms:
+          - {term: Financial market infrastructure (FMI), definition: "A multilateral system among participating institutions used for clearing, settling or recording payments, securities, derivatives or other transactions."}
+          - {term: Central securities depository (CSD), definition: "An entity that holds securities in electronic form and records changes in ownership."}
+          - {term: Payment versus payment, definition: "A settlement mechanism ensuring that a transfer in one currency occurs only if the transfer in the other currency also occurs."}
+          - {term: ISO 20022, definition: "An international standard for structured financial messages, used by many payment systems."}
+        see_also: [/segments/financial-market-utilities, /technology, /financial-flows, /organizations]
+      - slug: why-fmis-concentrate-risk
+        title: Why FMIs concentrate risk
+        body:
+          - "FMIs make the financial system safer and more efficient by netting obligations, standardizing processes and managing counterparty risk centrally. But that same centralization means that a single FMI can become a point of concentration: if it fails or is unavailable, many institutions are affected at once."
+          - "A central counterparty, for example, must be able to handle the default of one or more of its largest members. It does this with a default waterfall: the defaulter's own margin and contributions are used first, then the CCP's own capital and the default fund contributed by surviving members, with further tools defined in its rules."
+          - "Settlement finality is another cornerstone. Rules and laws define the moment a transfer becomes irrevocable, so that participants can rely on incoming funds and securities even if a sender later fails. Without clear finality, one failure could unwind many completed transactions."
+          - "Operational resilience is equally important. FMIs are expected to recover critical operations quickly after disruptions, including cyberattacks, and to protect the integrity of their data so that recovery does not reintroduce corrupted records. The 2023 ransomware incident at a subsidiary of ICBC that affected Treasury market settlement illustrated how a problem at one participant can ripple outward."
+        key_terms:
+          - {term: Netting, definition: "Offsetting obligations between parties so that only the net amount is settled."}
+          - {term: Default waterfall, definition: "The ordered sequence of financial resources a CCP uses to cover losses from a member default."}
+          - {term: Settlement finality, definition: "The legally defined moment when a transfer becomes irrevocable and unconditional."}
+        see_also: [/stability, /safeguards, /incidents, /dependencies]
+      - slug: governing-fmis
+        title: Principles and oversight
+        body:
+          - "The Principles for Financial Market Infrastructures (PFMI), published in 2012 by the Committee on Payments and Market Infrastructures (then called the Committee on Payment and Settlement Systems) and IOSCO, are the international standards for FMIs. They cover governance, credit and liquidity risk, collateral, settlement finality, default management, operational risk and access."
+          - "In the United States, Title VIII of the Dodd-Frank Act lets the Financial Stability Oversight Council designate financial market utilities as systemically important. In 2012, FSOC designated eight utilities. Designated utilities are subject to enhanced risk management standards and supervision by the Federal Reserve, the SEC or the CFTC, depending on the utility."
+          - "Regulators have also pushed more activity into central clearing. Dodd-Frank required central clearing of many standardized swaps, and in 2023 the SEC adopted rules to expand central clearing of U.S. Treasury transactions on a phased schedule. More clearing reduces bilateral counterparty risk but increases the importance of CCP resilience."
+          - "Cyber resilience guidance for FMIs, also issued by CPMI and IOSCO, asks operators to plan for resuming critical operations rapidly after an extreme but plausible cyber event while preserving data integrity. This guidance shapes how FMIs design backups, testing and recovery."
+        key_terms:
+          - {term: PFMI, definition: "The CPMI-IOSCO Principles for Financial Market Infrastructures, the international standard for FMI risk management."}
+          - {term: Designated FMU, definition: "A financial market utility designated by FSOC as systemically important under Title VIII of the Dodd-Frank Act."}
+          - {term: Central clearing, definition: "Clearing of trades through a central counterparty rather than bilaterally."}
+        see_also: [/regulations, /resilience, /organizations]
+    quiz:
+      - q: What does a central securities depository do?
+        options: ["Holds securities electronically and records ownership transfers", "Insures bank deposits", "Sets interest rates", "Issues credit cards"]
+        answer: 0
+        explain: A CSD such as DTC holds securities in electronic form and records changes of ownership.
+      - q: Which mechanism does CLS Bank use to reduce foreign exchange settlement risk?
+        options: ["Delivery versus delay", "Payment versus payment", "Net deferred insurance", "Cash on delivery"]
+        answer: 1
+        explain: Payment versus payment ensures one currency leg settles only if the other does.
+      - q: In a CCP default waterfall, which resources are typically used first?
+        options: ["Taxpayer funds", "Surviving members' deposits at banks", "The defaulting member's own margin and contributions", "The central bank's reserves"]
+        answer: 2
+        explain: Waterfalls use the defaulter's resources first, protecting non-defaulting members.
+      - q: Who published the Principles for Financial Market Infrastructures?
+        options: ["The NAIC", "FINRA", "The FTC", "CPMI and IOSCO"]
+        answer: 3
+        explain: The PFMI were published in 2012 by CPMI (then CPSS) and IOSCO.
+      - q: Under which part of the Dodd-Frank Act can FSOC designate systemically important FMUs?
+        options: ["Title I", "Title VIII", "Title X", "Title XIV"]
+        answer: 1
+        explain: Title VIII covers payment, clearing and settlement supervision, including FMU designation.
+      - q: Why is settlement finality important?
+        options: ["It allows completed transfers to be relied on even if a sender later fails", "It lets regulators set prices", "It removes the need for collateral", "It speeds up check printing"]
+        answer: 0
+        explain: Clear finality prevents one failure from unwinding many completed transactions.
+
+  - slug: financial-stability-systemic-risk
+    name: Financial stability and systemic risk
+    category: Intermediate
+    level: intermediate
+    summary: How shocks spread through an interconnected financial system - through leverage, liquidity, contagion and confidence - and the tools regulators and institutions use to contain them.
+    details:
+      objectives:
+        - Define systemic risk and distinguish it from the risk of a single institution failing
+        - Explain the main amplification channels - leverage, liquidity mismatch, interconnectedness and confidence
+        - Describe lessons from historical episodes such as LTCM, 2008, March 2020 and the 2023 regional bank stress
+        - Describe macroprudential tools and the roles of FSOC, the Federal Reserve and the FDIC
+      further_reading:
+        - "Federal Reserve Board: Financial Stability Report"
+        - "Financial Stability Oversight Council Annual Report"
+        - "Office of Financial Research: Annual Report to Congress"
+        - "The Financial Crisis Inquiry Report (Financial Crisis Inquiry Commission, 2011)"
+    sources: [frb-financial-stability-report, fsoc-annual-report, ofr, fdic-failed-banks, fsb, imf]
+    related:
+      - "segment:depository-institutions"
+      - "segment:financial-market-utilities"
+      - "safeguard:stress-testing"
+      - "safeguard:countercyclical-capital-buffer"
+      - "safeguard:lender-of-last-resort"
+      - "safeguard:resolution-planning"
+      - "safeguard:net-stable-funding-ratio"
+      - "incident:global-financial-crisis-2008"
+      - "incident:ltcm-1998"
+      - "incident:treasury-market-stress-2020"
+      - "incident:svb-regional-bank-stress-2023"
+      - "incident:archegos-2021"
+      - "org:fsoc"
+      - "org:ofr"
+      - "org:fsb"
+      - "REGULATED_BY regulation:dodd-frank-act"
+    last_verified: 2026-12-20
+    modules:
+      - slug: what-is-systemic-risk
+        title: What is systemic risk?
+        body:
+          - "Systemic risk is the risk that problems at one institution, market or piece of infrastructure spread so widely that they impair the financial system's ability to support the economy. The failure of a single small bank is usually handled routinely; systemic events are those in which losses, fear and funding pressures spread."
+          - "The Federal Reserve's Financial Stability Report organizes its monitoring around a few vulnerabilities: asset valuations, borrowing by businesses and households, leverage in the financial sector and funding risks. Watching these areas helps identify where a shock could be amplified rather than absorbed."
+          - "A key idea is that individually sensible behavior can be collectively destabilizing. If every institution sells the same assets to raise cash during stress, prices fall further, and the losses spread to everyone holding those assets. This is sometimes called a fire sale."
+          - "Systemic risk is also shaped by technology and operations. A widely used service provider, cloud platform or market utility can become a single point of failure, which is why the Atlas places dependencies and operational resilience alongside traditional financial stability topics."
+        key_terms:
+          - {term: Systemic risk, definition: "The risk that distress at one part of the financial system spreads and impairs the system's ability to serve the economy."}
+          - {term: Fire sale, definition: "Forced selling of assets at depressed prices, often by many institutions at once, which deepens losses."}
+          - {term: Leverage, definition: "Using borrowed funds to increase exposure, which magnifies both gains and losses."}
+        see_also: [/stability, /dependencies, /economy]
+      - slug: contagion-channels
+        title: How shocks spread
+        body:
+          - "Direct contagion happens through exposures. If Bank A has lent to Bank B and B fails, A takes a loss, which could in turn affect A's creditors. The Simulation Laboratory's fictional interbank-contagion model shows how losses can travel through such a network and how capital buffers stop them."
+          - "Liquidity contagion happens when funding dries up. Short-term lenders may pull back from many institutions at once if they are unsure who is exposed to a problem. In 2008, stress in short-term funding markets spread well beyond the institutions that held the worst mortgage assets."
+          - "Confidence contagion can be very fast. In March 2023, Silicon Valley Bank experienced extremely rapid deposit withdrawals, much of them initiated online, and failed within days. Concern quickly spread to other banks with similar features, such as large shares of uninsured deposits and unrealized securities losses."
+          - "Market contagion moves through prices. In March 2020, as the pandemic began, a broad dash for cash caused unusual strains even in the Treasury market. In 2021, the collapse of the family office Archegos caused large losses at several prime brokers, showing how concentrated, opaque leverage can surprise lenders."
+        key_terms:
+          - {term: Contagion, definition: "The spread of financial distress from one institution or market to others."}
+          - {term: Uninsured deposits, definition: "Deposit balances above the deposit insurance limit, which depositors may withdraw quickly during stress."}
+          - {term: Prime broker, definition: "A firm that provides financing, custody and trading services to hedge funds and other large investors."}
+        see_also: [/simulation, /incidents, /graph]
+      - slug: macroprudential-tools
+        title: Tools for containing systemic risk
+        body:
+          - "Macroprudential policy looks at the system as a whole rather than one firm at a time. Tools include higher capital requirements for the largest banks, a countercyclical capital buffer that can be raised in good times and released in bad times, and stress tests that check whether large banks can keep lending through a severe recession."
+          - "Liquidity rules such as the liquidity coverage ratio and net stable funding ratio require banks to hold liquid assets and stable funding. Central clearing and margin requirements reduce counterparty risk in derivatives. Resolution planning prepares for the orderly failure of large firms without taxpayer support."
+          - "When stress arrives, central banks act as lender of last resort, and authorities can use emergency tools. In 2023, U.S. authorities invoked the systemic risk exception to protect all depositors at two failed banks, and the Federal Reserve created a temporary term funding program for banks."
+          - "The Financial Stability Oversight Council, created by the Dodd-Frank Act in 2010, monitors risks across the system, can make recommendations and can designate certain nonbank companies and financial market utilities for enhanced supervision. The Office of Financial Research supports this work with data and analysis."
+        key_terms:
+          - {term: Macroprudential policy, definition: "Regulation aimed at the stability of the financial system as a whole."}
+          - {term: Countercyclical capital buffer, definition: "An adjustable capital requirement that can be raised when risks build and released during stress."}
+          - {term: Systemic risk exception, definition: "A statutory process allowing the FDIC to go beyond normal least-cost resolution to avert serious harm to financial stability."}
+        see_also: [/safeguards, /regulations, /organizations]
+    quiz:
+      - q: Which best describes systemic risk?
+        options: ["The risk that one customer misses a payment", "The risk of a typo in a contract", "The risk that distress spreads and impairs the financial system's ability to serve the economy", "The risk of rising office rents"]
+        answer: 2
+        explain: Systemic risk concerns the system as a whole, not just one firm or customer.
+      - q: What is a fire sale?
+        options: ["Forced selling at depressed prices that deepens losses", "A retail promotion", "An insurance payout after a fire", "A Treasury auction"]
+        answer: 0
+        explain: When many firms sell the same assets at once, prices fall further, spreading losses.
+      - q: What feature made several banks vulnerable during the 2023 regional bank stress?
+        options: ["Very small deposit bases", "No technology use", "Excess capital", "Large shares of uninsured deposits and unrealized securities losses"]
+        answer: 3
+        explain: Concentrations of uninsured deposits and unrealized losses fueled rapid withdrawals.
+      - q: What is the purpose of a countercyclical capital buffer?
+        options: ["To fund marketing during booms", "To raise capital as risks build and release it during stress", "To set mortgage rates", "To replace deposit insurance"]
+        answer: 1
+        explain: It builds resilience in good times and can be released to support lending in bad times.
+      - q: Which law created the Financial Stability Oversight Council?
+        options: ["The Gramm-Leach-Bliley Act", "The Bank Secrecy Act", "The Sarbanes-Oxley Act", "The Dodd-Frank Act"]
+        answer: 3
+        explain: FSOC was created by the Dodd-Frank Act in 2010.
+      - q: What did the 2021 Archegos episode illustrate?
+        options: ["That deposit insurance covers hedge funds", "That stock exchanges close on weekends", "How concentrated, opaque leverage can cause large losses for lenders", "That checks are obsolete"]
+        answer: 2
+        explain: Several prime brokers suffered losses from Archegos' concentrated, leveraged positions.
+
+  # ------------------------------------------------------------------ CYBERSECURITY
+  - slug: financial-cybersecurity-fundamentals
+    name: Financial cybersecurity fundamentals
+    category: Beginner
+    level: beginner
+    summary: Why financial institutions are frequent cyber targets, the basic goals of security, and the core defensive practices every employee and customer can understand.
+    details:
+      objectives:
+        - Explain confidentiality, integrity and availability in a financial context
+        - Describe why data integrity is especially important for financial records
+        - Identify foundational controls such as multi-factor authentication, patching, backups and awareness training
+        - Describe the legal duty to safeguard customer information under the Gramm-Leach-Bliley Act
+      further_reading:
+        - "NIST Cybersecurity Framework (CSF) 2.0"
+        - "CISA Cross-Sector Cybersecurity Performance Goals"
+        - "FFIEC IT Examination Handbook: Information Security booklet"
+        - "FTC: Standards for Safeguarding Customer Information (Safeguards Rule)"
+    sources: [nist-csf-2, cisa-cpg, ffiec-it-handbook, ftc, cisa-financial-sector]
+    related:
+      - "control:multi-factor-authentication"
+      - "control:patch-management"
+      - "control:immutable-backups"
+      - "control:security-awareness-training"
+      - "control:encryption-at-rest-and-in-transit"
+      - "control:least-privilege-access"
+      - "threat:phishing-social-engineering"
+      - "threat:ransomware"
+      - "technology:identity-and-access-management"
+      - "REGULATED_BY regulation:glba"
+      - "REGULATED_BY regulation:ftc-safeguards-rule"
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-finance-is-targeted
+        title: Why finance is a target
+        body:
+          - "Financial institutions hold money, valuable personal data and access to payment systems, so they attract criminals seeking profit. They are also symbols of national economic strength, which can attract politically motivated actors. Defenders must plan for a wide range of adversaries, from opportunistic fraudsters to well-resourced groups."
+          - "The sector has invested heavily in security for decades and is often considered among the more mature sectors. But it is also highly connected: institutions rely on vendors, cloud providers, market utilities and each other. A weakness anywhere in that chain can create exposure."
+          - "Not every disruption is an attack. Software errors, failed updates and outages at service providers can cause similar effects. The July 2024 global outage caused by a faulty security software update, for example, disrupted many organizations, including some in finance, without any malicious actor involved."
+          - "For this reason, financial cybersecurity is closely tied to operational resilience. The goal is not only to keep attackers out but to keep critical services running and to recover quickly, with accurate data, when something goes wrong."
+        key_terms:
+          - {term: Threat actor, definition: "A person or group that may cause harm to systems or data, such as criminals, insiders or state-sponsored groups."}
+          - {term: Attack surface, definition: "All the points where an unauthorized user could try to enter or extract data from a system."}
+          - {term: Operational resilience, definition: "The ability to deliver critical services through disruption, whatever the cause."}
+        see_also: [/cyber, /incidents, /resilience]
+      - slug: cia-in-finance
+        title: Confidentiality, integrity and availability
+        body:
+          - "Security professionals describe three core goals. Confidentiality means only authorized people can see information, such as account numbers and Social Security numbers. Integrity means data and transactions are accurate and have not been altered improperly. Availability means systems and data are accessible when needed."
+          - "In finance, integrity deserves special emphasis. An account balance, a trade record or a payment instruction is only useful if it is correct. An incident that silently alters records could be more damaging than one that simply takes a system offline, because trust in the records themselves would be shaken."
+          - "Availability is also critical. Customers expect to reach their money at any time, and payment and market systems operate on strict schedules. Long outages can cause missed payments, failed settlements and loss of confidence."
+          - "Laws reinforce confidentiality. The Gramm-Leach-Bliley Act requires financial institutions to protect the security and confidentiality of customer information. Banking regulators implement this through interagency guidelines, and the FTC's Safeguards Rule applies it to many nonbank financial companies."
+        key_terms:
+          - {term: Confidentiality, definition: "Ensuring information is accessible only to those authorized to see it."}
+          - {term: Integrity, definition: "Ensuring data and transactions are accurate, complete and protected from improper change."}
+          - {term: Availability, definition: "Ensuring systems and information are accessible when needed."}
+        see_also: [/cyber-defense, /regulations]
+      - slug: foundational-defenses
+        title: Foundational defenses
+        body:
+          - "Multi-factor authentication requires more than a password to log in, such as a code from an app or a hardware security key. It blocks many account takeover attempts, especially when phishing-resistant methods are used for staff and administrators."
+          - "Keeping software patched and systems securely configured closes many common entry points. Asset inventories help organizations know what they need to protect, and least-privilege access ensures people and systems have only the permissions they need."
+          - "Backups protect against ransomware and destructive attacks, but only if they are isolated from the main network, protected from alteration and regularly tested by restoring from them. Initiatives such as Sheltered Harbor focus on preserving and restoring critical account data."
+          - "People are a key line of defense. Awareness training helps employees recognize phishing and social engineering, verify unusual requests through known channels and report suspicious activity quickly. Customers benefit from similar habits, such as never sharing one-time codes."
+        key_terms:
+          - {term: Multi-factor authentication (MFA), definition: "Login that requires two or more types of evidence, such as a password plus a code or security key."}
+          - {term: Least privilege, definition: "Granting users and systems only the access they need to perform their roles."}
+          - {term: Immutable backup, definition: "A backup copy that cannot be altered or deleted during a defined retention period."}
+        see_also: [/cyber-defense, /safeguards, /assessment]
+    quiz:
+      - q: Which security goal is about ensuring records have not been improperly altered?
+        options: ["Integrity", "Confidentiality", "Availability", "Anonymity"]
+        answer: 0
+        explain: Integrity means data and transactions are accurate and protected from improper change.
+      - q: Why is integrity especially important in finance?
+        options: ["Financial data is never shared", "Financial records are only useful if they are correct", "Banks do not use computers", "Integrity replaces the need for backups"]
+        answer: 1
+        explain: Balances, trades and payment instructions are only trustworthy if accurate.
+      - q: Which law requires financial institutions to protect customer information?
+        options: ["The Clean Air Act", "The Federal Reserve Act of 1913 only", "The Gramm-Leach-Bliley Act", "The Securities Act of 1933 only"]
+        answer: 2
+        explain: GLBA requires safeguards for the security and confidentiality of customer information.
+      - q: What makes a backup useful against ransomware?
+        options: ["Storing it on the same network share", "Emailing it to staff", "Keeping only one copy", "Isolating it, protecting it from change and testing restoration"]
+        answer: 3
+        explain: Isolated, immutable and tested backups can be relied on to restore systems.
+      - q: Which statement about the July 2024 global IT outage is accurate?
+        options: ["It was a ransomware attack on all banks", "It was caused by a faulty security software update, not an attack", "It only affected paper checks", "It was caused by a solar storm"]
+        answer: 1
+        explain: The outage came from a faulty software update, showing that disruptions are not always malicious.
+      - q: What should a customer never share, even with someone claiming to be from their bank?
+        options: ["One-time login codes", "Their city of residence", "The bank's public phone number", "The bank's website address"]
+        answer: 0
+        explain: One-time codes are meant to prove it is really you; sharing them lets others take over accounts.
+
+  - slug: financial-threat-landscape
+    name: The financial threat landscape
+    category: Intermediate
+    level: intermediate
+    summary: The main categories of cyber and fraud threats facing financial institutions, what documented incidents teach about them, and how defenders prevent, detect and recover.
+    details:
+      objectives:
+        - Describe the major threat categories facing the sector, including ransomware, business email compromise, DDoS, third-party compromise and insider threats
+        - Explain each threat in terms of business consequences and defensive principles rather than attack technique
+        - Draw resilience lessons from documented incidents using verified public sources
+        - Map threats to controls using NIST CSF functions and MITRE ATT&CK as a defender's reference
+      further_reading:
+        - "FBI Internet Crime Complaint Center (IC3) Internet Crime Report"
+        - "CISA #StopRansomware Guide"
+        - "U.S. Department of the Treasury: The Financial Services Sector's Adoption of Cloud Services (2023)"
+        - "MITRE ATT&CK Enterprise matrix"
+    sources: [fbi-ic3, cisa-stopransomware, treasury-cloud-report, mitre-attack, fs-isac, cisa-financial-sector]
+    related:
+      - "threat:ransomware"
+      - "threat:business-email-compromise"
+      - "threat:ddos"
+      - "threat:third-party-compromise"
+      - "threat:insider-threat"
+      - "threat:data-breach"
+      - "threat:cloud-misconfiguration"
+      - "threat:destructive-attacks"
+      - "incident:operation-ababil-ddos-2012"
+      - "incident:bangladesh-bank-heist-2016"
+      - "incident:equifax-breach-2017"
+      - "incident:capital-one-breach-2019"
+      - "incident:icbc-fs-ransomware-2023"
+      - "incident:ion-markets-ransomware-2023"
+      - "control:threat-intelligence-sharing"
+      - "control:ddos-detection"
+      - "org:fs-isac"
+    last_verified: 2026-12-20
+    modules:
+      - slug: threat-categories
+        title: Major threat categories
+        body:
+          - "Ransomware encrypts or steals data and demands payment. For financial firms the consequences include halted services, missed settlements and exposure of customer data. Defenses center on preventing initial access, segmenting networks, monitoring for unusual activity and keeping isolated, tested backups."
+          - "Business email compromise uses deceptive or hijacked email to trick staff into sending payments or sensitive data. The FBI's Internet Crime Complaint Center consistently reports it among the costliest types of cybercrime. Email authentication, payment verification through known contacts and staff training are the core defenses."
+          - "Distributed denial-of-service (DDoS) attacks try to overwhelm websites and services with traffic. A sustained campaign in 2012 and 2013 disrupted online banking at a number of U.S. banks and led to wider investment in DDoS protection and information sharing."
+          - "Other categories include account takeover, insider threats, malware targeting banking customers, data breaches, cloud misconfiguration, destructive attacks designed to wipe systems, and synthetic identities or deepfakes used to defeat verification. The Atlas threat pages describe each in terms of consequences and defenses."
+        key_terms:
+          - {term: Ransomware, definition: "Malicious software that encrypts or steals data and is used to demand payment."}
+          - {term: Business email compromise (BEC), definition: "A scam that uses deceptive or compromised email to trick staff into sending money or data."}
+          - {term: DDoS, definition: "A distributed denial-of-service attack that floods a service with traffic to make it unavailable."}
+        see_also: [/cyber, /cyber-defense, /incidents]
+      - slug: lessons-from-incidents
+        title: Lessons from documented incidents
+        body:
+          - "Studying real incidents helps defenders prioritize. The Atlas records only facts from official or well-documented public sources and labels lessons as verified, preliminary or unverified."
+          - "The 2017 Equifax breach was linked in official reviews to an unpatched vulnerability in a public-facing application, reinforcing the importance of vulnerability management and asset inventories. The 2019 Capital One breach involved a misconfiguration in a cloud environment, highlighting cloud security posture management and least-privilege access."
+          - "In 2016, fraudulent payment instructions were sent from the Bangladesh central bank's environment over the SWIFT network. The industry response included SWIFT's Customer Security Programme, which set baseline security controls for users of its messaging services."
+          - "Ransomware incidents in 2023 at ION Markets, a provider of derivatives trading software, and at a U.S. subsidiary of ICBC showed third-party and participant risk: problems at one firm disrupted others that depended on it, including activity in the Treasury market. These events reinforced third-party risk management and contingency planning."
+        key_terms:
+          - {term: Vulnerability management, definition: "The ongoing process of identifying, prioritizing and fixing security weaknesses."}
+          - {term: Cloud misconfiguration, definition: "Incorrect settings in cloud services that expose data or systems."}
+          - {term: Evidence status, definition: "In the Atlas, a label showing whether a lesson is verified, preliminary or unverified."}
+        see_also: [/incidents, /instruments/wire-transfer, /dependencies]
+      - slug: defensive-mapping
+        title: Mapping threats to defenses
+        body:
+          - "Defenders organize their programs around frameworks. NIST CSF 2.0 groups outcomes into six functions - Govern, Identify, Protect, Detect, Respond and Recover - and every threat in the Atlas links to controls across those functions."
+          - "MITRE ATT&CK is a public knowledge base of adversary behaviors observed in real attacks. Defenders use it to check whether their monitoring can detect common behaviors and to plan exercises. In the Atlas it is used only as a defensive reference, not as instructions."
+          - "Threat intelligence sharing multiplies the value of each firm's observations. FS-ISAC distributes indicators and analysis among members, and government partners such as CISA, the FBI and Treasury share alerts. Acting on shared intelligence quickly is a hallmark of mature programs."
+          - "Because no single control is perfect, defense in depth layers controls so that if one fails another can stop or limit the damage. For example, MFA reduces account takeover, monitoring catches unusual logins, and payment verification catches fraudulent transfers that slip through."
+        key_terms:
+          - {term: Defense in depth, definition: "Layering multiple independent controls so that the failure of one does not lead to compromise."}
+          - {term: MITRE ATT&CK, definition: "A public knowledge base of adversary tactics and techniques used by defenders to improve detection."}
+          - {term: Threat intelligence, definition: "Information about threats and threat actors that helps organizations make defensive decisions."}
+        see_also: [/cyber-defense, /graph, /assessment]
+    quiz:
+      - q: Which defense is most directly aimed at business email compromise?
+        options: ["Market circuit breakers", "Deposit insurance", "Verifying payment changes through known contacts", "Increasing loan rates"]
+        answer: 2
+        explain: Out-of-band verification of payment requests stops many BEC scams.
+      - q: The 2019 Capital One breach highlighted which control area?
+        options: ["Cloud security posture and least-privilege access", "Paper check handling", "Branch lighting", "Insurance reserves"]
+        answer: 0
+        explain: The incident involved a cloud misconfiguration, emphasizing cloud posture management.
+      - q: What industry program followed the 2016 Bangladesh Bank incident?
+        options: ["Regulation SCI", "The Volcker Rule", "FedNow", "SWIFT's Customer Security Programme"]
+        answer: 3
+        explain: SWIFT introduced its Customer Security Programme with baseline controls for users.
+      - q: What lesson did the 2023 ION Markets and ICBC incidents reinforce?
+        options: ["That ransomware only affects small firms", "That third-party and participant problems can disrupt others who depend on them", "That backups are unnecessary", "That markets never close"]
+        answer: 1
+        explain: Both incidents showed how disruption at one firm can ripple to others.
+      - q: How many functions does NIST CSF 2.0 contain?
+        options: ["Four", "Five", "Eight", "Six"]
+        answer: 3
+        explain: CSF 2.0 has six functions - Govern, Identify, Protect, Detect, Respond and Recover.
+      - q: What is defense in depth?
+        options: ["Relying on one strong firewall", "Hiding systems underground", "Layering independent controls so one failure does not mean compromise", "Outsourcing all security"]
+        answer: 2
+        explain: Multiple layers mean an attacker must defeat several controls, and failures are contained.
+
+  - slug: nist-csf-in-finance
+    name: Applying the NIST Cybersecurity Framework in finance
+    category: Intermediate
+    level: intermediate
+    summary: How financial institutions use NIST CSF 2.0 - its six functions, profiles and tiers - to organize cyber programs and connect them to supervisory expectations.
+    details:
+      objectives:
+        - Describe the structure of NIST CSF 2.0, including the new Govern function
+        - Build a simple current and target profile for a fictional institution
+        - Relate CSF outcomes to the FFIEC IT Examination Handbook and other financial requirements
+        - Use the Atlas controls library and assessment tool to identify gaps and priorities
+      further_reading:
+        - "NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29, 2024)"
+        - "NIST CSF 2.0 Quick Start Guides"
+        - "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations"
+        - "FFIEC IT Examination Handbook: Information Security booklet"
+    sources: [nist-csf-2, nist-sp-800-53, ffiec-it-handbook, ffiec, cisa-cpg]
+    related:
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "regulation:ffiec-it-handbook"
+      - "regulation:ffiec-cat"
+      - "regulation:nydfs-part-500"
+      - "control:board-cyber-oversight"
+      - "control:cyber-risk-strategy"
+      - "control:roles-and-accountability"
+      - "control:asset-inventory"
+      - "control:risk-assessment"
+      - "control:security-monitoring"
+      - "control:incident-response-plan"
+      - "control:recovery-planning"
+      - "org:ffiec"
+    last_verified: 2026-12-20
+    modules:
+      - slug: csf-structure
+        title: The structure of CSF 2.0
+        body:
+          - "The NIST Cybersecurity Framework is a voluntary set of cybersecurity outcomes that organizations of any size can use to understand and improve how they manage cyber risk. Version 2.0, released in 2024, broadened its intended audience beyond critical infrastructure and added a sixth function, Govern."
+          - "The six functions are Govern (establishing strategy, roles, policy and oversight), Identify (understanding assets, risks and improvement needs), Protect (safeguards such as access control, training and data security), Detect (finding possible attacks and compromises), Respond (acting on detected incidents) and Recover (restoring assets and operations)."
+          - "Each function is divided into categories and subcategories that describe outcomes, not specific technologies. For example, an outcome may state that identities and credentials are managed, without prescribing a particular product. This makes the framework flexible and lets organizations map it to other standards."
+          - "CSF is intentionally not a checklist. NIST provides informative references that connect CSF outcomes to more detailed control catalogs such as NIST SP 800-53 and to sector guidance, so organizations can choose specific controls that fit their risks."
+        key_terms:
+          - {term: Function, definition: "One of the six top-level groupings of cybersecurity outcomes in NIST CSF 2.0."}
+          - {term: Govern, definition: "The CSF 2.0 function covering cybersecurity strategy, roles, policy, oversight and supply chain risk management."}
+          - {term: Informative reference, definition: "A mapping from a CSF outcome to a standard, guideline or control that helps achieve it."}
+        see_also: [/cyber-defense, /regulations]
+      - slug: profiles-and-tiers
+        title: Profiles, tiers and prioritization
+        body:
+          - "A CSF Organizational Profile describes an organization's cybersecurity posture in terms of CSF outcomes. A Current Profile captures what is achieved today; a Target Profile captures what the organization wants to achieve, given its mission, risk appetite and requirements."
+          - "Comparing the two profiles reveals gaps. Gaps are then prioritized by risk - for a bank, outcomes that protect payment initiation, customer authentication and recoverability of account data might rank highest - and turned into an action plan with owners and timelines."
+          - "Tiers describe the rigor of cybersecurity risk governance and management, from Partial to Adaptive. They are not maturity scores to be maximized everywhere; they help an organization decide what level of rigor is appropriate for its risks and resources."
+          - "The Atlas self-assessment tool lets learners practice this process for a fictional institution, rating outcomes and seeing which controls in the library would close gaps. The results are educational and are not an examination rating."
+        key_terms:
+          - {term: Current Profile, definition: "A description of the cybersecurity outcomes an organization is currently achieving."}
+          - {term: Target Profile, definition: "A description of the outcomes an organization has selected and prioritized for its cybersecurity goals."}
+          - {term: Tier, definition: "A CSF characterization of the rigor of an organization's cybersecurity risk governance and management."}
+        see_also: [/assessment, /cyber-defense]
+      - slug: csf-and-financial-requirements
+        title: Connecting CSF to financial requirements
+        body:
+          - "Financial institutions operate under many overlapping cyber expectations: the FFIEC IT Examination Handbook used by bank examiners, the interagency guidelines implementing the Gramm-Leach-Bliley Act, state rules such as New York's 23 NYCRR Part 500, SEC requirements for market participants and international standards for FMIs."
+          - "CSF provides a common language for organizing these requirements. Many institutions map each regulatory expectation to CSF outcomes so that one control can satisfy several requirements and gaps are visible in one place."
+          - "For years, the FFIEC Cybersecurity Assessment Tool helped institutions assess inherent risk and maturity. The FFIEC announced the tool's retirement in 2025 and pointed institutions to other resources, including NIST CSF 2.0 and CISA's Cross-Sector Cybersecurity Performance Goals."
+          - "Board and senior management oversight is a recurring supervisory theme and maps directly to the Govern function. Boards are expected to understand cyber risk, approve strategy and receive regular reporting, and the SEC's 2023 disclosure rule requires public companies to describe their cyber risk management and governance."
+        key_terms:
+          - {term: FFIEC IT Examination Handbook, definition: "A series of booklets used by U.S. financial regulators to examine institutions' technology and cybersecurity practices."}
+          - {term: Regulatory mapping, definition: "Linking each regulatory requirement to framework outcomes and controls to show coverage and gaps."}
+          - {term: Board oversight, definition: "The responsibility of a board of directors to understand and supervise how cyber risk is managed."}
+        see_also: [/regulations, /cyber-defense, /assessment]
+    quiz:
+      - q: Which function was added in NIST CSF 2.0?
+        options: ["Govern", "Detect", "Recover", "Protect"]
+        answer: 0
+        explain: CSF 2.0 added Govern, covering strategy, roles, policy and oversight.
+      - q: What does comparing a Current Profile with a Target Profile reveal?
+        options: ["Stock prices", "Gaps to prioritize", "Interest rates", "Employee salaries"]
+        answer: 1
+        explain: The difference between current and target outcomes shows where to improve.
+      - q: How should CSF tiers be understood?
+        options: ["As scores that must be maximized everywhere", "As legal penalties", "As characterizations of rigor that should fit an organization's risks", "As credit ratings"]
+        answer: 2
+        explain: Tiers help choose appropriate rigor; they are not a race to the top.
+      - q: Which is true of NIST CSF?
+        options: ["It is a mandatory checklist for all banks", "It only covers physical security", "It replaces all regulations", "It describes outcomes and maps to detailed controls through informative references"]
+        answer: 3
+        explain: CSF is outcome-based and voluntary, with references to detailed catalogs like SP 800-53.
+      - q: What did the FFIEC announce about its Cybersecurity Assessment Tool?
+        options: ["It would become mandatory for insurers", "It would be retired in 2025", "It would replace NIST CSF", "It would be run by the SEC"]
+        answer: 1
+        explain: The FFIEC announced the CAT's retirement and pointed to resources such as CSF 2.0 and CISA's CPGs.
+      - q: Board cyber oversight maps most directly to which CSF function?
+        options: ["Govern", "Detect", "Respond", "Recover"]
+        answer: 0
+        explain: Oversight, strategy and accountability are Govern outcomes.
+
+  - slug: third-party-risk-in-finance
+    name: Third-party risk in finance
+    category: Intermediate
+    level: intermediate
+    summary: Why financial institutions depend on vendors, cloud providers and core processors, how the third-party risk lifecycle works, and how regulators view concentration risk.
+    details:
+      objectives:
+        - Explain why institutions remain responsible for activities performed by third parties
+        - Describe the stages of the third-party risk management lifecycle in the 2023 interagency guidance
+        - Identify concentration risk in cloud, core processing and other shared services
+        - Describe contract, monitoring, exit and contingency practices for critical vendors
+      further_reading:
+        - "Interagency Guidance on Third-Party Relationships: Risk Management (Federal Reserve, FDIC, OCC, 2023)"
+        - "U.S. Department of the Treasury: The Financial Services Sector's Adoption of Cloud Services (2023)"
+        - "FFIEC IT Examination Handbook: Outsourcing Technology Services booklet"
+        - "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)"
+    sources: [treasury-cloud-report, ffiec-it-handbook, federal-register, eur-lex, frb-supervision, occ]
+    related:
+      - "REGULATED_BY regulation:interagency-tprm-guidance"
+      - "regulation:eu-dora"
+      - "regulation:nydfs-part-500"
+      - "threat:third-party-compromise"
+      - "control:third-party-risk-management"
+      - "control:supply-chain-risk-management"
+      - "control:business-impact-analysis"
+      - "dependency:cloud-services"
+      - "dependency:core-processing-providers"
+      - "dependency:software-supply-chain"
+      - "guidance:third-party-concentration-risk"
+      - "guidance:mapping-and-dependencies"
+      - "technology:core-banking-system"
+      - "technology:cloud-infrastructure"
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-third-parties-matter
+        title: Why third parties matter
+        body:
+          - "Financial institutions rely on outside companies for core banking software, card processing, cloud hosting, market data, customer communications and much more. Smaller institutions in particular often depend on a handful of core processors for nearly all of their technology."
+          - "Using third parties can improve security, scalability and cost. But it does not transfer responsibility. U.S. banking regulators have long stated that an institution's use of third parties does not diminish its responsibility to operate in a safe and sound manner and in compliance with applicable laws."
+          - "Third-party risk includes operational outages, cyber incidents at the vendor, data handling failures, financial weakness of the vendor, legal and compliance issues and reputational harm. Risks can also come from the vendor's own suppliers, often called fourth parties."
+          - "Concentration risk arises when many institutions depend on the same provider. Treasury's 2023 report on cloud adoption in the financial sector discussed this concern, noting that disruptions at a widely used provider could affect many firms at the same time."
+        key_terms:
+          - {term: Third party, definition: "Any outside entity with which an institution has a business arrangement, including vendors and service providers."}
+          - {term: Fourth party, definition: "A subcontractor or supplier of an institution's third party."}
+          - {term: Concentration risk, definition: "The risk created when many institutions, or many critical functions, depend on the same provider."}
+        see_also: [/dependencies, /cross-sector, /technology]
+      - slug: tprm-lifecycle
+        title: The third-party risk management lifecycle
+        body:
+          - "In June 2023, the Federal Reserve, the FDIC and the OCC issued final interagency guidance on third-party relationships. It describes a risk management lifecycle with stages for planning, due diligence and third-party selection, contract negotiation, ongoing monitoring and termination, supported by oversight and accountability throughout."
+          - "Planning considers whether the activity is appropriate to outsource and what risks it brings. Due diligence examines the provider's security, resilience, financial condition and compliance. Contracts should address performance standards, security and incident notification, audit rights, data ownership, subcontracting and exit."
+          - "Ongoing monitoring is proportional to risk: critical vendors that support important services warrant closer oversight, such as reviewing independent audit reports, testing, performance metrics and participation in joint exercises."
+          - "Termination planning is often overlooked. Institutions should know how they would move a critical service to another provider or bring it in-house, including how data would be returned in usable form, before the need arises."
+        key_terms:
+          - {term: Due diligence, definition: "Evaluating a prospective third party's capabilities, controls and condition before entering a relationship."}
+          - {term: Critical activity, definition: "An activity whose disruption could significantly affect an institution's customers, operations or financial condition."}
+          - {term: Exit strategy, definition: "A plan for ending a third-party relationship and transitioning the service without major disruption."}
+        see_also: [/business-continuity, /regulations, /assessment]
+      - slug: concentration-and-systemic-view
+        title: Concentration and the systemic view
+        body:
+          - "From a sector perspective, third-party risk can become systemic. If a single core processor, cloud region or software product fails, many institutions could lose the same capability simultaneously, and switching providers quickly is rarely possible."
+          - "U.S. regulators can examine certain technology service providers to banks under the Bank Service Company Act, and the FFIEC coordinates examinations of significant providers. In the European Union, the Digital Operational Resilience Act, applicable from January 2025, created an oversight framework for critical ICT third-party providers to financial entities."
+          - "Institutions reduce concentration risk by mapping which important services depend on which providers, assessing substitutability, designing for resilience across locations or providers where practical, and agreeing on clear incident communication."
+          - "The July 2024 global outage caused by a faulty security software update showed how a single update from a widely used vendor can disrupt many organizations at once, reinforcing the value of staged rollouts, recovery runbooks and dependency mapping."
+        key_terms:
+          - {term: Substitutability, definition: "How easily a service could be moved to another provider or performed in-house."}
+          - {term: Critical ICT third-party provider, definition: "Under the EU's DORA, a technology provider designated for direct oversight because of its importance to financial entities."}
+          - {term: Dependency mapping, definition: "Documenting which services, systems and providers support each important business service."}
+        see_also: [/dependencies, /resilience, /incidents, /graph]
+    quiz:
+      - q: Does using a third party transfer an institution's responsibility for the activity?
+        options: ["Yes, completely", "Only for credit unions", "No, the institution remains responsible", "Only if the vendor is in the cloud"]
+        answer: 2
+        explain: Regulators are clear that outsourcing does not diminish the institution's responsibility.
+      - q: Which agencies issued the 2023 interagency third-party risk guidance?
+        options: ["The Federal Reserve, FDIC and OCC", "The SEC, CFTC and FINRA", "The NAIC and IAIS", "The FTC and CFPB"]
+        answer: 0
+        explain: The three federal banking agencies issued the final guidance in June 2023.
+      - q: What is a fourth party?
+        options: ["A regulator", "A customer's family member", "A bank's fourth branch", "A subcontractor of an institution's vendor"]
+        answer: 3
+        explain: Fourth parties are the suppliers of an institution's third parties.
+      - q: Which lifecycle stage is often overlooked but essential for critical vendors?
+        options: ["Logo design", "Termination and exit planning", "Marketing", "Branch staffing"]
+        answer: 1
+        explain: Knowing how to exit or transition a critical service before it is needed reduces disruption.
+      - q: What does concentration risk mean in this context?
+        options: ["Too many branches in one city", "Employees losing focus", "High interest rates", "Many institutions depending on the same provider"]
+        answer: 3
+        explain: A failure at a shared provider could affect many institutions at once.
+      - q: Since January 2025, which EU law includes an oversight framework for critical ICT providers?
+        options: ["GDPR", "MiFID II", "DORA", "Solvency II"]
+        answer: 2
+        explain: The Digital Operational Resilience Act created oversight of critical ICT third-party providers.
+
+  # ------------------------------------------------------------------ RESILIENCE AND FRAUD
+  - slug: operational-resilience
+    name: Operational resilience in financial services
+    category: Advanced
+    level: advanced
+    summary: How institutions identify their most important services, set tolerances for disruption, map dependencies and test whether they can keep delivering through severe but plausible events.
+    details:
+      objectives:
+        - Explain how operational resilience differs from traditional business continuity and disaster recovery
+        - Identify important business services and set impact tolerances for a fictional institution
+        - Map the people, processes, technology, facilities, data and third parties behind a service
+        - Design scenario tests and sector exercises, and draw lessons from historical market-wide disruptions
+      further_reading:
+        - "Interagency Paper on Sound Practices to Strengthen Operational Resilience (Federal Reserve, OCC, FDIC, 2020)"
+        - "Basel Committee on Banking Supervision: Principles for Operational Resilience (2021)"
+        - "FFIEC IT Examination Handbook: Business Continuity Management booklet"
+        - "ISO 22301: Security and resilience - Business continuity management systems - Requirements"
+    sources: [frb-supervision, bcbs, ffiec-it-handbook, iso-22301, sheltered-harbor, fsscc, eur-lex]
+    related:
+      - "guidance:operational-resilience-framework"
+      - "guidance:important-business-services"
+      - "guidance:impact-tolerances"
+      - "guidance:mapping-and-dependencies"
+      - "guidance:sector-exercises"
+      - "guidance:cyber-recovery-data-vaulting"
+      - "guidance:market-wide-disruption-coordination"
+      - "guidance:business-continuity-planning"
+      - "control:business-impact-analysis"
+      - "control:tabletop-exercises"
+      - "control:data-vaulting-restoration"
+      - "incident:september-11-market-closure-2001"
+      - "incident:superstorm-sandy-closure-2012"
+      - "incident:crowdstrike-outage-2024"
+      - "org:sheltered-harbor"
+      - "regulation:eu-dora"
+    last_verified: 2026-12-20
+    modules:
+      - slug: from-continuity-to-resilience
+        title: From continuity to resilience
+        body:
+          - "Traditional business continuity planning asks how to recover a particular system or site after an outage. Operational resilience asks a broader question: can the institution keep delivering the services its customers and the financial system depend on, through any kind of disruption, within limits it has decided in advance?"
+          - "The shift reflects experience. Modern services depend on long chains of systems, vendors and people, so recovering one component does not guarantee that the service works. Severe disruptions - cyberattacks that corrupt data, regional disasters, pandemics or failures at a shared provider - may disable several components at once."
+          - "In 2020, the Federal Reserve, the OCC and the FDIC published an interagency paper on sound practices to strengthen operational resilience for the largest banks, and in 2021 the Basel Committee published Principles for Operational Resilience. Both build on existing risk management, continuity, third-party and cyber practices rather than replacing them."
+          - "A resilient institution assumes that disruptions will happen. It focuses on preparing to absorb them, adapt and recover, with governance that gives the board visibility into whether critical services can stay within tolerance."
+        key_terms:
+          - {term: Operational resilience, definition: "The ability to deliver operations, including critical operations and core business lines, through a disruption from any hazard."}
+          - {term: Business continuity, definition: "Planning and capabilities for continuing or resuming business activities after a disruption."}
+          - {term: Severe but plausible scenario, definition: "A disruption that is extreme yet realistic enough to be used for testing resilience."}
+        see_also: [/resilience, /business-continuity, /regulations]
+      - slug: services-tolerances-mapping
+        title: Important services, tolerances and mapping
+        body:
+          - "The first step is to identify important business services - those whose disruption would cause significant harm to customers, the institution or financial stability. Examples include making and receiving payments, providing access to deposits, settling securities trades and paying insurance claims."
+          - "For each service, the institution sets an impact tolerance: the maximum disruption it can accept, often expressed as a maximum outage time or a volume of affected customers. Unlike a recovery time objective for a single system, a tolerance is set for the end-to-end service and from the customer's perspective."
+          - "Mapping then identifies every resource the service depends on: people, processes, technology, facilities, data and third parties. Mapping often reveals hidden single points of failure, such as a shared database, a key staff role or a provider that supports several services."
+          - "Data integrity needs special attention. If data is corrupted, restoring systems may simply restore bad records. Practices such as immutable backups, secure data vaults and reconciliation procedures - the focus of industry efforts like Sheltered Harbor - help ensure accurate records can be recovered."
+        key_terms:
+          - {term: Important business service, definition: "A service provided to external users whose disruption would cause significant harm."}
+          - {term: Impact tolerance, definition: "The maximum tolerable level of disruption to an important business service."}
+          - {term: Single point of failure, definition: "A component whose failure alone would stop a service."}
+        see_also: [/dependencies, /graph, /resilience]
+      - slug: testing-and-lessons
+        title: Testing, exercises and lessons from history
+        body:
+          - "Resilience must be demonstrated, not assumed. Institutions test their ability to stay within tolerance using scenario analysis, technical recovery tests, failover exercises and tabletop exercises that bring together executives, technology teams and communicators."
+          - "Sector-wide exercises add another layer, because many disruptions affect multiple firms. Industry groups such as the FSSCC and FS-ISAC, together with Treasury and regulators, run exercises that test coordination, communication and decision-making across institutions and market utilities."
+          - "History offers sobering lessons. After the September 11, 2001 attacks, U.S. stock markets stayed closed until September 17, and the disruption to telecommunications and staff in lower Manhattan highlighted geographic concentration. In 2012, Superstorm Sandy closed U.S. equity markets for two days, prompting renewed attention to backup sites and market-wide decision-making."
+          - "More recent events, such as the 2024 global outage caused by a faulty software update, show that technology dependencies can disrupt many firms at once. Each event feeds into post-incident reviews, updated tolerances and new test scenarios."
+        key_terms:
+          - {term: Tabletop exercise, definition: "A discussion-based exercise in which participants walk through their response to a hypothetical scenario."}
+          - {term: Failover, definition: "Switching operations to a backup system or site when the primary fails."}
+          - {term: Post-incident review, definition: "A structured review after an incident or exercise to capture lessons and drive improvements."}
+        see_also: [/incidents, /simulation, /business-continuity]
+    quiz:
+      - q: How does an impact tolerance differ from a system recovery time objective?
+        options: ["It applies to the end-to-end service from the customer's perspective", "It applies only to printers", "It is set by customers", "It has no time element"]
+        answer: 0
+        explain: Tolerances are set for whole important business services, not single systems.
+      - q: Which is an example of an important business service?
+        options: ["Updating the company logo", "Providing customers access to deposits", "Choosing office furniture", "Planning a holiday party"]
+        answer: 1
+        explain: Access to deposits directly affects customers and could cause significant harm if disrupted.
+      - q: Why can restoring from backups fail to fix a data corruption incident?
+        options: ["Backups are always encrypted", "Backups cannot be read by computers", "Backups may contain the corrupted records too", "Regulators forbid restoration"]
+        answer: 2
+        explain: Without immutable, verified copies, restoration may reintroduce bad data.
+      - q: After September 11, 2001, when did U.S. stock markets reopen?
+        options: ["September 12", "September 13", "October 1", "September 17"]
+        answer: 3
+        explain: Markets reopened on September 17, 2001.
+      - q: Which organization published Principles for Operational Resilience in 2021?
+        options: ["The NAIC", "The Basel Committee on Banking Supervision", "FINRA", "The FTC"]
+        answer: 1
+        explain: The BCBS published its principles in March 2021.
+      - q: What does dependency mapping often reveal?
+        options: ["Hidden single points of failure", "Exact future stock prices", "Customer passwords", "Tax refunds"]
+        answer: 0
+        explain: Mapping uncovers shared components and people that could stop multiple services.
+
+  - slug: fraud-prevention-fundamentals
+    name: Fraud prevention fundamentals
+    category: Beginner
+    level: beginner
+    summary: The common forms of financial fraud facing customers and institutions, the warning signs that help people recognize them, and the layered controls institutions use to prevent and detect them.
+    details:
+      objectives:
+        - Recognize common fraud types including scams, account takeover, check fraud, card fraud and synthetic identities
+        - Identify warning signs of social engineering and impersonation
+        - Describe layered institutional defenses - authentication, verification, monitoring and education
+        - Explain where to report fraud and how reporting helps protect others
+      further_reading:
+        - "FBI Internet Crime Complaint Center (IC3) Internet Crime Report"
+        - "FTC Consumer Sentinel Network Data Book"
+        - "FinCEN Alert on Nationwide Surge in Mail Theft-Related Check Fraud Schemes (2023)"
+        - "NIST SP 800-63: Digital Identity Guidelines"
+    sources: [fbi-ic3, ftc, fincen, cfpb, nist-sp-800-63, pci-ssc]
+    related:
+      - "threat:account-takeover"
+      - "threat:authorized-push-payment-fraud"
+      - "threat:synthetic-identity-deepfakes"
+      - "threat:atm-and-card-fraud"
+      - "threat:phishing-social-engineering"
+      - "control:fraud-monitoring"
+      - "control:customer-authentication"
+      - "control:payment-verification-procedures"
+      - "technology:fraud-detection-analytics"
+      - "dependency:identity-verification"
+      - "instrument:check"
+      - "instrument:payment-card"
+      - "org:ftc"
+      - "org:cfpb"
+      - "REGULATED_BY regulation:regulation-e"
+    last_verified: 2026-12-20
+    modules:
+      - slug: common-fraud-types
+        title: Common types of financial fraud
+        body:
+          - "Fraud is deception used to obtain money or property. In finance, it falls into two broad groups. In unauthorized fraud, a criminal acts without the account holder's permission, such as using stolen card details. In authorized fraud, the victim is tricked into making the payment themselves, as in investment, romance or impersonation scams."
+          - "Account takeover happens when a criminal gains control of a legitimate customer's online account, often using stolen credentials or by persuading the customer to reveal a one-time code. Check fraud includes altered, counterfeit and stolen checks; FinCEN issued an alert in 2023 about a surge in check fraud linked to mail theft."
+          - "Card fraud has shifted over time. Chip cards made counterfeit card fraud at the point of sale harder, so criminals shifted toward card-not-present fraud online. Synthetic identity fraud combines real and fabricated information to create a new identity that builds credit before defaulting, and deepfaked voices or images are increasingly used to impersonate people."
+          - "Older adults are frequent targets of financial exploitation, and losses can be devastating. Many institutions train staff to recognize signs of exploitation and to escalate concerns, and federal agencies publish resources for caregivers and financial professionals."
+        key_terms:
+          - {term: Account takeover, definition: "Unauthorized control of a legitimate customer's account by a criminal."}
+          - {term: Card-not-present fraud, definition: "Fraudulent use of card details for purchases where the physical card is not shown, such as online."}
+          - {term: Synthetic identity, definition: "A fabricated identity created by combining real and fake information."}
+        see_also: [/cyber, /instruments/check, /instruments/payment-card]
+      - slug: recognizing-social-engineering
+        title: Recognizing social engineering
+        body:
+          - "Most fraud relies on manipulating people rather than breaking technology. Scammers create urgency, fear or excitement so that victims act before thinking. They may claim to be a bank's fraud department, a government agency, a utility, a family member in trouble or an investment adviser."
+          - "Warning signs include pressure to act immediately, requests to keep the matter secret, instructions to pay by wire, gift cards, cryptocurrency or instant payment, requests for one-time passcodes or passwords, and a sudden change in a supplier's or employer's bank details."
+          - "The single most effective habit is independent verification. Hang up and call the institution using the number on the back of your card or on its official website. In businesses, confirm any change in payment instructions by calling a known contact, not the number in the email."
+          - "Staff at institutions are also targets. Training helps employees spot pretexting calls, phishing emails and requests that bypass normal procedures, and encourages them to pause and escalate rather than comply under pressure."
+        key_terms:
+          - {term: Social engineering, definition: "Manipulating people into revealing information or taking actions that benefit a criminal."}
+          - {term: Impersonation scam, definition: "A scam in which the criminal pretends to be a trusted person or organization."}
+          - {term: Independent verification, definition: "Confirming a request through a separately obtained, trusted contact channel."}
+        see_also: [/cyber-defense, /academy]
+      - slug: institutional-defenses
+        title: How institutions prevent and detect fraud
+        body:
+          - "Institutions layer defenses. Strong customer authentication, including multi-factor and risk-based authentication, makes account takeover harder. NIST's Digital Identity Guidelines describe levels of assurance for identity proofing and authentication."
+          - "Fraud monitoring systems analyze transactions and behavior to flag unusual activity, such as a new payee followed by a large transfer, logins from unfamiliar devices or rapid changes to contact details. Flagged activity can trigger step-up verification, holds or a call to the customer."
+          - "Payment verification procedures, such as callbacks before changing payee details, confirmation of payee name checks and warnings before high-risk payments, give customers and staff a moment to catch scams. Card security standards from the PCI Security Standards Council and EMVCo help protect card data and transactions."
+          - "Reporting matters. Victims should contact their financial institution immediately and report to the FTC at ReportFraud.ftc.gov or to the FBI's Internet Crime Complaint Center. Aggregated reports help agencies identify trends and warn the public."
+        key_terms:
+          - {term: Risk-based authentication, definition: "Adjusting the strength of authentication to the risk of a login or transaction."}
+          - {term: Step-up verification, definition: "An additional check requested when activity appears higher risk."}
+          - {term: Fraud monitoring, definition: "Automated and human review of activity to detect possible fraud."}
+        see_also: [/cyber-defense, /technology, /regulations]
+    quiz:
+      - q: In authorized fraud, who initiates the payment?
+        options: ["The criminal using stolen credentials", "The bank automatically", "The victim, after being deceived", "A regulator"]
+        answer: 2
+        explain: Authorized fraud tricks the victim into sending the payment themselves.
+      - q: What is the safest response to a call claiming to be your bank's fraud department asking for a code?
+        options: ["Hang up and call the number on your card", "Read the code aloud quickly", "Text the code instead", "Give half the code"]
+        answer: 0
+        explain: Independent verification through a trusted number defeats impersonation scams.
+      - q: Why did card fraud shift toward card-not-present transactions?
+        options: ["Online shopping was banned", "Cards stopped having numbers", "Banks stopped issuing cards", "Chip cards made counterfeit point-of-sale fraud harder"]
+        answer: 3
+        explain: EMV chips reduced counterfeit fraud in stores, displacing fraud online.
+      - q: What is synthetic identity fraud?
+        options: ["Using a real person's stolen card", "Creating a new identity from real and fabricated information", "A type of insurance", "A bank merger"]
+        answer: 1
+        explain: Synthetic identities blend real and fake data to open accounts and build credit.
+      - q: Which request is a common warning sign of a scam?
+        options: ["Receiving a monthly statement", "Seeing a fee disclosure", "A branch's posted hours", "Paying with gift cards or cryptocurrency urgently"]
+        answer: 3
+        explain: Demands for unusual, hard-to-reverse payment methods under pressure are red flags.
+      - q: Where can U.S. consumers report fraud to the FTC?
+        options: ["The stock exchange", "Their insurance agent only", "ReportFraud.ftc.gov", "The Census Bureau"]
+        answer: 2
+        explain: The FTC collects fraud reports at ReportFraud.ftc.gov.
+
+  # ------------------------------------------------------------------ REGULATION AND RESPONSE
+  - slug: aml-fundamentals
+    name: Anti-money laundering fundamentals
+    category: Intermediate
+    level: intermediate
+    summary: Why money laundering and terrorist financing harm society, how the Bank Secrecy Act framework works, and how institutions identify customers, monitor activity and report suspicious transactions.
+    details:
+      objectives:
+        - Explain the three conceptual stages of money laundering and why they matter to defenders
+        - Describe the Bank Secrecy Act, the USA PATRIOT Act and the role of FinCEN
+        - Describe the pillars of an AML program, including customer identification, due diligence, monitoring and reporting
+        - Explain currency transaction reports, suspicious activity reports and sanctions screening at a high level
+      further_reading:
+        - "FFIEC Bank Secrecy Act/Anti-Money Laundering InfoBase and Examination Manual"
+        - "FinCEN: Bank Secrecy Act overview"
+        - "FATF Recommendations: International Standards on Combating Money Laundering and the Financing of Terrorism and Proliferation"
+        - "U.S. Department of the Treasury: National Money Laundering Risk Assessment"
+    sources: [fincen, ffiec, ecfr, congress-gov, treasury-ofac, fatf]
+    related:
+      - "REGULATED_BY regulation:bank-secrecy-act"
+      - "REGULATED_BY regulation:usa-patriot-act"
+      - "technology:aml-transaction-monitoring"
+      - "technology:identity-and-access-management"
+      - "dependency:identity-verification"
+      - "institution:money-services-business"
+      - "institution:community-bank"
+      - "control:regulatory-compliance-management"
+      - "control:fraud-monitoring"
+      - "org:fincen"
+      - "org:us-treasury"
+      - "org:ffiec"
+    last_verified: 2026-12-20
+    modules:
+      - slug: why-aml-matters
+        title: Why anti-money laundering matters
+        body:
+          - "Money laundering is the process of making proceeds of crime appear legitimate. It allows drug traffickers, fraudsters, corrupt officials and other criminals to enjoy and reinvest their profits. Terrorist financing is related but can involve funds from legitimate sources used for violent purposes."
+          - "Analysts often describe laundering in three conceptual stages. Placement introduces illicit funds into the financial system; layering moves them through transactions that obscure their origin; integration returns them to the economy in apparently legitimate form. Defenders use this model to think about where detection is most effective."
+          - "Financial institutions are on the front line because criminals need access to accounts, payments and investments. When institutions know their customers and report suspicious activity, they produce information that law enforcement uses to investigate crime and protect victims."
+          - "AML programs also protect institutions. Weak controls can lead to large penalties, reputational damage and the loss of relationships with other banks, including correspondent banking access needed for international payments."
+        key_terms:
+          - {term: Money laundering, definition: "Disguising the criminal origin of funds so they appear legitimate."}
+          - {term: Terrorist financing, definition: "Providing or collecting funds to support terrorist acts or organizations."}
+          - {term: Correspondent banking, definition: "An arrangement in which one bank provides services, such as payments, to another bank, often across borders."}
+        see_also: [/regulations, /institutions]
+      - slug: bsa-framework
+        title: The Bank Secrecy Act framework
+        body:
+          - "The Bank Secrecy Act of 1970 is the foundation of U.S. anti-money laundering law. It requires financial institutions to keep certain records and file reports that are useful in criminal, tax and regulatory investigations. The Financial Crimes Enforcement Network (FinCEN), a bureau of the Treasury, administers it."
+          - "Two reports are central. Currency transaction reports are filed for cash transactions over $10,000. Suspicious activity reports are filed when an institution knows, suspects or has reason to suspect that a transaction involves illicit funds, is designed to evade reporting requirements or has no apparent lawful purpose. Deliberately splitting cash transactions to avoid reporting, called structuring, is itself a crime."
+          - "The USA PATRIOT Act of 2001 strengthened the framework, including requirements for customer identification programs and enhanced due diligence for certain foreign accounts. The Anti-Money Laundering Act of 2020 further modernized the system."
+          - "Separately, the Treasury's Office of Foreign Assets Control administers economic sanctions. Institutions screen customers and transactions against sanctions lists and block or reject prohibited transactions."
+        key_terms:
+          - {term: Bank Secrecy Act (BSA), definition: "The 1970 U.S. law that requires recordkeeping and reporting to help detect and prevent money laundering."}
+          - {term: Suspicious activity report (SAR), definition: "A confidential report to FinCEN about transactions an institution suspects may involve illicit activity."}
+          - {term: Structuring, definition: "Breaking up cash transactions to evade reporting requirements, which is illegal."}
+        see_also: [/regulations, /organizations]
+      - slug: aml-program
+        title: Building an AML program
+        body:
+          - "Banks' AML programs are traditionally described by pillars: a system of internal controls, independent testing, a designated BSA compliance officer, ongoing training and risk-based customer due diligence. Examiners use the FFIEC BSA/AML Examination Manual to assess them."
+          - "Customer due diligence starts with verifying identity and understanding the nature and purpose of the customer relationship, including the beneficial owners of legal-entity customers. Higher-risk relationships receive enhanced due diligence."
+          - "Transaction monitoring systems look for patterns that may indicate laundering or fraud, such as activity inconsistent with a customer's profile. Alerts are reviewed by trained analysts, who decide whether to escalate and file a report. Tuning these systems to reduce false positives without missing real risk is an ongoing challenge."
+          - "Institutions are increasingly exploring machine learning to improve detection, with attention to explainability, data quality and fairness. Information-sharing provisions allow certain institutions to share information with each other and with government to identify illicit networks."
+        key_terms:
+          - {term: Customer due diligence (CDD), definition: "Identifying and verifying customers and understanding their expected activity and beneficial owners."}
+          - {term: Beneficial owner, definition: "An individual who ultimately owns or controls a legal-entity customer."}
+          - {term: Transaction monitoring, definition: "Ongoing review of account activity to detect patterns that may indicate illicit activity."}
+        see_also: [/technology, /emerging-tech, /regulations]
+    quiz:
+      - q: Which stage of money laundering obscures the origin of funds through many transactions?
+        options: ["Layering", "Placement", "Integration", "Settlement"]
+        answer: 0
+        explain: Layering moves funds through transactions designed to obscure their origin.
+      - q: Which agency administers the Bank Secrecy Act?
+        options: ["FINRA", "FinCEN", "The NAIC", "The CFTC"]
+        answer: 1
+        explain: The Financial Crimes Enforcement Network, a Treasury bureau, administers the BSA.
+      - q: Currency transaction reports are filed for cash transactions over what amount?
+        options: ["$1,000", "$3,000", "$10,000", "$50,000"]
+        answer: 2
+        explain: CTRs are required for cash transactions over $10,000.
+      - q: What is structuring?
+        options: ["A legal tax strategy", "Designing a building", "Rebalancing a portfolio", "Splitting cash transactions to evade reporting, which is illegal"]
+        answer: 3
+        explain: Structuring to evade reporting requirements is a crime in itself.
+      - q: Which office administers U.S. economic sanctions?
+        options: ["The Office of Financial Research", "The Office of Foreign Assets Control", "The Federal Insurance Office", "The Census Bureau"]
+        answer: 1
+        explain: OFAC, part of the Treasury, administers sanctions programs.
+      - q: What does customer due diligence include for legal-entity customers?
+        options: ["Identifying beneficial owners", "Setting their stock price", "Choosing their auditors", "Approving their marketing"]
+        answer: 0
+        explain: CDD includes identifying the individuals who ultimately own or control the entity.
+
+  - slug: financial-regulatory-landscape
+    name: The financial regulatory landscape
+    category: Intermediate
+    level: intermediate
+    summary: Who regulates what in U.S. finance, the major laws that shape the sector, and the growing body of cybersecurity, incident reporting and data rules financial firms must follow.
+    details:
+      objectives:
+        - Map the main federal and state regulators to the institutions they supervise
+        - Summarize the purpose of major laws such as GLBA, the BSA, Sarbanes-Oxley and Dodd-Frank
+        - Compare cyber incident notification requirements across regulators
+        - Explain how international standards and foreign rules such as DORA affect U.S. firms
+      further_reading:
+        - "Computer-Security Incident Notification Requirements for Banking Organizations and Their Bank Service Providers (final rule, 2021)"
+        - "SEC: Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure (final rule, 2023)"
+        - "23 NYCRR Part 500: Cybersecurity Requirements for Financial Services Companies"
+        - "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)"
+    sources: [federal-register, ecfr, congress-gov, sec, nydfs, cisa-circia, eur-lex, frb-supervision, occ, fdic-bankfind]
+    related:
+      - "regulation:glba"
+      - "regulation:dodd-frank-act"
+      - "regulation:sarbanes-oxley-act"
+      - "regulation:regulation-sci"
+      - "regulation:sec-cybersecurity-disclosure-rule"
+      - "regulation:regulation-s-p"
+      - "regulation:nydfs-part-500"
+      - "regulation:computer-security-incident-notification-rule"
+      - "regulation:circia"
+      - "regulation:eu-dora"
+      - "regulation:genius-act"
+      - "regulation:cfpb-section-1033-rule"
+      - "control:regulatory-incident-notification"
+      - "control:regulatory-compliance-management"
+      - "org:federal-reserve-board"
+      - "org:fdic"
+      - "org:occ"
+      - "org:sec"
+      - "org:cftc"
+      - "org:cfpb"
+      - "org:csbs"
+    last_verified: 2026-12-20
+    modules:
+      - slug: who-regulates-what
+        title: Who regulates what
+        body:
+          - "U.S. financial regulation is divided among many agencies, reflecting history and the dual banking system in which banks may hold national or state charters. National banks are supervised by the OCC. State member banks are supervised by the Federal Reserve together with state regulators, and state nonmember banks by the FDIC with state regulators. The Federal Reserve also supervises bank holding companies."
+          - "Credit unions are supervised by the NCUA and state agencies. Securities markets, broker-dealers, investment advisers and funds fall under the SEC, with FINRA overseeing broker-dealers. Futures and swaps fall under the CFTC. Insurance is regulated by the states, coordinated through the NAIC."
+          - "The Consumer Financial Protection Bureau, created by the Dodd-Frank Act, enforces federal consumer financial laws and supervises large banks and certain nonbanks. The FTC protects consumers and enforces the Safeguards Rule for many nonbank financial companies. FinCEN administers anti-money laundering rules."
+          - "Coordinating bodies help knit this together. The FFIEC promotes uniform examination standards among the banking agencies, and FSOC monitors risks to the system as a whole. State regulators coordinate through the Conference of State Bank Supervisors."
+        key_terms:
+          - {term: Dual banking system, definition: "The U.S. arrangement in which banks can be chartered by either the federal government or a state."}
+          - {term: Prudential regulation, definition: "Rules aimed at the safety and soundness of financial institutions."}
+          - {term: Conduct regulation, definition: "Rules governing how institutions treat customers and behave in markets."}
+        see_also: [/organizations, /regulations, /institutions]
+      - slug: landmark-laws
+        title: Landmark laws
+        body:
+          - "The Bank Secrecy Act of 1970 created the anti-money laundering reporting framework. The Gramm-Leach-Bliley Act of 1999 allowed broader affiliations among banks, securities firms and insurers and established privacy and safeguarding requirements for customer information."
+          - "The Sarbanes-Oxley Act of 2002, passed after major accounting scandals, strengthened corporate governance and internal controls over financial reporting at public companies - controls that depend heavily on reliable information systems."
+          - "The Dodd-Frank Wall Street Reform and Consumer Protection Act of 2010 responded to the 2008 crisis. It created FSOC, the Office of Financial Research and the CFPB, introduced swaps regulation and central clearing, gave authorities new resolution tools and provided for supervision of systemically important financial market utilities."
+          - "Newer laws continue to reshape the sector. In 2025, Congress enacted the GENIUS Act, establishing a federal framework for payment stablecoins. Rules implementing data-access rights under Section 1033 of the Dodd-Frank Act have been the subject of rulemaking and litigation; the Atlas regulations page tracks their current status."
+        key_terms:
+          - {term: Gramm-Leach-Bliley Act (GLBA), definition: "The 1999 law that modernized financial affiliations and set privacy and safeguarding duties for customer information."}
+          - {term: Dodd-Frank Act, definition: "The 2010 law that reformed financial regulation after the 2008 crisis."}
+          - {term: Internal control over financial reporting, definition: "Processes that provide reasonable assurance about the reliability of financial statements."}
+        see_also: [/regulations, /stability]
+      - slug: cyber-and-notification-rules
+        title: Cybersecurity and incident notification rules
+        body:
+          - "Incident notification requirements vary by regulator. Under the federal banking agencies' Computer-Security Incident Notification Rule, banking organizations must notify their primary federal regulator as soon as possible and no later than 36 hours after determining that a qualifying incident has occurred. Bank service providers must notify affected bank customers of certain incidents."
+          - "Public companies must disclose material cybersecurity incidents on Form 8-K, generally within four business days after determining materiality, under the SEC's 2023 rule, and describe their cyber risk management and governance annually. The SEC's Regulation SCI sets resilience and notification requirements for key market systems, and 2024 amendments to Regulation S-P added incident response and customer notification requirements for covered firms."
+          - "New York's 23 NYCRR Part 500 requires covered entities to maintain cybersecurity programs and notify the Department of Financial Services of certain incidents within 72 hours. At the federal level, the Cyber Incident Reporting for Critical Infrastructure Act of 2022 directs CISA to establish cross-sector reporting requirements through rulemaking."
+          - "Outside the United States, the EU's Digital Operational Resilience Act applies to many financial entities and their critical technology providers. Firms that operate internationally must reconcile these regimes, which is why regulatory mapping to frameworks such as NIST CSF is common practice."
+        key_terms:
+          - {term: Notification incident, definition: "Under the banking agencies' rule, a computer-security incident that has materially disrupted or degraded, or is reasonably likely to, a banking organization's operations or services."}
+          - {term: Materiality, definition: "Whether information would be important to a reasonable investor's decisions."}
+          - {term: Regulation SCI, definition: "SEC rules requiring key market entities to maintain resilient systems and report certain system events."}
+        see_also: [/regulations, /cyber-defense, /business-continuity]
+    quiz:
+      - q: Which agency supervises national banks?
+        options: ["The SEC", "The NCUA", "The OCC", "The CFTC"]
+        answer: 2
+        explain: The Office of the Comptroller of the Currency charters and supervises national banks.
+      - q: Within how many hours must banking organizations notify their primary federal regulator of a qualifying computer-security incident?
+        options: ["36", "12", "24", "96"]
+        answer: 0
+        explain: The rule requires notice as soon as possible and no later than 36 hours after determination.
+      - q: Which law created the CFPB?
+        options: ["Sarbanes-Oxley", "GLBA", "The Bank Secrecy Act", "Dodd-Frank"]
+        answer: 3
+        explain: The Dodd-Frank Act of 2010 created the Consumer Financial Protection Bureau.
+      - q: Under the SEC's 2023 rule, material cyber incidents are generally disclosed on which form?
+        options: ["Form 10-K only", "Form 8-K", "Form W-2", "Form 1040"]
+        answer: 1
+        explain: Material incidents are disclosed on Form 8-K, generally within four business days of the materiality determination.
+      - q: What does the GENIUS Act address?
+        options: ["Deposit insurance limits", "Insurance guaranty funds", "Check imaging", "A federal framework for payment stablecoins"]
+        answer: 3
+        explain: Enacted in 2025, the GENIUS Act established a federal framework for payment stablecoins.
+      - q: Which New York regulation sets cybersecurity requirements for covered financial services companies?
+        options: ["Regulation E", "Regulation SCI", "23 NYCRR Part 500", "Basel III"]
+        answer: 2
+        explain: The NYDFS cybersecurity regulation is 23 NYCRR Part 500.
+
+  - slug: incident-response-in-finance
+    name: Incident response in financial services
+    category: Advanced
+    level: advanced
+    summary: How financial institutions prepare for, manage and learn from cyber and operational incidents - from detection and containment to regulatory notification, crisis communication and recovery of trustworthy data.
+    details:
+      objectives:
+        - Describe the incident response lifecycle as presented in NIST SP 800-61 and CSF 2.0
+        - Design roles, escalation paths and decision rights for a fictional institution's response team
+        - Identify regulatory, law enforcement, customer and counterparty notifications that may be required
+        - Plan recovery that restores accurate data and services, and run post-incident reviews and tabletop exercises
+      further_reading:
+        - "NIST SP 800-61: Incident Response Recommendations and Considerations for Cybersecurity Risk Management"
+        - "CISA #StopRansomware Guide"
+        - "OFAC: Updated Advisory on Potential Sanctions Risks for Facilitating Ransomware Payments (2021)"
+        - "FFIEC IT Examination Handbook: Business Continuity Management booklet"
+    sources: [nist-sp-800-61, nist-csf-2, cisa-stopransomware, treasury-ofac, ffiec-it-handbook, sheltered-harbor, fs-isac]
+    related:
+      - "control:incident-response-plan"
+      - "control:regulatory-incident-notification"
+      - "control:crisis-communications"
+      - "control:forensic-readiness"
+      - "control:tabletop-exercises"
+      - "control:post-incident-review"
+      - "control:data-vaulting-restoration"
+      - "control:log-management"
+      - "threat:ransomware"
+      - "threat:destructive-attacks"
+      - "guidance:crisis-communication-planning"
+      - "guidance:cyber-recovery-data-vaulting"
+      - "regulation:computer-security-incident-notification-rule"
+      - "regulation:sec-cybersecurity-disclosure-rule"
+      - "regulation:nydfs-part-500"
+      - "incident:icbc-fs-ransomware-2023"
+      - "org:cisa"
+      - "org:sheltered-harbor"
+    last_verified: 2026-12-20
+    modules:
+      - slug: preparing-to-respond
+        title: Preparing to respond
+        body:
+          - "Effective response begins long before an incident. An incident response plan defines what counts as an incident, how severity is assessed, who leads, who must be informed and which decisions require senior approval. Plans should cover cyber events and operational failures, because the first hours often look similar."
+          - "NIST SP 800-61, revised in 2025 to align with CSF 2.0, frames incident response as part of overall cybersecurity risk management. Preparation draws on Govern, Identify and Protect outcomes - clear roles, asset inventories, logging and tested backups - so that the Detect, Respond and Recover activities can work when needed."
+          - "Forensic readiness means collecting and retaining the logs and evidence needed to understand what happened, protected from tampering. Relationships matter too: institutions should know in advance how to reach their regulators, law enforcement contacts, FS-ISAC, critical vendors, insurers and outside incident response firms."
+          - "Tabletop exercises test plans by walking leaders through realistic scenarios, such as ransomware affecting a core processor or a data integrity problem in a payment system. Exercises regularly reveal unclear decision rights, missing contact details and untested assumptions."
+        key_terms:
+          - {term: Incident response plan, definition: "A documented approach for detecting, managing and recovering from incidents, including roles and escalation."}
+          - {term: Forensic readiness, definition: "The ability to collect and preserve reliable evidence about incidents."}
+          - {term: Decision rights, definition: "Pre-agreed authority over key decisions, such as taking systems offline or notifying customers."}
+        see_also: [/cyber-defense, /business-continuity, /assessment]
+      - slug: managing-the-incident
+        title: Managing the incident
+        body:
+          - "Once an incident is detected, responders analyze its scope and severity, contain it to limit damage, eradicate the cause and recover affected systems. In finance, containment decisions often involve trade-offs: disconnecting a system may stop an intrusion but also halt payments or trading, so the plan should define who can make that call and how counterparties are informed."
+          - "Notifications run on parallel clocks. Banking organizations must notify their primary federal regulator within 36 hours of determining a qualifying incident; public companies assess materiality for SEC disclosure; New York-regulated entities have a 72-hour notice requirement; and privacy laws may require customer notice. A notification tracker owned by legal and compliance teams helps avoid missed deadlines."
+          - "Crisis communication keeps customers, employees, counterparties and the public informed with accurate, timely messages. Consistent information builds trust, while speculation or silence can fuel rumors - and in finance, rumors can drive withdrawals or market reactions."
+          - "In ransomware cases, institutions face difficult questions about extortion demands. Government agencies discourage paying, and OFAC has warned that facilitating payments to sanctioned parties can violate sanctions law. Early engagement with law enforcement and legal counsel is strongly encouraged."
+        key_terms:
+          - {term: Containment, definition: "Actions taken to limit the spread and impact of an incident."}
+          - {term: Notification tracker, definition: "A working record of every legal, regulatory and contractual notice an incident may require and its deadline."}
+          - {term: Crisis communications, definition: "Coordinated messaging to stakeholders during a significant incident."}
+        see_also: [/regulations, /incidents, /cyber]
+      - slug: recovery-and-learning
+        title: Recovery and learning
+        body:
+          - "Recovery in finance is not just restarting systems; it is restoring confidence that balances, positions and transactions are correct. That requires known-good backups, reconciliation with counterparties and market utilities, and validation before services resume."
+          - "Industry initiatives such as Sheltered Harbor set standards for protecting critical account data in secure, immutable vaults and for restoring customers' access to balances if an institution's own systems are unavailable. Such capabilities are designed for severe scenarios where ordinary recovery is not possible."
+          - "Post-incident reviews identify what worked, what did not and what must change, without assigning blame to individuals for systemic weaknesses. Findings feed into updated controls, plans, training and future exercises."
+          - "Sharing lessons with peers multiplies their value. Through FS-ISAC and partnerships with Treasury and CISA, institutions can share indicators and insights that help others defend against the same threats - one reason documented incidents in the Atlas emphasize defensive lessons."
+        key_terms:
+          - {term: Reconciliation, definition: "Comparing records with counterparties or other sources to confirm they agree."}
+          - {term: Data vaulting, definition: "Storing protected, immutable copies of critical data for use in severe recovery scenarios."}
+          - {term: Blameless review, definition: "A post-incident review that focuses on systemic causes rather than individual fault."}
+        see_also: [/resilience, /incidents, /safeguards]
+    quiz:
+      - q: Why can containment decisions be difficult at financial institutions?
+        options: ["Disconnecting systems may also halt payments or trading", "Containment is never required", "Regulators make all technical decisions", "Systems cannot be disconnected"]
+        answer: 0
+        explain: Stopping an intrusion may interrupt critical services, so decision rights must be clear.
+      - q: What is forensic readiness?
+        options: ["Hiring a detective after an incident", "Collecting and preserving reliable evidence in advance", "Deleting logs to save space", "Buying new hardware"]
+        answer: 1
+        explain: Forensic readiness ensures logs and evidence exist and are protected when needed.
+      - q: What has OFAC warned about regarding ransomware payments?
+        options: ["They are tax deductible", "They are required by law", "Facilitating payments to sanctioned parties can violate sanctions law", "They must be made in cash"]
+        answer: 2
+        explain: OFAC advisories warn of sanctions risks in facilitating ransomware payments.
+      - q: What makes recovery in finance different from simply restarting systems?
+        options: ["It requires new branding", "It must happen at night", "It only involves printers", "It requires confidence that balances and transactions are correct"]
+        answer: 3
+        explain: Data integrity and reconciliation are essential before resuming services.
+      - q: Which document from NIST focuses on incident response?
+        options: ["SP 800-63", "SP 800-61", "FIPS 140", "SP 800-207"]
+        answer: 1
+        explain: SP 800-61 provides incident response recommendations, revised in 2025 to align with CSF 2.0.
+      - q: What is the purpose of a blameless post-incident review?
+        options: ["To identify systemic causes and improvements", "To assign punishment", "To avoid documentation", "To delay notifications"]
+        answer: 0
+        explain: Blameless reviews encourage candor and focus on fixing systemic weaknesses.
+
+  # ------------------------------------------------------------------ DATA, TECHNOLOGY AND THE LAB
+  - slug: reading-financial-statistics
+    name: Reading financial statistics
+    category: Beginner
+    level: beginner
+    summary: How to read and interpret official statistics about banks, payments, markets and financial-sector jobs - where the data comes from, what the numbers measure and the common mistakes to avoid.
+    details:
+      objectives:
+        - Identify the main official sources of financial-sector statistics and what each measures
+        - Distinguish stocks from flows, nominal from inflation-adjusted values and seasonally adjusted from unadjusted series
+        - Explain why reporting periods, definitions and revisions matter when comparing numbers
+        - Read the Atlas statistics pages critically, checking source, period and units
+      further_reading:
+        - "FDIC Quarterly Banking Profile"
+        - "Federal Reserve Board: Financial Accounts of the United States (Z.1)"
+        - "Federal Reserve Payments Study"
+        - "BLS Current Employment Statistics: Technical notes"
+    sources: [fdic-qbp, fdic-sdi, frb-z1, frb-payments-study, fred, bls-ces, census-cbp, census-naics, treasury-fiscal-data, ncua]
+    related:
+      - "industry:52"
+      - "industry:522"
+      - "industry:523"
+      - "industry:524"
+      - "segment:depository-institutions"
+      - "segment:payment-systems"
+      - "org:fdic"
+      - "org:federal-reserve-board"
+      - "org:ofr"
+      - "source:fdic-qbp"
+      - "source:frb-z1"
+      - "source:bls-ces"
+    last_verified: 2026-12-20
+    modules:
+      - slug: where-the-numbers-come-from
+        title: Where the numbers come from
+        body:
+          - "Official financial statistics come from regulatory reports, surveys and administrative data. Banks file quarterly Call Reports, which the FDIC aggregates in its Quarterly Banking Profile and makes searchable through its Statistics on Depository Institutions and BankFind tools. Credit unions file similar reports with the NCUA."
+          - "The Federal Reserve's Financial Accounts of the United States, known as the Z.1 release, show the assets and liabilities of households, businesses, governments and financial sectors each quarter. The Federal Reserve Payments Study measures how Americans pay, based on surveys of institutions and networks conducted every three years, with supplementary updates in between."
+          - "For the industry itself, the Bureau of Labor Statistics' Current Employment Statistics program reports monthly employment in finance and insurance, and the Census Bureau's County Business Patterns reports establishments and employment by industry and geography. Both use the North American Industry Classification System, in which finance and insurance is sector 52."
+          - "FRED, maintained by the Federal Reserve Bank of St. Louis, gathers many of these series in one place with consistent charts and downloads. The Atlas cites the original publisher for every statistic and shows its reporting period."
+        key_terms:
+          - {term: Call Report, definition: "The quarterly financial report that U.S. banks file with their regulators."}
+          - {term: Z.1 Financial Accounts, definition: "The Federal Reserve's quarterly statistical release on financial assets and liabilities across the economy."}
+          - {term: NAICS 52, definition: "The North American Industry Classification System sector for finance and insurance."}
+        see_also: [/statistics, /data, /industries]
+      - slug: interpreting-correctly
+        title: Interpreting numbers correctly
+        body:
+          - "A stock is a level measured at a point in time, such as total deposits at the end of a quarter. A flow is an amount over a period, such as net income for the quarter or payments made in a year. Mixing them - for example, comparing a year's payment volume with a quarter-end balance - produces misleading conclusions."
+          - "Nominal values are in current dollars; real values are adjusted for inflation. Over long periods, inflation can make nominal growth look larger than real growth. Many monthly series are also seasonally adjusted to remove regular calendar patterns; comparing an adjusted figure with an unadjusted one can create false trends."
+          - "Definitions matter. Counts of banks may refer to FDIC-insured institutions, to charters or to holding companies. Employment in NAICS 52 includes insurance carriers and securities firms, not only banks. Always read the definition before comparing numbers from two sources."
+          - "Data are revised. Preliminary estimates are updated as more reports arrive, and benchmark revisions can change past values. A good habit is to record the release date of any figure you use, which is why the Atlas shows when each statistic was last verified."
+        key_terms:
+          - {term: Stock versus flow, definition: "A stock is a level at a point in time; a flow is an amount over a period."}
+          - {term: Seasonal adjustment, definition: "A statistical method that removes regular calendar patterns from a time series."}
+          - {term: Revision, definition: "An update to previously published data as more complete information becomes available."}
+        see_also: [/statistics, /economy, /data]
+      - slug: avoiding-common-mistakes
+        title: Avoiding common mistakes
+        body:
+          - "Check the source. Is it an official statistical agency or regulator, an industry association or a commercial vendor? Each can be useful, but their methods and purposes differ. The Atlas uses official and well-documented public sources and labels each one."
+          - "Check the period and units. A figure may be in thousands or millions, annual or quarterly, a count or a dollar value. A chart that looks dramatic can reflect a change in scale or a short time window."
+          - "Beware of causal claims from correlation. Two series moving together - for example, digital payment use and bank branch counts - do not prove that one caused the other. Context from official reports and research helps explain what drives a trend."
+          - "Finally, remember that national totals hide variation. The financial sector includes institutions of very different sizes and business models, and averages can be dominated by the largest firms. Distribution and context matter as much as the headline number."
+        key_terms:
+          - {term: Units, definition: "The measure in which a figure is reported, such as dollars, thousands of dollars or number of transactions."}
+          - {term: Correlation, definition: "A statistical association between two variables, which does not by itself establish cause."}
+          - {term: Aggregate, definition: "A total or average across many units that can conceal differences among them."}
+        see_also: [/statistics, /reports, /research]
+    quiz:
+      - q: Which report do U.S. banks file quarterly with their regulators?
+        options: ["The 1040", "The Census long form", "The Call Report", "The Beige Book"]
+        answer: 2
+        explain: Call Reports are the quarterly financial reports underlying FDIC statistics.
+      - q: Total deposits at quarter-end is an example of what?
+        options: ["A stock", "A flow", "A forecast", "A ratio"]
+        answer: 0
+        explain: It is a level measured at a point in time.
+      - q: What is NAICS sector 52?
+        options: ["Manufacturing", "Retail trade", "Utilities", "Finance and insurance"]
+        answer: 3
+        explain: NAICS 52 covers finance and insurance.
+      - q: Why should you avoid comparing seasonally adjusted and unadjusted figures?
+        options: ["They are always identical", "It can create false trends", "Adjusted data is illegal to publish", "Unadjusted data does not exist"]
+        answer: 1
+        explain: Calendar patterns in one series but not the other can look like real changes.
+      - q: Which Federal Reserve release shows financial assets and liabilities across sectors each quarter?
+        options: ["The Payments Study", "The H.8 only", "The Beige Book", "The Z.1 Financial Accounts"]
+        answer: 3
+        explain: The Z.1 Financial Accounts of the United States cover sector balance sheets.
+      - q: Why record the release date of a statistic you use?
+        options: ["Because statistics expire legally", "Because dates improve accuracy", "Because data can be revised later", "It is not necessary"]
+        answer: 2
+        explain: Revisions can change values, so knowing the vintage keeps comparisons honest.
+
+  - slug: emerging-technology-in-finance
+    name: Emerging technology in finance
+    category: Intermediate
+    level: intermediate
+    summary: How artificial intelligence, instant payments, tokenization, stablecoins, open banking and post-quantum cryptography are changing financial services, and the risk and resilience questions each raises.
+    details:
+      objectives:
+        - Describe how AI and machine learning are used in fraud detection, AML, underwriting and operations, and the governance they require
+        - Explain instant payments, open banking APIs and embedded finance and their security implications
+        - Distinguish tokenization, stablecoins and central bank digital currency research
+        - Explain why post-quantum cryptography migration is a long-term resilience project for the sector
+      further_reading:
+        - "U.S. Department of the Treasury: Managing Artificial Intelligence-Specific Cybersecurity Risks in the Financial Services Sector (2024)"
+        - "NIST AI Risk Management Framework (AI RMF 1.0)"
+        - "NIST FIPS 203, FIPS 204 and FIPS 205: Post-Quantum Cryptography Standards (2024)"
+        - "Federal Reserve Financial Services: FedNow Service overview"
+    sources: [nist-pqc, frb-fednow, treasury-ocip, cfpb, bis, fsb, nist-csf-2]
+    related:
+      - "technology:ai-machine-learning"
+      - "technology:generative-ai"
+      - "technology:instant-payments-fednow"
+      - "technology:tokenization-dlt"
+      - "technology:cbdc-research"
+      - "technology:post-quantum-cryptography"
+      - "technology:privacy-enhancing-technologies"
+      - "technology:embedded-finance"
+      - "technology:open-banking-apis"
+      - "instrument:stablecoin"
+      - "instrument:instant-payment"
+      - "class:digital-assets"
+      - "threat:synthetic-identity-deepfakes"
+      - "control:api-security"
+      - "control:key-management"
+      - "dependency:cryptographic-infrastructure"
+      - "regulation:genius-act"
+      - "regulation:cfpb-section-1033-rule"
+    last_verified: 2026-12-20
+    modules:
+      - slug: ai-in-finance
+        title: Artificial intelligence in finance
+        body:
+          - "Financial institutions have used statistical models for decades in credit scoring, fraud detection and trading. Machine learning extends these models to find patterns in large and complex data, and generative AI adds tools that can summarize documents, draft text and assist customer service and software development."
+          - "AI can strengthen defenses - for example, by spotting subtle fraud patterns or prioritizing security alerts - but it also creates new risks. Models can be biased, opaque or unstable when conditions change, and generative AI can produce confident but incorrect outputs. Criminals also use AI to produce convincing phishing messages and deepfaked voices or video."
+          - "Supervisors expect AI to be governed like other models: documented purpose, validated performance, monitoring for drift, explainability suited to the use and controls over data. Consumer protection laws, including fair lending and adverse action notice requirements, apply regardless of the technology used."
+          - "In 2024, Treasury published a report on managing AI-specific cybersecurity risks in the financial sector, and NIST's AI Risk Management Framework offers voluntary guidance. Both emphasize governance, data security and the need to understand third-party AI services."
+        key_terms:
+          - {term: Machine learning, definition: "Techniques that let computer systems learn patterns from data rather than following only explicit rules."}
+          - {term: Model risk, definition: "The potential for harm from decisions based on incorrect or misused models."}
+          - {term: Model drift, definition: "Degradation of a model's performance as real-world conditions change."}
+        see_also: [/emerging-tech, /technology, /cyber]
+      - slug: payments-and-digital-assets
+        title: Instant payments, open banking and digital assets
+        body:
+          - "Instant payment services such as FedNow and the RTP network make funds available within seconds at any hour. They improve convenience and cash flow, but continuous operation changes how institutions staff operations, manage liquidity and monitor fraud, since there is little time to stop a payment."
+          - "Open banking lets customers authorize third parties to access their financial data or initiate payments, increasingly through application programming interfaces (APIs) rather than credential sharing. Secure API design, strong consent and authentication and careful third-party oversight are central. Embedded finance places financial services inside non-financial apps, extending the chain of parties involved."
+          - "Tokenization represents assets such as deposits or securities as digital tokens on shared ledgers, which may enable faster settlement and programmability. Stablecoins are digital tokens designed to hold a stable value, usually relative to the dollar; the GENIUS Act of 2025 established a federal framework for payment stablecoins, including reserve and redemption requirements."
+          - "A central bank digital currency would be a digital liability of a central bank available to the public. Many central banks have researched the idea. In the United States, a January 2025 executive order directed federal agencies not to take steps toward establishing a CBDC, so in the Atlas CBDC appears as a research topic rather than a planned system."
+        key_terms:
+          - {term: Open banking, definition: "Customer-authorized sharing of financial data or payment initiation with third parties, typically through APIs."}
+          - {term: Tokenization, definition: "Representing an asset or right as a digital token on a ledger."}
+          - {term: Stablecoin, definition: "A digital token designed to maintain a stable value relative to a reference asset such as the U.S. dollar."}
+          - {term: CBDC, definition: "A central bank digital currency, a digital form of central bank money available to the public."}
+        see_also: [/instruments/stablecoin, /instruments/instant-payment, /emerging-tech, /regulations]
+      - slug: post-quantum-and-privacy
+        title: Post-quantum cryptography and privacy technologies
+        body:
+          - "Finance relies on public-key cryptography to secure online banking sessions, payment messages, card transactions and digital signatures. A sufficiently capable quantum computer could break widely used public-key algorithms. Although such machines do not yet exist at that scale, data captured today could be decrypted later, a concern often described as harvest now, decrypt later."
+          - "In 2024, NIST published its first post-quantum cryptography standards, FIPS 203, 204 and 205. Migrating to them is a multi-year project: institutions must inventory where cryptography is used, prioritize long-lived and high-value data, work with vendors and hardware security module providers, and design for crypto-agility so algorithms can be replaced more easily in the future."
+          - "Privacy-enhancing technologies, such as secure multiparty computation, homomorphic encryption and federated learning, allow institutions to analyze data or collaborate on fraud and AML detection while limiting exposure of the underlying personal information. They are promising but still maturing for large-scale use."
+          - "Across all emerging technologies, the resilience questions are similar: who depends on the technology, how it fails, how failures are detected and how quickly services can recover. The Atlas technology and emerging-tech pages connect each innovation to these questions."
+        key_terms:
+          - {term: Post-quantum cryptography, definition: "Cryptographic algorithms designed to resist attacks by both classical and quantum computers."}
+          - {term: Crypto-agility, definition: "The ability to replace cryptographic algorithms in systems without major redesign."}
+          - {term: Privacy-enhancing technology, definition: "A technique that enables data use or analysis while protecting the privacy of the underlying information."}
+        see_also: [/emerging-tech, /technology, /cyber-defense]
+    quiz:
+      - q: What is model drift?
+        options: ["A model's performance degrading as conditions change", "Moving a model to the cloud", "A model's file growing larger", "A legal requirement to retire models"]
+        answer: 0
+        explain: Drift occurs when real-world data shifts away from what the model was trained on.
+      - q: Why do instant payments change fraud monitoring?
+        options: ["Fraud becomes impossible", "There is little time to stop a payment once sent", "Payments can always be reversed", "They only run on weekdays"]
+        answer: 1
+        explain: Speed and finality require real-time detection and pre-payment checks.
+      - q: What did the GENIUS Act of 2025 establish?
+        options: ["A U.S. central bank digital currency", "A new stock exchange", "A federal framework for payment stablecoins", "Deposit insurance for crypto"]
+        answer: 2
+        explain: The GENIUS Act created a federal framework for payment stablecoins.
+      - q: In 2024, what did NIST publish?
+        options: ["A ban on encryption", "A new currency", "Bank capital rules", "Its first post-quantum cryptography standards"]
+        answer: 3
+        explain: NIST released FIPS 203, 204 and 205 in 2024.
+      - q: What is crypto-agility?
+        options: ["Trading cryptocurrency quickly", "The ability to replace cryptographic algorithms without major redesign", "A type of quantum computer", "A stablecoin feature"]
+        answer: 1
+        explain: Crypto-agility makes future algorithm changes easier and safer.
+      - q: What does harvest now, decrypt later describe?
+        options: ["Capturing encrypted data today to decrypt it once quantum computers are capable", "A farming loan program", "A backup schedule", "A customer rewards program"]
+        answer: 0
+        explain: Long-lived sensitive data is at risk if captured now and decrypted in the future.
+
+  - slug: simulation-lab-guide
+    name: Guide to the Simulation Laboratory
+    category: Intermediate
+    level: intermediate
+    summary: How to use the Atlas Simulation Laboratory's four fictional models - bank-run liquidity, interbank contagion, settlement liquidity and processor outage recovery - to explore how defensive choices change outcomes.
+    details:
+      objectives:
+        - Explain what each of the four simulation models represents and which modeling method it uses
+        - Distinguish Monte Carlo, network, system dynamics and discrete-event simulation approaches
+        - Adjust defensive levers and interpret results, including distributions and uncertainty
+        - State the limits of synthetic models and avoid treating outputs as predictions about real institutions
+      further_reading:
+        - "Federal Reserve Board: Financial Stability Report"
+        - "CPMI-IOSCO: Principles for Financial Market Infrastructures (2012)"
+        - "Basel Committee on Banking Supervision: Principles for Operational Resilience (2021)"
+        - "ISO 22301: Security and resilience - Business continuity management systems - Requirements"
+    sources: [applied-insight-synthetic, applied-insight-editorial, frb-financial-stability-report, cpmi-iosco-pfmi, bcbs, iso-22301]
+    related:
+      - "safeguard:liquidity-coverage-ratio"
+      - "safeguard:lender-of-last-resort"
+      - "safeguard:deposit-insurance"
+      - "safeguard:risk-based-capital"
+      - "safeguard:settlement-finality"
+      - "guidance:contingency-funding-plans"
+      - "guidance:payment-system-contingency"
+      - "guidance:impact-tolerances"
+      - "control:recovery-planning"
+      - "control:tabletop-exercises"
+      - "dependency:central-bank-liquidity"
+      - "dependency:core-processing-providers"
+      - "technology:rtgs-system"
+      - "segment:payment-systems"
+      - "segment:depository-institutions"
+      - "simulation:bank-run-liquidity"
+      - "simulation:interbank-contagion"
+      - "simulation:settlement-liquidity"
+      - "simulation:processor-outage-recovery"
+    last_verified: 2026-12-20
+    modules:
+      - slug: lab-principles
+        title: How the laboratory works
+        body:
+          - "The Simulation Laboratory is a teaching tool. Each of its four models uses fictional institutions and synthetic parameters created for the Atlas. None represents a real bank, processor or payment system, and outputs are not forecasts, ratings or advice. The goal is to build intuition about how financial and operational systems behave under stress."
+          - "Every model offers defensive levers - choices an institution or system operator could make to become more resilient, such as holding more liquid assets, adding capital, reserving liquidity or improving recovery procedures. You change the levers, run the model and compare outcomes with a baseline."
+          - "The models use four different methods on purpose. Monte Carlo simulation runs many randomized trials to show a range of possible outcomes. Network models show how effects travel through links between institutions. System dynamics models track stocks and flows over time with feedback. Discrete-event simulation follows individual events, such as tasks in a recovery process, through queues and resources."
+          - "Results should be read as distributions, not single numbers. A lever that improves the average outcome but leaves a long tail of severe results may not be enough. Paying attention to the worst plausible cases is the essence of resilience planning."
+        key_terms:
+          - {term: Synthetic data, definition: "Fictional data generated for modeling or teaching rather than collected from real entities."}
+          - {term: Defensive lever, definition: "A model input representing a resilience choice, such as a liquidity buffer or recovery capacity."}
+          - {term: Distribution, definition: "The range and frequency of possible outcomes produced by many simulation runs."}
+        see_also: [/simulation, /resilience, /academy]
+      - slug: liquidity-models
+        title: Bank-run liquidity and settlement liquidity
+        body:
+          - "The bank-run-liquidity model is a Monte Carlo simulation of a fictional bank facing deposit outflows. In each trial, withdrawals are drawn at random from assumptions about deposit stability - for example, insured retail deposits tend to be stickier than large uninsured balances. The model compares cumulative outflows with the bank's liquid assets over a stress period and reports how often liquidity runs short."
+          - "Its defensive levers include holding a larger buffer of high-quality liquid assets, diversifying the deposit base, pre-positioning collateral to borrow from the central bank and activating a contingency funding plan earlier. Try changing one lever at a time to see which reduces the share of trials with a shortfall most."
+          - "The settlement-liquidity model uses system dynamics to represent intraday liquidity in a fictional real-time gross settlement system. Participants hold balances and send payments throughout the day; if a participant waits for incoming funds before paying, payments queue and can create gridlock as others wait in turn."
+          - "Levers include starting the day with more liquidity, access to intraday credit against collateral, throughput guidelines that encourage earlier payments and liquidity-saving mechanisms that offset queued payments. Watching queue length and settlement delay over the simulated day shows how coordination and liquidity tools keep payments flowing."
+        key_terms:
+          - {term: Monte Carlo simulation, definition: "A method that runs many randomized trials to estimate the distribution of possible outcomes."}
+          - {term: High-quality liquid assets, definition: "Assets that can be quickly converted to cash with little loss of value, such as central bank reserves and Treasury securities."}
+          - {term: Gridlock, definition: "A situation in a payment system where participants wait for each other's payments so that few payments settle."}
+          - {term: Liquidity-saving mechanism, definition: "A feature that offsets queued payments between participants to reduce the liquidity needed to settle them."}
+        see_also: [/simulation, /stability, /financial-flows, /safeguards]
+      - slug: contagion-and-recovery-models
+        title: Interbank contagion and processor outage recovery
+        body:
+          - "The interbank-contagion model represents a fictional network of banks connected by lending exposures. When one bank is shocked and its losses exceed its capital, it defaults, and its creditors take losses on their exposures. If those losses exceed their own capital, the failure spreads. The model counts how many institutions fail and how far losses travel."
+          - "Levers include higher capital buffers, limits on large exposures to any single counterparty and central clearing that replaces many bilateral exposures with exposures to a well-resourced central counterparty. Comparing network diagrams before and after changing levers shows how structure, not only size, shapes contagion."
+          - "The processor-outage-recovery model is a discrete-event simulation of a fictional payment processor recovering from a major outage. Recovery tasks - detection, triage, restoring systems from backups, validating data and reconciling with clients - move through queues that depend on staff, tools and dependencies."
+          - "Its levers include tested and immutable backups, more trained recovery staff, pre-written runbooks, alternate processing arrangements and earlier client communication. The key output is how long the important service stays below its impact tolerance, linking the model directly to operational resilience concepts covered elsewhere in the academy."
+        key_terms:
+          - {term: Contagion, definition: "The spread of losses or failures from one institution to others through their connections."}
+          - {term: Large exposure limit, definition: "A cap on how much an institution can lose to a single counterparty."}
+          - {term: Discrete-event simulation, definition: "A method that models a system as a sequence of individual events moving through queues and resources over time."}
+          - {term: Runbook, definition: "A documented, step-by-step procedure for carrying out an operational task such as system recovery."}
+        see_also: [/simulation, /graph, /business-continuity, /resilience]
+    quiz:
+      - q: Which modeling method does the bank-run-liquidity model use?
+        options: ["Discrete-event simulation", "System dynamics", "Monte Carlo simulation", "Linear regression"]
+        answer: 2
+        explain: It runs many randomized trials of deposit outflows against liquid assets.
+      - q: What can cause gridlock in the settlement-liquidity model?
+        options: ["Participants waiting for incoming funds before paying", "Too many backups", "Higher capital", "Earlier payments"]
+        answer: 0
+        explain: When each participant waits for others, payments queue and few settle.
+      - q: In the interbank-contagion model, what causes failure to spread?
+        options: ["Customers changing passwords", "Market data delays", "Higher interest income", "Losses on exposures to a failed bank exceeding a creditor's capital"]
+        answer: 3
+        explain: A creditor fails when exposure losses exceed its capital, propagating the shock.
+      - q: Which is a defensive lever in the processor-outage-recovery model?
+        options: ["Deleting logs", "Tested immutable backups and pre-written runbooks", "Delaying client communication", "Reducing recovery staff"]
+        answer: 1
+        explain: Backups, runbooks and trained staff shorten recovery time.
+      - q: How should Simulation Laboratory outputs be used?
+        options: ["As forecasts for real banks", "As regulatory ratings", "As investment advice", "As educational insight from fictional models"]
+        answer: 3
+        explain: All models are synthetic and built for learning, not prediction about real institutions.
+      - q: Why look at the distribution of results rather than only the average?
+        options: ["Distributions are always smaller", "Averages are illegal", "Averages can hide a tail of severe outcomes", "The average is always the worst case"]
+        answer: 2
+        explain: Resilience planning focuses on the worst plausible cases, which averages can conceal.
