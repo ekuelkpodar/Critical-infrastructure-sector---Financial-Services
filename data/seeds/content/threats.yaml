@@ -1,0 +1,773 @@
+table: threat_categories
+sources:
+  - {slug: "cisa-kev", name: "Known Exploited Vulnerabilities Catalog", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "rfc-7489-dmarc", name: "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)", publisher: "RFC Editor (IETF)", url: "https://www.rfc-editor.org/rfc/rfc7489", license: "IETF Trust legal provisions", access_method: "manual"}
+  - {slug: "nist-sp-800-161", name: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "treasury-ai-cyber-report", name: "Managing Artificial Intelligence-Specific Cybersecurity Risks in the Financial Services Sector", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/news/press-releases/jy2212", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "emvco", name: "EMVCo specifications", publisher: "EMVCo", url: "https://www.emvco.com/", license: "EMVCo terms of use", access_method: "manual"}
+items:
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so that criminals can demand payment. Many groups also steal data first and threaten to publish it, which turns an outage into a data protection problem as well.
+    details:
+      business_consequences:
+        - Loss of systems that customers use to see balances, make payments or trade, and that staff use to process transactions
+        - Settlement and reconciliation delays that can spread to counterparties, clearing members and customers who depend on the affected firm
+        - Pressure on liquidity and funding if a firm cannot confirm positions or move money normally
+        - Exposure of customer financial information and the notification, remediation and legal costs that follow
+        - Supervisory scrutiny, reputational harm and loss of customer confidence
+      defensive_principles:
+        - Assume an intruder may reach core systems and design recovery so it does not depend on them
+        - Limit how far an intrusion can spread through segmentation and least privilege
+        - Keep critical data in copies an intruder cannot alter or delete, and prove they can be restored
+        - Agree in advance who can authorise isolating systems, invoking contingency arrangements and informing regulators and counterparties
+      prevention:
+        - Require phishing-resistant multifactor authentication for remote access, email and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems promptly
+        - Segment networks so that payment, trading and core banking environments are not reachable from general user networks
+        - Protect privileged credentials and remove standing administrative access where possible
+        - Assess the ransomware readiness of critical third parties as part of due diligence
+      detection:
+        - Centralise logs and alert on unusual authentication, privilege changes and administrative tool use
+        - Monitor for unexpected large-scale file changes, backup deletion attempts or unusual data transfers
+        - Use endpoint detection and response on servers and workstations, with clear escalation paths
+      incident_response:
+        - Activate the incident response plan and establish clear decision-making authority early
+        - Isolate affected systems while coordinating with payment, settlement and treasury teams on the consequences of each action
+        - Preserve evidence and engage legal, insurers and specialist responders as planned
+        - Meet supervisory notification duties, including the federal banking agencies' 36-hour notification rule where it applies, and report to law enforcement
+        - Keep counterparties, clearing organizations and service providers informed through pre-agreed channels
+      recovery:
+        - Restore from immutable or offline copies in a prioritised order based on the business impact analysis
+        - Rebuild or verify systems and reset exposed credentials before reconnecting
+        - Reconcile transactions and positions before resuming normal processing
+        - Review lessons learned and update plans, exercises and third-party arrangements
+      workforce_education:
+        - How to recognise and report suspicious messages and system behaviour quickly
+        - What to do, and not do, when a ransom note or widespread lockout appears
+        - Manual and contingency procedures for critical payment and customer processes
+      guidance:
+        - CISA StopRansomware Guide
+        - FFIEC IT Examination Handbook, Information Security and Business Continuity Management booklets
+        - NIST Cybersecurity Framework 2.0
+        - NIST SP 800-61 Rev. 3 incident response recommendations
+        - Sheltered Harbor data vaulting standard (industry initiative)
+    sources: [cisa-stopransomware, ffiec-it-handbook, nist-csf-2, nist-sp-800-61, sheltered-harbor, cisa-kev]
+    related:
+      - threat:phishing-social-engineering
+      - threat:destructive-attacks
+      - threat:third-party-compromise
+      - threat:data-breach
+      - "MITIGATED_BY control:immutable-backups"
+      - "MITIGATED_BY control:data-vaulting-restoration"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:endpoint-detection-response"
+      - "MITIGATED_BY control:patch-management"
+      - "MITIGATED_BY control:incident-response-plan"
+      - "ASSOCIATED_WITH incident:icbc-fs-ransomware-2023"
+      - "ASSOCIATED_WITH incident:ion-markets-ransomware-2023"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+      - "GUIDED_BY regulation:computer-security-incident-notification-rule"
+      - "GUIDED_BY regulation:nist-csf-2"
+      - guidance:cyber-recovery-data-vaulting
+      - institution:community-bank
+      - institution:broker-dealer
+    last_verified: 2026-12-20
+
+  - slug: business-email-compromise
+    name: Business email compromise
+    category: Fraud and social engineering
+    summary: Business email compromise is a scam in which criminals impersonate an executive, colleague, supplier or customer by email, often from a hijacked or look-alike account, to persuade someone to send money or sensitive information.
+    details:
+      business_consequences:
+        - Direct financial loss from payments sent to accounts controlled by criminals, which are often hard to recover once funds move on
+        - Losses for business customers whose own email or vendors were impersonated, and disputes over who bears the loss
+        - Exposure of sensitive customer or employee information sent in response to fraudulent requests
+        - Reputational harm and strained relationships with customers and suppliers
+      defensive_principles:
+        - Never treat an email alone as sufficient authority to move money or change payment details
+        - Verify requests through a separate, previously known channel
+        - Make it easy and expected for staff to pause and question urgent or unusual requests
+        - Reduce the opportunity to impersonate the organization's own domains
+      prevention:
+        - Require call-back verification using a known number for new payees and changes to payment instructions
+        - Apply dual authorisation for high-value or unusual payments
+        - Publish and enforce SPF, DKIM and DMARC for the organization's domains
+        - Protect email accounts with multifactor authentication and monitor for risky sign-ins
+        - Flag external email and look-alike domains for recipients
+      detection:
+        - Alert on new mailbox forwarding rules, unusual sign-in locations and changes to email account settings
+        - Use payment fraud monitoring to flag first-time beneficiaries and unusual amounts or destinations
+        - Encourage reports from staff and customers who receive suspicious requests
+      incident_response:
+        - Contact the receiving institution immediately to request a recall or freeze where possible
+        - Report to the FBI Internet Crime Complaint Center (IC3) promptly
+        - Secure the compromised email account, review mailbox rules and reset credentials
+        - Assess whether customer information was exposed and whether notification duties apply
+        - File suspicious activity reports where Bank Secrecy Act obligations apply
+      recovery:
+        - Work with customers and counterparties on loss recovery and dispute processes
+        - Strengthen verification procedures where the control gap occurred
+        - Share anonymised indicators with industry information-sharing groups
+      workforce_education:
+        - Recognising pressure tactics such as urgency, secrecy and authority
+        - Following verification procedures even when a request appears to come from a senior leader
+        - Advising business customers on protecting their own payment processes
+      guidance:
+        - FBI IC3 public service announcements on business email compromise
+        - FinCEN advisories on email-compromise fraud schemes
+        - CISA and NIST guidance on email authentication
+    sources: [fbi-ic3, fincen, rfc-7489-dmarc, nist-csf-2]
+    related:
+      - threat:phishing-social-engineering
+      - threat:authorized-push-payment-fraud
+      - threat:synthetic-identity-deepfakes
+      - "MITIGATED_BY control:payment-verification-procedures"
+      - "MITIGATED_BY control:email-authentication"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "GUIDED_BY regulation:bank-secrecy-act"
+      - technology:payment-hub
+      - instrument:wire-transfer
+      - instrument:ach-payment
+      - institution:community-bank
+      - institution:regional-bank
+    last_verified: 2026-12-20
+
+  - slug: ddos
+    name: Distributed denial of service
+    category: Extortion and disruption
+    summary: A distributed denial-of-service (DDoS) attack floods a website, application or network with traffic from many sources so that legitimate customers cannot reach it. It usually affects availability rather than data, but it can disrupt online banking, trading access and payment services.
+    details:
+      business_consequences:
+        - Customers unable to reach online and mobile banking, brokerage or payment services during the attack
+        - Increased call-center volume and customer frustration
+        - Possible effects on service providers and shared infrastructure that many institutions rely on
+        - Extortion demands from groups threatening further attacks
+        - Reputational harm, particularly if the attack coincides with other incidents
+      defensive_principles:
+        - Plan for availability attacks as a normal business risk for any internet-facing service
+        - Use layered protection from upstream providers through to applications
+        - Know in advance which services matter most and how customers can be served if they are degraded
+        - Treat a DDoS as a possible distraction and stay alert for other malicious activity during it
+      prevention:
+        - Contract for DDoS mitigation with internet service providers or specialist providers and test activation
+        - Design internet-facing services with spare capacity, distribution and rate limiting
+        - Reduce the attack surface by removing unnecessary internet-exposed services
+        - Coordinate with critical service providers on their own DDoS protections
+      detection:
+        - Monitor traffic baselines and alert on sudden changes in volume, source or request patterns
+        - Use application-layer monitoring to spot traffic that mimics legitimate users
+        - Receive threat intelligence on active campaigns through FS-ISAC and government partners
+      incident_response:
+        - Activate mitigation services and the DDoS playbook
+        - Communicate with customers about alternative channels and expected restoration
+        - Watch closely for concurrent intrusion or fraud activity
+        - Notify regulators and report to CISA or the FBI where required or helpful
+      recovery:
+        - Confirm services are stable before relaxing mitigations
+        - Review capacity, provider performance and communications after the event
+      workforce_education:
+        - Call-center and branch scripts for serving customers when online channels are degraded
+        - Escalation paths for technical teams and executives
+      guidance:
+        - FFIEC joint statement on DDoS risk mitigation (2014)
+        - CISA and FBI guidance on understanding and responding to DDoS attacks
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+    sources: [ffiec, ffiec-it-handbook, cisa-financial-sector, fs-isac]
+    related:
+      - "MITIGATED_BY control:ddos-detection"
+      - "MITIGATED_BY control:business-impact-analysis"
+      - "MITIGATED_BY control:recovery-planning"
+      - "MITIGATED_BY control:crisis-communications"
+      - "MITIGATED_BY control:third-party-risk-management"
+      - "ASSOCIATED_WITH incident:operation-ababil-ddos-2012"
+      - technology:online-banking-platform
+      - technology:mobile-banking
+      - dependency:telecommunications
+      - guidance:customer-access-during-disruptions
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: account-takeover
+    name: Account takeover
+    category: Fraud and social engineering
+    summary: Account takeover happens when a criminal gains control of a customer's or employee's account, usually with stolen or guessed credentials, and uses it to move money, open new products or steal information.
+    details:
+      business_consequences:
+        - Unauthorised transfers and the loss allocation, reimbursement and dispute work that follow, including Regulation E obligations for consumer electronic transfers
+        - Customer harm and loss of trust in digital channels
+        - Use of compromised accounts to move proceeds of other crimes, creating anti-money laundering exposure
+        - Operational load on fraud, call-center and investigation teams
+      defensive_principles:
+        - Authenticate customers with methods proportionate to the risk of the action they are taking
+        - Look at the whole session and device, not only the password
+        - Add extra checks at high-risk moments such as adding a payee or changing contact details
+        - Give customers fast ways to report problems and lock their accounts
+      prevention:
+        - Offer and encourage strong multifactor authentication, including phishing-resistant options
+        - Detect and block automated credential-stuffing and password-spraying attempts
+        - Require step-up authentication for changes to contact details, new payees and large transfers
+        - Notify customers of sensitive account changes through a separate channel
+      detection:
+        - Use behavioural and device analytics to spot sessions that do not match the customer's normal pattern
+        - Monitor for rapid changes followed by outbound payments
+        - Correlate fraud signals across channels such as call center, online and mobile
+      incident_response:
+        - Lock affected accounts, stop pending payments and attempt recovery of funds
+        - Verify the customer's identity through a trusted channel before restoring access
+        - Investigate whether the compromise points to a broader credential or malware campaign
+      recovery:
+        - Reimburse customers according to policy and legal obligations
+        - Reset credentials and re-enrol authentication factors
+        - Tune detection rules using what the incident revealed
+      workforce_education:
+        - Call-center procedures that resist social engineering when customers request changes
+        - Customer education on password reuse, phishing and multifactor authentication
+      guidance:
+        - FFIEC guidance on authentication and access to financial institution services and systems (2021)
+        - NIST SP 800-63 digital identity guidelines
+        - CFPB guidance on Regulation E error resolution
+    sources: [ffiec, nist-sp-800-63, cfpb]
+    related:
+      - threat:phishing-social-engineering
+      - threat:banking-malware
+      - threat:synthetic-identity-deepfakes
+      - "MITIGATED_BY control:customer-authentication"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "MITIGATED_BY control:anomaly-detection"
+      - "MITIGATED_BY control:api-security"
+      - "GUIDED_BY regulation:regulation-e"
+      - technology:online-banking-platform
+      - technology:mobile-banking
+      - technology:fraud-detection-analytics
+    last_verified: 2026-12-20
+
+  - slug: authorized-push-payment-fraud
+    name: Authorized push payment fraud and scams
+    category: Fraud and social engineering
+    summary: In an authorized push payment scam, a customer is tricked into sending money themselves, for example through romance, investment, impersonation or purchase scams. Because the customer approves the payment, ordinary authentication does not stop it.
+    details:
+      business_consequences:
+        - Significant financial and emotional harm to customers, including older and vulnerable people
+        - Difficult questions about responsibility for losses when the customer authorised the payment
+        - Faster payment rails can reduce the time available to intervene
+        - Receiving institutions face exposure when their accounts are used to collect scam proceeds
+      defensive_principles:
+        - Combine customer education, payment-time intervention and monitoring of receiving accounts
+        - Introduce friction thoughtfully for high-risk payments without making everyday payments harder
+        - Share information across institutions so scam accounts can be identified sooner
+      prevention:
+        - Display clear, specific warnings when payment patterns match known scam types
+        - Use confirmation of payee or name-matching tools where available
+        - Allow customers to set limits, delays or trusted-contact arrangements for large payments
+        - Apply stronger account-opening and monitoring controls to reduce the supply of accounts used to receive proceeds
+      detection:
+        - Analyse payment behaviour for signs of coaching, such as unusual first-time large transfers
+        - Monitor receiving accounts for rapid inbound and outbound movements consistent with collection accounts
+        - Train front-line staff to recognise customers who may be under the influence of a scammer
+      incident_response:
+        - Contact receiving institutions quickly to try to freeze funds
+        - Support the customer, report to law enforcement and file suspicious activity reports where required
+        - Close or restrict accounts found to be receiving scam proceeds
+      recovery:
+        - Apply reimbursement policies consistently and explain decisions clearly
+        - Feed case data into detection models and customer education campaigns
+      workforce_education:
+        - Recognising common scam typologies and how to have supportive conversations with customers
+        - Elder financial exploitation awareness and escalation
+      guidance:
+        - FinCEN advisories on scams and elder financial exploitation
+        - FBI IC3 public service announcements and annual reports
+        - FTC consumer guidance on scams
+    sources: [fincen, fbi-ic3, ftc, cfpb]
+    related:
+      - threat:business-email-compromise
+      - threat:synthetic-identity-deepfakes
+      - "MITIGATED_BY control:payment-verification-procedures"
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "MITIGATED_BY control:customer-authentication"
+      - "MITIGATED_BY control:security-awareness-training"
+      - technology:instant-payments-fednow
+      - technology:aml-transaction-monitoring
+      - instrument:instant-payment
+      - "GUIDED_BY regulation:bank-secrecy-act"
+    last_verified: 2026-12-20
+
+  - slug: insider-threat
+    name: Insider threat
+    category: Insider and human risk
+    summary: An insider threat is the risk that someone with legitimate access, such as an employee, contractor or vendor staff member, misuses it, deliberately or by mistake, to harm the organization or its customers.
+    details:
+      business_consequences:
+        - Theft of customer data, funds or confidential information
+        - Unauthorised trading, account changes or payments
+        - Sabotage of systems or data by a departing or disgruntled user
+        - Accidental exposure of information or misconfiguration of critical systems
+      defensive_principles:
+        - Give people only the access their role requires, and review it regularly
+        - Separate duties so that no single person can complete a sensitive transaction alone
+        - Monitor sensitive activity in a way that respects privacy and employment law
+        - Build a workplace culture where concerns can be raised safely
+      prevention:
+        - Conduct background screening appropriate to the role and applicable law
+        - Enforce segregation of duties and dual control for payments and privileged changes
+        - Remove access promptly when people change roles or leave
+        - Restrict bulk data export and removable media
+      detection:
+        - Monitor privileged and sensitive actions with alerts for unusual volume, timing or targets
+        - Reconcile transactions and positions independently of the people who initiate them
+        - Coordinate signals across human resources, security and compliance under a governed program
+      incident_response:
+        - Involve legal and human resources early and preserve evidence carefully
+        - Contain access without alerting the subject prematurely where investigation requires it
+        - Assess notification duties if customer information or funds were affected
+      recovery:
+        - Restore affected data and reverse unauthorised changes where possible
+        - Strengthen the controls the incident bypassed
+      workforce_education:
+        - Data handling expectations and acceptable use
+        - How to report concerns and what protections reporters have
+      guidance:
+        - CISA insider threat mitigation resources
+        - FFIEC IT Examination Handbook, Information Security booklet
+        - NIST SP 800-53 Rev. 5 personnel security and access control families
+    sources: [cisa-sectors, ffiec-it-handbook, nist-sp-800-53]
+    related:
+      - threat:data-breach
+      - "MITIGATED_BY control:insider-risk-monitoring"
+      - "MITIGATED_BY control:least-privilege-access"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:roles-and-accountability"
+      - "GUIDED_BY regulation:glba"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: third-party-compromise
+    name: Third-party and supply chain compromise
+    category: Supply chain and third party
+    summary: Financial institutions rely heavily on technology providers, core processors, cloud platforms and software vendors. A compromise or failure at one of them can affect many institutions at once.
+    details:
+      business_consequences:
+        - Loss of critical services provided by a vendor, sometimes across many institutions simultaneously
+        - Intrusion into the institution's own environment through trusted vendor connections or software updates
+        - Exposure of customer data held by the third party
+        - Concentration risk when many firms depend on the same small group of providers
+      defensive_principles:
+        - The institution remains responsible for activities it outsources
+        - Manage third parties across their whole life cycle, in proportion to their criticality
+        - Treat vendor connections and software as untrusted until verified
+        - Plan for the loss of a critical provider, not just for its compromise
+      prevention:
+        - Perform risk-based due diligence on security, resilience and subcontractors before contracting
+        - Write contracts that cover security requirements, incident notification, audit rights and exit
+        - Restrict and monitor vendor remote access and integration accounts
+        - Ask for software bills of materials and secure development evidence for critical software
+      detection:
+        - Monitor vendor accounts and integrations for unusual activity
+        - Track vendor security notices, industry alerts and threat intelligence
+        - Review independent assurance reports and follow up on exceptions
+      incident_response:
+        - Activate contractual incident procedures and maintain regular contact with the provider
+        - Disconnect or restrict vendor connections when compromise is suspected
+        - Coordinate with other affected institutions and sector groups
+      recovery:
+        - Execute contingency or exit plans for critical services
+        - Validate the provider's remediation before reconnecting
+      workforce_education:
+        - Vendor management responsibilities for business owners, not only procurement
+        - Recognising impersonation of vendors in requests for access or payment changes
+      guidance:
+        - Interagency Guidance on Third-Party Relationships, Risk Management (2023)
+        - NIST SP 800-161 Rev. 1 supply chain risk management
+        - FFIEC IT Examination Handbook, Outsourcing Technology Services booklet
+        - Treasury report on the financial services sector's adoption of cloud services (2023)
+    sources: [federal-register, nist-sp-800-161, ffiec-it-handbook, treasury-cloud-report]
+    related:
+      - threat:ransomware
+      - threat:data-breach
+      - "MITIGATED_BY control:third-party-risk-management"
+      - "MITIGATED_BY control:supply-chain-risk-management"
+      - "MITIGATED_BY control:zero-trust-architecture"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:secure-software-development"
+      - "ASSOCIATED_WITH incident:ion-markets-ransomware-2023"
+      - "GUIDED_BY regulation:interagency-tprm-guidance"
+      - "GUIDED_BY regulation:eu-dora"
+      - dependency:core-processing-providers
+      - dependency:cloud-services
+      - dependency:software-supply-chain
+      - guidance:third-party-concentration-risk
+    last_verified: 2026-12-20
+
+  - slug: phishing-social-engineering
+    name: Phishing and social engineering
+    category: Fraud and social engineering
+    summary: Phishing and other social engineering use deceptive emails, texts, calls or websites to trick people into revealing credentials, approving actions or installing malicious software. It is a common starting point for many other incidents.
+    details:
+      business_consequences:
+        - Stolen employee or customer credentials that enable account takeover or intrusion
+        - Malware installed on workstations
+        - Fraudulent payments or disclosure of sensitive information
+        - Reputational harm when the institution's brand is impersonated to target customers
+      defensive_principles:
+        - Combine technical filtering, strong authentication and a well-informed workforce
+        - Make reporting easy and reward it rather than punishing mistakes
+        - Assume some messages will get through and limit what a single click can achieve
+      prevention:
+        - Filter email and web traffic for known malicious content
+        - Use phishing-resistant multifactor authentication so stolen passwords are less useful
+        - Protect the institution's domains with email authentication and monitor for look-alike domains
+        - Run regular, constructive awareness training and simulations
+      detection:
+        - Provide a one-click reporting option and triage reports quickly
+        - Alert on sign-ins from unusual locations or devices after a phishing campaign
+        - Monitor for fraudulent websites and apps impersonating the institution
+      incident_response:
+        - Remove malicious messages from mailboxes and block related indicators
+        - Reset credentials and review activity for users who interacted with the message
+        - Request takedown of impersonating websites
+      recovery:
+        - Confirm affected accounts and devices are clean
+        - Share lessons and examples with staff and, where useful, customers
+      workforce_education:
+        - Recognising phishing, smishing and voice-based social engineering
+        - Verifying unusual requests through known channels
+      guidance:
+        - CISA phishing guidance
+        - FFIEC IT Examination Handbook, Information Security booklet
+        - NIST SP 800-63 digital identity guidelines on phishing-resistant authenticators
+    sources: [cisa-sectors, ffiec-it-handbook, nist-sp-800-63, rfc-7489-dmarc]
+    related:
+      - threat:business-email-compromise
+      - threat:account-takeover
+      - threat:banking-malware
+      - threat:ransomware
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:email-authentication"
+      - "MITIGATED_BY control:multi-factor-authentication"
+      - "MITIGATED_BY control:endpoint-protection"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: banking-malware
+    name: Banking malware
+    category: Malware
+    summary: Banking malware is malicious software designed to steal online banking credentials, manipulate transactions or give criminals remote control of a victim's device. It targets customers, business clients and, in some cases, institutions' own payment environments.
+    details:
+      business_consequences:
+        - Fraudulent transfers from customer and business accounts
+        - Compromise of payment operator workstations and unauthorised payment messages
+        - Theft of credentials and personal information
+        - Customer losses, reimbursement costs and reputational harm
+      defensive_principles:
+        - Protect the institution's own payment environments as a high-value, tightly controlled zone
+        - Do not rely on the customer's device being trustworthy
+        - Confirm high-risk transactions through independent channels
+      prevention:
+        - Isolate payment operator workstations and restrict their software and internet access
+        - Use endpoint protection and application allow-listing on sensitive systems
+        - Offer business customers dual control and out-of-band confirmation for payments
+        - Harden mobile apps and detect compromised or emulated devices
+      detection:
+        - Monitor for transactions that do not match customer behaviour or approved payment files
+        - Reconcile payment messages sent against approved instructions
+        - Use endpoint detection and response with alerts on credential theft behaviour
+      incident_response:
+        - Stop or recall affected payments and contact receiving institutions
+        - Isolate infected devices and reset credentials
+        - Share indicators with industry groups and law enforcement
+      recovery:
+        - Rebuild infected systems from trusted images
+        - Review and strengthen payment controls that were bypassed
+      workforce_education:
+        - Safe use of payment workstations
+        - Customer education on device security and recognising unusual banking prompts
+      guidance:
+        - Swift Customer Security Programme (for Swift users)
+        - FFIEC IT Examination Handbook, Wholesale Payment Systems and Retail Payment Systems booklets
+        - MITRE ATT&CK as a defensive reference for detection coverage
+    sources: [swift, ffiec-it-handbook, mitre-attack]
+    related:
+      - threat:account-takeover
+      - threat:phishing-social-engineering
+      - "MITIGATED_BY control:endpoint-protection"
+      - "MITIGATED_BY control:endpoint-detection-response"
+      - "MITIGATED_BY control:customer-authentication"
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "MITIGATED_BY control:patch-management"
+      - "ASSOCIATED_WITH incident:bangladesh-bank-heist-2016"
+      - technology:swift-messaging
+      - technology:mobile-banking
+      - technology:payment-hub
+    last_verified: 2026-12-20
+
+  - slug: data-breach
+    name: Data breach
+    category: Data protection
+    summary: A data breach is the unauthorised access to, or disclosure of, sensitive information such as customer account details, Social Security numbers or card data. It can result from intrusion, misconfiguration, insider misuse or loss of devices.
+    details:
+      business_consequences:
+        - Identity theft and fraud risk for affected customers
+        - Notification costs, credit monitoring, litigation and regulatory penalties
+        - Supervisory findings under Gramm-Leach-Bliley Act safeguards requirements and state laws
+        - Disclosure obligations for public companies when an incident is material
+        - Long-lasting reputational harm
+      defensive_principles:
+        - Know what sensitive data you hold, where it is and who can reach it
+        - Collect and keep only what is needed
+        - Protect data with encryption and access controls so that a single failure does not expose it
+      prevention:
+        - Classify data and apply controls by sensitivity
+        - Encrypt sensitive data at rest and in transit and protect the keys
+        - Limit access to sensitive data and review it regularly
+        - Retire data that is no longer needed under retention schedules
+      detection:
+        - Monitor for unusual access to or export of sensitive data
+        - Use data loss prevention where appropriate
+        - Watch for external indications such as stolen data appearing for sale
+      incident_response:
+        - Contain the exposure and preserve evidence
+        - Determine what data and which people were affected
+        - Meet federal, state and contractual notification duties within required time frames
+        - Coordinate public disclosure decisions with legal counsel
+      recovery:
+        - Offer appropriate support to affected customers
+        - Address root causes and verify fixes
+      workforce_education:
+        - Data handling and classification responsibilities
+        - Recognising and reporting suspected data exposure
+      guidance:
+        - Interagency Guidelines Establishing Information Security Standards (GLBA)
+        - FTC Safeguards Rule for nonbank financial institutions
+        - SEC Regulation S-P, as amended in 2024
+        - PCI DSS for cardholder data
+    sources: [ecfr, ftc, sec, pci-ssc]
+    related:
+      - threat:insider-threat
+      - threat:cloud-misconfiguration
+      - threat:third-party-compromise
+      - "MITIGATED_BY control:encryption-at-rest-and-in-transit"
+      - "MITIGATED_BY control:data-classification"
+      - "MITIGATED_BY control:least-privilege-access"
+      - "MITIGATED_BY control:key-management"
+      - "MITIGATED_BY control:log-management"
+      - "MITIGATED_BY control:regulatory-incident-notification"
+      - "ASSOCIATED_WITH incident:equifax-breach-2017"
+      - "ASSOCIATED_WITH incident:capital-one-breach-2019"
+      - "GUIDED_BY regulation:glba"
+      - "GUIDED_BY regulation:ftc-safeguards-rule"
+      - "GUIDED_BY regulation:regulation-s-p"
+      - "GUIDED_BY regulation:sec-cybersecurity-disclosure-rule"
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: synthetic-identity-deepfakes
+    name: Synthetic identities and deepfakes
+    category: Fraud and social engineering
+    summary: Synthetic identity fraud combines real and fabricated details to create a person who does not exist, while deepfakes use AI-generated audio, video or images to impersonate real people. Both undermine the identity checks financial services depend on.
+    details:
+      business_consequences:
+        - Credit losses from synthetic identities that build credit history and then default
+        - Fraudulent account openings used to move illicit funds
+        - Impersonation of executives or customers to authorise payments or reset accounts
+        - Erosion of confidence in voice, video and document-based verification
+      defensive_principles:
+        - Do not rely on any single identity signal, particularly one that can be generated by AI
+        - Layer identity verification with behavioural, device and consortium data
+        - Require out-of-band verification for high-risk instructions regardless of how convincing they seem
+      prevention:
+        - Use identity verification that checks data consistency and, where available, authoritative sources
+        - Apply liveness detection and document authentication with awareness of their limits
+        - Establish verification procedures for executive and treasury instructions that do not depend on voice or video alone
+        - Participate in information sharing on emerging fraud typologies
+      detection:
+        - Look for identity attributes that do not fit together or that are shared across many applications
+        - Monitor new accounts for patterns consistent with synthetic identities or collection accounts
+        - Train staff to treat unusual urgency on video or voice calls as a warning sign
+      incident_response:
+        - Restrict suspect accounts and stop pending transactions
+        - File suspicious activity reports where required
+        - Review how the identity passed onboarding and update rules
+      recovery:
+        - Write off or recover losses according to policy
+        - Share typologies with industry partners
+      workforce_education:
+        - Awareness of AI-enabled impersonation and verification procedures
+        - Customer guidance on family or executive impersonation scams
+      guidance:
+        - FinCEN alert on fraud schemes involving deepfake media (2024)
+        - Treasury report on managing AI-specific cybersecurity risks in financial services (2024)
+        - NIST SP 800-63 digital identity guidelines
+    sources: [fincen, treasury-ai-cyber-report, nist-sp-800-63]
+    related:
+      - threat:account-takeover
+      - threat:business-email-compromise
+      - threat:authorized-push-payment-fraud
+      - "MITIGATED_BY control:customer-authentication"
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "MITIGATED_BY control:payment-verification-procedures"
+      - "MITIGATED_BY control:security-awareness-training"
+      - "MITIGATED_BY control:anomaly-detection"
+      - technology:generative-ai
+      - technology:identity-and-access-management
+      - dependency:identity-verification
+      - "GUIDED_BY regulation:bank-secrecy-act"
+    last_verified: 2026-12-20
+
+  - slug: cloud-misconfiguration
+    name: Cloud misconfiguration
+    category: Configuration and change
+    summary: Cloud misconfiguration covers settings that leave cloud services, storage or identities more exposed than intended, such as publicly accessible storage, overly broad permissions or disabled logging. It is a common cause of data exposure.
+    details:
+      business_consequences:
+        - Exposure of customer data stored in cloud services
+        - Unauthorised access to applications and infrastructure
+        - Outages caused by incorrect configuration changes
+        - Regulatory findings and notification obligations
+      defensive_principles:
+        - Understand the shared responsibility model for each cloud service used
+        - Define secure baselines in code and enforce them automatically
+        - Treat cloud identities and permissions as a primary security boundary
+      prevention:
+        - Use infrastructure as code with peer review and automated policy checks
+        - Apply least-privilege roles and avoid long-lived access keys
+        - Block public access to storage by default and require approval for exceptions
+        - Enable logging and encryption by default
+      detection:
+        - Run continuous cloud security posture management against approved baselines
+        - Alert on configuration drift, public exposure and risky permission changes
+        - Review cloud audit logs centrally
+      incident_response:
+        - Correct the exposure, rotate affected credentials and preserve logs
+        - Determine whether data was accessed and whether notification is required
+      recovery:
+        - Fix the baseline or pipeline that allowed the misconfiguration
+        - Verify that similar settings are not present elsewhere
+      workforce_education:
+        - Cloud security training for engineers and administrators
+        - Change management expectations in cloud environments
+      guidance:
+        - Treasury report on the financial services sector's adoption of cloud services (2023)
+        - FFIEC statement on security in a cloud computing environment (2020)
+        - NIST SP 800-53 Rev. 5 configuration management family
+    sources: [treasury-cloud-report, ffiec, nist-sp-800-53]
+    related:
+      - threat:data-breach
+      - "MITIGATED_BY control:cloud-security-posture"
+      - "MITIGATED_BY control:secure-configuration"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:encryption-at-rest-and-in-transit"
+      - "ASSOCIATED_WITH incident:capital-one-breach-2019"
+      - technology:cloud-infrastructure
+      - dependency:cloud-services
+    last_verified: 2026-12-20
+
+  - slug: destructive-attacks
+    name: Destructive and data integrity attacks
+    category: Extortion and disruption
+    summary: Destructive attacks aim to delete, corrupt or wipe systems and data rather than steal them. For financial institutions, the most serious form is an attack on the integrity of account balances, positions or transaction records.
+    details:
+      business_consequences:
+        - Inability to determine accurate balances, positions or obligations
+        - Prolonged outages if systems and backups are destroyed together
+        - Disruption to counterparties and markets that rely on the firm's records
+        - Potential effects on confidence in the wider financial system
+      defensive_principles:
+        - Protect the integrity of records, not only their confidentiality and availability
+        - Keep validated, isolated copies of critical data that can rebuild account and position records
+        - Practise recovering from a scenario in which primary and backup systems are both unusable
+      prevention:
+        - Protect privileged access and the systems that manage backups
+        - Segment networks to limit how far destructive tools can reach
+        - Apply change control and integrity monitoring to critical data and software
+      detection:
+        - Monitor for mass deletion, unusual administrative activity and tampering with backups
+        - Reconcile records independently and regularly to spot integrity problems early
+      incident_response:
+        - Isolate affected environments quickly to prevent further destruction
+        - Coordinate with regulators, counterparties and sector partners
+        - Decide when to invoke data vaulting and recovery arrangements
+      recovery:
+        - Restore from immutable copies and validate data integrity before resuming
+        - Reconcile with counterparties and settlement records
+        - Communicate clearly with customers about access to funds
+      workforce_education:
+        - Recovery roles and procedures for operations and technology staff
+        - Manual processes for providing customers access to funds during extended outages
+      guidance:
+        - Sheltered Harbor data vaulting and resiliency planning standard
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+        - CPMI-IOSCO guidance on cyber resilience for financial market infrastructures (2016)
+    sources: [sheltered-harbor, ffiec-it-handbook, cpmi-iosco-pfmi]
+    related:
+      - threat:ransomware
+      - threat:insider-threat
+      - "MITIGATED_BY control:immutable-backups"
+      - "MITIGATED_BY control:data-vaulting-restoration"
+      - "MITIGATED_BY control:recovery-planning"
+      - "MITIGATED_BY control:network-segmentation"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:tabletop-exercises"
+      - guidance:cyber-recovery-data-vaulting
+      - "GUIDED_BY regulation:pfmi"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: atm-and-card-fraud
+    name: ATM and card fraud
+    category: Fraud and social engineering
+    summary: ATM and card fraud includes skimming, counterfeit cards, card-not-present fraud and attacks on ATM networks that dispense cash fraudulently. It affects card issuers, merchants, processors and cardholders.
+    details:
+      business_consequences:
+        - Direct fraud losses and chargeback costs
+        - Card reissuance and customer service costs
+        - Cash losses and service disruption at ATMs
+        - Compliance consequences under card network rules and PCI DSS
+      defensive_principles:
+        - Protect card data throughout its life cycle and make stolen data less useful
+        - Combine physical, technical and transaction-level controls
+        - Share fraud intelligence across issuers, processors and networks
+      prevention:
+        - Use chip (EMV) cards and terminals and tokenization for digital payments
+        - Encrypt card data from the point of interaction and protect PIN processing with hardware security modules
+        - Protect ATMs with physical security, anti-skimming measures and secure software configuration
+        - Use strong authentication for card-not-present transactions
+      detection:
+        - Use real-time card authorization analytics to score transactions for fraud
+        - Monitor ATM networks for unusual dispensing patterns and tampering
+        - Analyse common points of purchase to identify compromised merchants or devices
+      incident_response:
+        - Block compromised cards and stop suspicious authorizations
+        - Coordinate with card networks, processors and law enforcement
+        - Inspect and secure affected devices
+      recovery:
+        - Reissue cards and resolve customer disputes
+        - Address the control weaknesses identified
+      workforce_education:
+        - Branch and ATM servicing staff awareness of tampering signs
+        - Customer guidance on protecting cards and PINs
+      guidance:
+        - PCI DSS and PCI PIN Security requirements
+        - EMVCo specifications
+        - FFIEC IT Examination Handbook, Retail Payment Systems booklet
+    sources: [pci-ssc, emvco, ffiec-it-handbook]
+    related:
+      - "MITIGATED_BY control:fraud-monitoring"
+      - "MITIGATED_BY control:encryption-at-rest-and-in-transit"
+      - "MITIGATED_BY control:customer-authentication"
+      - "MITIGATED_BY control:anomaly-detection"
+      - technology:atm-network
+      - technology:card-authorization-platform
+      - technology:hardware-security-modules
+      - instrument:payment-card
+      - guidance:atm-physical-protection
+      - "GUIDED_BY regulation:pci-dss"
+      - institution:card-network
+      - institution:payment-processor
+    last_verified: 2026-12-20

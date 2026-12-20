@@ -1,0 +1,215 @@
+# Financial services ecosystem categories, mapped to the NAICS 2022 Finance and Insurance sector (52)
+# and to industries outside it. Crosswalk codes and titles checked on 2026-12-20 against the official
+# "2-6 digit 2022 Codes" file at https://www.census.gov/naics/ .
+# A crosswalk entry means "businesses doing this activity are usually classified here". Codes outside
+# sector 52 also serve many non-financial customers, so their statistics must never be added to
+# Finance and Insurance totals.
+table: industry_categories
+items:
+  - slug: monetary-authorities
+    name: Monetary authorities
+    category: Central banking and public finance
+    summary: The central bank and the services it provides to banks and the government, such as holding reserves, issuing currency and operating payment systems.
+    details:
+      role: The central bank sets monetary policy, supplies currency, holds the reserve accounts that banks use to settle payments with each other, and lends to sound institutions when markets are stressed. In the United States the Federal Reserve also operates payment and settlement services used by thousands of depository institutions.
+      examples: [Federal Reserve Banks, Central bank reserve accounts, Currency and coin distribution, Central bank payment services (Fedwire, FedACH, FedNow), Fiscal agency services for the Treasury]
+      relationship_to_naics_52: Central banking is its own subsector, Monetary Authorities-Central Bank (NAICS 521). The Treasury's own fiscal and public finance work is classified in public administration, not sector 52.
+    crosswalk:
+      - {system: NAICS2022, code: "521", title: Monetary Authorities-Central Bank, note: Federal Reserve Banks.}
+      - {system: NAICS2022, code: "521110", title: Monetary Authorities-Central Bank, note: Six-digit national industry for central banking.}
+      - {system: NAICS2022, code: "921130", title: Public Finance Activities, note: Government treasury and public finance offices; outside sector 52.}
+    sources: [census-naics, frb-supervision, frb-fedwire-funds]
+    related: ["CLASSIFIED_AS industry:521", "org:federal-reserve-banks", "org:federal-reserve-board", "safeguard:lender-of-last-resort", "dependency:central-bank-liquidity", "technology:rtgs-system", "technology:instant-payments-fednow", "segment:payment-systems"]
+    last_verified: 2026-12-20
+
+  - slug: depository-credit
+    name: Depository credit institutions
+    category: Banking and credit
+    summary: Banks, savings institutions and credit unions that take deposits and use them to make loans.
+    details:
+      role: Depository institutions hold the checking and savings accounts that households and businesses use every day, make most consumer and business loans, and give their customers access to payment systems. Their deposits are generally insured by the FDIC or, for federally insured credit unions, the NCUA.
+      examples: [Community banks, Regional banks, Large banking organizations, Savings banks and savings and loan associations, Credit unions, Industrial banks]
+      relationship_to_naics_52: Depository institutions make up Depository Credit Intermediation (NAICS 5221). Card issuing, mortgage lending, trust and other activities carried out inside a bank are counted with the bank, not in the separate NAICS industries for those activities.
+    crosswalk:
+      - {system: NAICS2022, code: "5221", title: Depository Credit Intermediation, note: Industry group for all depository institutions.}
+      - {system: NAICS2022, code: "52211", title: Commercial Banking, note: Most banks.}
+      - {system: NAICS2022, code: "52213", title: Credit Unions, note: Member-owned cooperatives.}
+      - {system: NAICS2022, code: "52218", title: Savings Institutions and Other Depository Credit Intermediation, note: Savings institutions and industrial banks.}
+    sources: [census-naics, fdic-bankfind, ncua]
+    related: ["CLASSIFIED_AS industry:5221", "industry:52211", "industry:52213", "industry:52218", "segment:depository-institutions", "segment:credit-unions", "institution:community-bank", "institution:regional-bank", "institution:large-banking-organization", "institution:savings-institution", "institution:credit-union", "org:fdic", "org:occ", "org:ncua", "safeguard:deposit-insurance"]
+    last_verified: 2026-12-20
+
+  - slug: nondepository-credit
+    name: Nondepository credit providers
+    category: Banking and credit
+    summary: Lenders that fund their loans by borrowing or issuing debt rather than by taking deposits, such as card issuers, auto finance companies and mortgage companies.
+    details:
+      role: Nondepository lenders extend credit to households and businesses alongside banks, often specializing in one product such as auto loans, consumer installment loans, equipment finance or mortgages. Many fund themselves through bank credit lines, commercial paper or securitization.
+      examples: [Nonbank credit card issuers, Auto and equipment finance companies, Consumer finance companies, Nonbank mortgage lenders, Student loan providers, Secondary market financing, Pawnshops]
+      relationship_to_naics_52: Classified under Nondepository Credit Intermediation (NAICS 5222). Lending done by a bank is counted with the bank under NAICS 5221, so statistics for 5222 cover only nonbank lenders.
+    crosswalk:
+      - {system: NAICS2022, code: "5222", title: Nondepository Credit Intermediation, note: Industry group for nonbank lenders.}
+      - {system: NAICS2022, code: "52221", title: Credit Card Issuing, note: Nondepository card issuers only.}
+      - {system: NAICS2022, code: "52222", title: Sales Financing, note: Auto, equipment and other sales finance.}
+      - {system: NAICS2022, code: "52229", title: Other Nondepository Credit Intermediation, note: Consumer lending, real estate credit and secondary market financing.}
+      - {system: NAICS2022, code: "522291", title: Consumer Lending, note: Personal installment and similar consumer loans.}
+      - {system: NAICS2022, code: "522292", title: Real Estate Credit, note: Nonbank mortgage lending.}
+    sources: [census-naics, cfpb]
+    related: ["CLASSIFIED_AS industry:5222", "industry:52221", "industry:52222", "industry:52229", "segment:consumer-commercial-credit", "institution:nonbank-lender", "instrument:auto-loan", "instrument:credit-card-credit", "instrument:student-loan", "org:cfpb", "category:real-estate-finance-services"]
+    last_verified: 2026-12-20
+
+  - slug: credit-intermediation-support
+    name: Credit intermediation support services
+    category: Banking and credit
+    summary: Businesses that help loans get made and serviced without lending themselves, such as loan brokers, loan servicers, check cashers and money transmitters.
+    details:
+      role: These businesses connect borrowers with lenders, collect payments and manage loans on behalf of their owners, and provide basic money services such as check cashing, money orders and domestic and cross-border money transfers. Money transmitters and check cashers are generally money services businesses that register with FinCEN and hold state licenses.
+      examples: [Mortgage brokers, Loan servicers, Check cashing services, Money order issuers, Money transmitters and remittance providers, Credit bureaus, Collection agencies]
+      relationship_to_naics_52: Brokers and servicers are classified under Activities Related to Credit Intermediation (NAICS 5223). Credit bureaus and collection agencies support lending but are classified in Administrative and Support Services (NAICS 5614), outside sector 52.
+    crosswalk:
+      - {system: NAICS2022, code: "52231", title: Mortgage and Nonmortgage Loan Brokers, note: Loan brokers that do not lend.}
+      - {system: NAICS2022, code: "52239", title: Other Activities Related to Credit Intermediation, note: Loan servicing, check cashing, money orders and money transmission.}
+      - {system: NAICS2022, code: "561450", title: Credit Bureaus, note: Outside sector 52; also serves non-financial customers.}
+      - {system: NAICS2022, code: "561440", title: Collection Agencies, note: Outside sector 52; collects many kinds of debt.}
+    sources: [census-naics, fincen]
+    related: ["CLASSIFIED_AS industry:5223", "industry:52231", "industry:52239", "institution:money-services-business", "org:fincen", "regulation:bank-secrecy-act", "segment:consumer-commercial-credit", "category:payment-processing"]
+    last_verified: 2026-12-20
+
+  - slug: securities-commodities
+    name: Securities and commodities markets
+    category: Capital markets
+    summary: Broker-dealers, investment banks, futures brokers and exchanges that underwrite, trade and provide marketplaces for stocks, bonds, options and futures.
+    details:
+      role: Capital markets firms help companies and governments raise money by issuing securities, let investors buy and sell those securities, and give businesses tools such as futures and options to manage price risk. Exchanges and alternative trading systems match buyers with sellers, and clearing and settlement utilities complete the trades.
+      examples: [Investment banks, Securities broker-dealers, Market makers, Futures commission merchants, Stock and options exchanges, Futures exchanges, Alternative trading systems, Exchange clearinghouses]
+      relationship_to_naics_52: Classified under subsector 523 in Securities and Commodity Contracts Intermediation and Brokerage (NAICS 5231) and Securities and Commodity Exchanges (NAICS 5232). Exchange clearinghouses are generally classified under All Other Financial Investment Activities (NAICS 52399).
+    crosswalk:
+      - {system: NAICS2022, code: "5231", title: Securities and Commodity Contracts Intermediation and Brokerage, note: Broker-dealers, investment banks and futures brokers.}
+      - {system: NAICS2022, code: "52315", title: Investment Banking and Securities Intermediation, note: Underwriting, dealing and brokerage of securities.}
+      - {system: NAICS2022, code: "52316", title: Commodity Contracts Intermediation, note: Futures commission merchants and commodity dealers.}
+      - {system: NAICS2022, code: "52321", title: Securities and Commodity Exchanges, note: Stock, options and futures exchanges.}
+      - {system: NAICS2022, code: "523999", title: Miscellaneous Financial Investment Activities, note: Includes securities and commodity exchange clearinghouses.}
+    sources: [census-naics, sec, cftc, finra]
+    related: ["CLASSIFIED_AS industry:523", "industry:5231", "industry:52315", "industry:52316", "industry:5232", "industry:52321", "segment:capital-markets", "segment:financial-market-utilities", "institution:broker-dealer", "institution:securities-exchange", "institution:alternative-trading-system", "institution:central-counterparty", "org:sec", "org:cftc", "org:finra"]
+    last_verified: 2026-12-20
+
+  - slug: investment-management-advice
+    name: Investment management and advice
+    category: Capital markets
+    summary: Asset managers, investment advisers, financial planners and trust and custody providers that invest and safeguard money for others.
+    details:
+      role: Investment managers pool and invest savings for households, pension plans, endowments and other institutions, and advisers help clients choose investments. Trust and custody providers hold and service securities on behalf of investors and funds.
+      examples: [Mutual fund and ETF managers, Registered investment advisers, Private fund managers, Financial planners, Trust companies, Securities custodians, Venture capital firms]
+      relationship_to_naics_52: Classified under Other Financial Investment Activities (NAICS 5239), mainly Portfolio Management and Investment Advice (NAICS 52394) and Trust, Fiduciary, and Custody Activities (NAICS 523991). The funds they manage are separate legal entities counted in subsector 525.
+    crosswalk:
+      - {system: NAICS2022, code: "5239", title: Other Financial Investment Activities, note: Industry group for managers, advisers and custodians.}
+      - {system: NAICS2022, code: "52394", title: Portfolio Management and Investment Advice, note: Asset managers and investment advisers.}
+      - {system: NAICS2022, code: "523991", title: "Trust, Fiduciary, and Custody Activities", note: Custodians and trust companies that do not take deposits.}
+      - {system: NAICS2022, code: "52391", title: Miscellaneous Intermediation, note: Venture capital and similar principal investing.}
+    sources: [census-naics, sec]
+    related: ["CLASSIFIED_AS industry:5239", "industry:52391", "industry:52394", "industry:52399", "segment:investment-management", "institution:asset-manager", "class:pooled-funds", "org:sec", "category:funds-trusts"]
+    last_verified: 2026-12-20
+
+  - slug: insurance-carriers
+    name: Insurance carriers
+    category: Insurance
+    summary: Companies that underwrite insurance and annuities, taking on risk in exchange for premiums and paying claims when insured events occur.
+    details:
+      role: Insurers protect households and businesses against losses from death, illness, accidents, property damage and liability, and provide retirement income through annuities. They invest the premiums they collect, which makes them large long-term investors in bonds and other assets. Reinsurers in turn insure the insurers.
+      examples: [Life insurers and annuity providers, Health and medical insurers, Property and casualty insurers, Title insurers, Reinsurers]
+      relationship_to_naics_52: Classified under Insurance Carriers (NAICS 5241). Insurance in the United States is regulated mainly by the states, coordinated through the NAIC.
+    crosswalk:
+      - {system: NAICS2022, code: "5241", title: Insurance Carriers, note: Industry group for all carriers.}
+      - {system: NAICS2022, code: "52411", title: "Direct Life, Health, and Medical Insurance Carriers", note: Life, annuity and health carriers.}
+      - {system: NAICS2022, code: "52412", title: "Direct Insurance (except Life, Health, and Medical) Carriers", note: Property and casualty, title and other carriers.}
+      - {system: NAICS2022, code: "52413", title: Reinsurance Carriers, note: Insurers of insurers.}
+    sources: [census-naics, naic]
+    related: ["CLASSIFIED_AS industry:5241", "industry:524", "industry:52411", "industry:52412", "industry:52413", "segment:insurance", "institution:life-insurer", "institution:property-casualty-insurer", "institution:reinsurer", "class:insurance-products", "org:naic", "safeguard:insurance-risk-based-capital", "safeguard:insurance-guaranty-funds"]
+    last_verified: 2026-12-20
+
+  - slug: insurance-agencies-services
+    name: Insurance agencies and related services
+    category: Insurance
+    summary: Agents, brokers, claims adjusters and administrators that sell insurance and help carriers and plans run their business.
+    details:
+      role: Agents and brokers help customers find and buy coverage, and related service firms handle claims adjusting, third-party administration, actuarial work and other support for carriers and self-insured plans.
+      examples: [Independent and captive insurance agencies, Commercial insurance brokers, Claims adjusters, Third-party administrators, Actuarial consultants]
+      relationship_to_naics_52: Classified under Agencies, Brokerages, and Other Insurance Related Activities (NAICS 5242). These firms do not carry the insurance risk themselves.
+    crosswalk:
+      - {system: NAICS2022, code: "5242", title: "Agencies, Brokerages, and Other Insurance Related Activities", note: Industry group.}
+      - {system: NAICS2022, code: "52421", title: Insurance Agencies and Brokerages, note: Sales and placement of coverage.}
+      - {system: NAICS2022, code: "52429", title: Other Insurance Related Activities, note: Claims adjusting, third-party administration and other services.}
+      - {system: NAICS2022, code: "524291", title: Claims Adjusting, note: Independent claims adjusters.}
+    sources: [census-naics, naic]
+    related: ["CLASSIFIED_AS industry:5242", "industry:52421", "industry:52429", "segment:insurance", "category:insurance-carriers", "org:naic", "technology:claims-management-system"]
+    last_verified: 2026-12-20
+
+  - slug: funds-trusts
+    name: Funds, trusts and other financial vehicles
+    category: Pooled vehicles
+    summary: Pension funds, mutual funds, trusts and similar legal entities that pool money or securities on behalf of their beneficiaries or shareholders.
+    details:
+      role: Pooled vehicles let many savers share a diversified portfolio and professional management. Pension and benefit funds hold retirement savings, and open-end funds such as mutual funds give households access to stocks, bonds and money market instruments.
+      examples: [Defined benefit pension funds, Health and welfare funds, Mutual funds, Money market funds, Trusts and estates, Other financial vehicles]
+      relationship_to_naics_52: Classified under Funds, Trusts, and Other Financial Vehicles (NAICS 525). These entities usually have few or no employees, so employment and establishment counts understate their economic weight; the people who run them are mostly counted in NAICS 52394.
+    crosswalk:
+      - {system: NAICS2022, code: "525", title: "Funds, Trusts, and Other Financial Vehicles", note: Subsector for pooled vehicles.}
+      - {system: NAICS2022, code: "5251", title: Insurance and Employee Benefit Funds, note: Pension, health and welfare funds.}
+      - {system: NAICS2022, code: "5259", title: Other Investment Pools and Funds, note: Open-end funds, trusts and other vehicles.}
+      - {system: NAICS2022, code: "525910", title: Open-End Investment Funds, note: Mutual funds and similar.}
+    sources: [census-naics, sec]
+    related: ["CLASSIFIED_AS industry:525", "industry:5251", "industry:5259", "segment:investment-management", "class:pooled-funds", "instrument:mutual-fund", "instrument:money-market-fund", "category:investment-management-advice"]
+    last_verified: 2026-12-20
+
+  - slug: payment-processing
+    name: Payment processing and clearing
+    category: Payments and market infrastructure
+    summary: Processors, card networks, automated clearinghouses and other clearing services that move money and settle transactions between financial institutions.
+    details:
+      role: Payment processors and networks carry card, ACH, wire and instant payments between payers, payees and their banks. Clearinghouses net and settle obligations among participants. Together they make it possible for people to pay and be paid quickly and reliably.
+      examples: [Card networks, Merchant acquirers and payment processors, Automated clearinghouse operators, Check clearinghouses, Large-value and instant payment system operators, Money transmitters]
+      relationship_to_naics_52: Most processing and clearing is classified under Financial Transactions Processing, Reserve, and Clearinghouse Activities (NAICS 52232). Payment systems operated by the Federal Reserve fall under NAICS 521, and payment software vendors that do not process transactions are classified outside sector 52.
+    crosswalk:
+      - {system: NAICS2022, code: "52232", title: "Financial Transactions Processing, Reserve, and Clearinghouse Activities", note: Card processing, ACH and check clearing.}
+      - {system: NAICS2022, code: "522320", title: "Financial Transactions Processing, Reserve, and Clearinghouse Activities", note: Six-digit national industry.}
+      - {system: NAICS2022, code: "52239", title: Other Activities Related to Credit Intermediation, note: Money transmission and money orders.}
+      - {system: NAICS2022, code: "521", title: Monetary Authorities-Central Bank, note: Central bank payment services.}
+    sources: [census-naics, frb-payments-study, nacha]
+    related: ["CLASSIFIED_AS industry:52232", "industry:5223", "segment:payment-systems", "institution:payment-processor", "institution:card-network", "class:payment-instruments", "technology:ach-processing", "technology:card-authorization-platform", "org:nacha", "org:visa", "org:mastercard", "org:the-clearing-house", "dependency:payment-messaging-networks", "category:monetary-authorities"]
+    last_verified: 2026-12-20
+
+  - slug: financial-technology-vendors
+    name: Financial technology and service providers
+    category: Technology and services
+    summary: Software, data processing, cloud and core processing companies that build and run much of the technology financial institutions depend on.
+    details:
+      role: Many banks, credit unions, insurers and market firms rely on outside providers for core account processing, online and mobile banking, card processing platforms, market data, cloud hosting and cybersecurity services. These providers can be a source of shared dependency, so regulators expect financial institutions to manage third-party risk.
+      examples: [Core banking processors, Digital banking software, Payment and card platform vendors, Cloud and data center providers, Market and reference data vendors, Managed security service providers, Fintech platforms]
+      relationship_to_naics_52: Technology vendors that do not themselves carry out financial transactions are classified outside sector 52, mainly in Information (NAICS 51) and Professional, Scientific, and Technical Services (NAICS 54). Their statistics also include work for non-financial customers. Fintech firms that lend or process payments are classified in sector 52 by that activity.
+    crosswalk:
+      - {system: NAICS2022, code: "518210", title: "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", note: Cloud, hosting and data processing; outside sector 52.}
+      - {system: NAICS2022, code: "513210", title: Software Publishers, note: Banking, insurance and trading software; outside sector 52.}
+      - {system: NAICS2022, code: "541512", title: Computer Systems Design Services, note: Systems integration and IT services; outside sector 52.}
+      - {system: NAICS2022, code: "541519", title: Other Computer Related Services, note: Other IT services; outside sector 52.}
+      - {system: NAICS2022, code: "52232", title: "Financial Transactions Processing, Reserve, and Clearinghouse Activities", note: Applies only where the vendor processes transactions.}
+    sources: [census-naics, treasury-cloud-report, ffiec-it-handbook]
+    related: ["institution:fintech-platform", "dependency:core-processing-providers", "dependency:cloud-services", "dependency:market-and-reference-data", "dependency:software-supply-chain", "regulation:interagency-tprm-guidance", "control:third-party-risk-management", "guidance:third-party-concentration-risk", "sector:information-technology", "sector:communications", "category:payment-processing"]
+    last_verified: 2026-12-20
+
+  - slug: real-estate-finance-services
+    name: Real estate finance and housing services
+    category: Housing finance
+    summary: Mortgage lenders, servicers, secondary market agencies, title insurers and appraisers that make home and commercial property finance work.
+    details:
+      role: Housing finance links borrowers, lenders and investors. Lenders originate mortgages, servicers collect payments, and secondary market institutions such as Fannie Mae, Freddie Mac and Ginnie Mae-guaranteed securities channel investor money back to lenders. Title insurers and appraisers support each transaction.
+      examples: [Mortgage lenders and brokers, Mortgage servicers, Government-sponsored enterprises, Federal Home Loan Banks, Title insurers, Real estate appraisers]
+      relationship_to_naics_52: Spread across several sector 52 industries, including Real Estate Credit (NAICS 522292), loan brokers (52231), loan servicing (52239), secondary market financing (522299) and title insurance (524127). Appraisers and other real estate services are classified in Real Estate (NAICS 531), outside sector 52.
+    crosswalk:
+      - {system: NAICS2022, code: "522292", title: Real Estate Credit, note: Nonbank mortgage lending.}
+      - {system: NAICS2022, code: "522299", title: "International, Secondary Market, and All Other Nondepository Credit Intermediation", note: Secondary market financing.}
+      - {system: NAICS2022, code: "52231", title: Mortgage and Nonmortgage Loan Brokers, note: Mortgage brokers.}
+      - {system: NAICS2022, code: "524127", title: Direct Title Insurance Carriers, note: Title insurance.}
+      - {system: NAICS2022, code: "531320", title: Offices of Real Estate Appraisers, note: Outside sector 52.}
+    sources: [census-naics, cfpb]
+    related: ["segment:housing-finance", "industry:52229", "industry:52231", "industry:52412", "institution:government-sponsored-enterprise", "institution:nonbank-lender", "instrument:residential-mortgage", "instrument:agency-mbs", "org:fannie-mae", "org:freddie-mac", "org:ginnie-mae", "org:fhlbanks", "org:fhfa", "category:nondepository-credit"]
+    last_verified: 2026-12-20

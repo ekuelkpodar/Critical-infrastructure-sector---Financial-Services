@@ -1,0 +1,1850 @@
+table: security_controls
+sources:
+  - {slug: "cisa-kev", name: "Known Exploited Vulnerabilities Catalog", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "rfc-7489-dmarc", name: "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)", publisher: "RFC Editor (IETF)", url: "https://www.rfc-editor.org/rfc/rfc7489", license: "IETF Trust legal provisions", access_method: "manual"}
+  - {slug: "nist-sp-800-161", name: "SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-218", name: "SP 800-218, Secure Software Development Framework (SSDF) Version 1.1", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/218/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-57", name: "SP 800-57 Part 1 Rev. 5, Recommendation for Key Management", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-92", name: "SP 800-92, Guide to Computer Security Log Management", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/92/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-40", name: "SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/40/r4/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-34", name: "SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-86", name: "SP 800-86, Guide to Integrating Forensic Techniques into Incident Response", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/86/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-30", name: "SP 800-30 Rev. 1, Guide for Conducting Risk Assessments", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/30/r1/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-fips-140-3", name: "FIPS 140-3, Security Requirements for Cryptographic Modules", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/fips/140-3/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "owasp-api-security", name: "OWASP API Security Project", publisher: "OWASP Foundation", url: "https://owasp.org/API-Security/", license: "CC BY-SA 4.0", access_method: "manual"}
+  - {slug: "emvco", name: "EMVCo specifications", publisher: "EMVCo", url: "https://www.emvco.com/", license: "EMVCo terms of use", access_method: "manual"}
+  - {slug: "treasury-ai-cyber-report", name: "Managing Artificial Intelligence-Specific Cybersecurity Risks in the Financial Services Sector", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/news/press-releases/jy2212", license: "U.S. Government work (public domain)", access_method: "manual"}
+items:
+  # ------------------------------------------------------------------ Govern
+  - slug: board-cyber-oversight
+    name: Board cyber oversight
+    category: Govern
+    summary: The board of directors, or an appropriate board committee, oversees cybersecurity and operational resilience risk, approves the program and holds management accountable for results.
+    details:
+      csf_function: Govern
+      objective: Make sure cyber risk is understood and governed at the level where the institution's strategy and risk appetite are set.
+      threats_addressed: [ransomware, third-party-compromise, destructive-attacks, data-breach]
+      description: Directors receive regular, understandable reporting on cyber risk, incidents, program maturity and resilience against the most important business services. They approve the information security program and risk appetite, challenge management, and ensure that resources match the risk. Many supervisory frameworks expect board approval of the information security program and periodic board-level reporting.
+      implementation_considerations:
+        - Report in business terms, such as impact on customers, critical services and financial position
+        - Give the board access to independent views from internal audit or external assessors
+        - Provide directors with cybersecurity education so they can challenge effectively
+        - Track decisions and actions from board discussions to completion
+      roles:
+        - Board of directors or risk committee
+        - Chief executive officer
+        - Chief information security officer
+        - Chief risk officer and internal audit
+      evidence:
+        - Board and committee minutes showing cyber risk discussion
+        - Board-approved information security program and risk appetite statement
+        - Periodic cyber risk reports to the board
+      verification:
+        - Confirm the program was approved within the required interval
+        - Review whether reporting covers incidents, key risks and remediation progress
+        - Check that board challenge led to recorded actions
+      standards:
+        - NIST Cybersecurity Framework 2.0, Govern function (GV.OV, GV.RR)
+        - Interagency Guidelines Establishing Information Security Standards
+        - FFIEC IT Examination Handbook, Management booklet
+        - NYDFS 23 NYCRR Part 500 (for covered entities)
+      limitations: Oversight depends on the quality of information directors receive. Reporting that is too technical or too optimistic weakens it.
+      availability_note: Board oversight should explicitly include operational resilience of payment, settlement and customer-access services so that security decisions are weighed against availability obligations.
+    sources: [nist-csf-2, ffiec-it-handbook, ecfr, nydfs]
+    related:
+      - control:cyber-risk-strategy
+      - control:roles-and-accountability
+      - control:regulatory-compliance-management
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:glba"
+      - "GUIDED_BY regulation:nydfs-part-500"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+      - "GUIDED_BY regulation:sec-cybersecurity-disclosure-rule"
+    last_verified: 2026-12-20
+
+  - slug: cyber-risk-strategy
+    name: Cyber risk strategy and appetite
+    category: Govern
+    summary: A documented strategy sets the institution's cybersecurity priorities, risk appetite and tolerances, and connects them to business objectives and enterprise risk management.
+    details:
+      csf_function: Govern
+      objective: Give the security program a clear direction and a defined level of acceptable risk so that investment and decisions are consistent.
+      threats_addressed: [ransomware, third-party-compromise, destructive-attacks, ddos]
+      description: The strategy describes the institution's context, critical services, key threats and the outcomes it aims for, typically using a framework such as NIST CSF 2.0 profiles. It sets risk appetite statements and measurable tolerances, and links cyber risk into the enterprise risk register so it is managed alongside credit, market, liquidity and operational risk.
+      implementation_considerations:
+        - Build current and target profiles to identify and prioritise gaps
+        - Express tolerances in measures that matter, such as maximum tolerable disruption to critical services
+        - Integrate cyber risk with operational resilience and business continuity planning
+        - Revisit the strategy after major incidents, acquisitions or technology changes
+      roles:
+        - Chief information security officer
+        - Chief risk officer
+        - Business line leaders
+        - Board risk committee
+      evidence:
+        - Approved strategy and risk appetite statement
+        - Current and target framework profiles
+        - Enterprise risk register entries for cyber risk
+      verification:
+        - Confirm the strategy is approved, current and communicated
+        - Check that program investments map to identified gaps
+        - Review whether tolerances are monitored and breaches escalated
+      standards:
+        - NIST Cybersecurity Framework 2.0 (GV.OC, GV.RM)
+        - ISO/IEC 27001 (context and planning clauses)
+        - FFIEC IT Examination Handbook, Management booklet
+      limitations: A strategy is only useful if it shapes budgets and decisions. Strategies written mainly for examiners rarely change outcomes.
+      availability_note: Risk tolerances should recognise that some controls can slow or interrupt payment and trading flows, and set how those trade-offs are approved.
+    sources: [nist-csf-2, iso-27001, ffiec-it-handbook]
+    related:
+      - control:board-cyber-oversight
+      - control:risk-assessment
+      - control:business-impact-analysis
+      - guidance:operational-resilience-framework
+      - guidance:impact-tolerances
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: roles-and-accountability
+    name: Roles, responsibilities and accountability
+    category: Govern
+    summary: Cybersecurity roles are clearly assigned, from the accountable executive to system owners, so that every critical asset and process has someone responsible for protecting it.
+    details:
+      csf_function: Govern
+      objective: Prevent gaps and overlaps in responsibility for security decisions, operations and incident handling.
+      threats_addressed: [insider-threat, third-party-compromise, cloud-misconfiguration]
+      description: The institution designates a qualified individual or chief information security officer, defines responsibilities across technology, business lines, risk and audit (often described as three lines of defense), assigns owners for systems, data and third-party relationships, and documents segregation of duties for sensitive functions.
+      implementation_considerations:
+        - Use a responsibility matrix for key security processes
+        - Ensure system and data owners sit in the business, not only in technology
+        - Define segregation of duties for payments, privileged changes and approvals
+        - Make security responsibilities part of job descriptions and performance objectives
+      roles:
+        - Chief information security officer or qualified individual
+        - System and data owners
+        - Risk management and compliance
+        - Internal audit
+      evidence:
+        - Documented roles and responsibility matrix
+        - Designation of the qualified individual or CISO
+        - Segregation of duties matrix for sensitive processes
+      verification:
+        - Confirm roles are filled and known to staff
+        - Sample critical systems to confirm a named owner exists
+        - Test segregation of duties in access rights
+      standards:
+        - NIST Cybersecurity Framework 2.0 (GV.RR)
+        - FTC Safeguards Rule (qualified individual requirement)
+        - NYDFS 23 NYCRR Part 500 (CISO requirement, for covered entities)
+        - ISO/IEC 27001 (organizational roles)
+      limitations: Clear roles need adequate staffing and skills. Small institutions may combine roles and should compensate with independent review.
+      availability_note: Assign clear authority for decisions that trade availability against security, such as isolating a payment system during an incident.
+    sources: [nist-csf-2, ftc, nydfs, iso-27001]
+    related:
+      - control:board-cyber-oversight
+      - control:cyber-policy-framework
+      - threat:insider-threat
+      - "GUIDED_BY regulation:ftc-safeguards-rule"
+      - "GUIDED_BY regulation:nydfs-part-500"
+    last_verified: 2026-12-20
+
+  - slug: cyber-policy-framework
+    name: Cybersecurity policy framework
+    category: Govern
+    summary: Approved policies, standards and procedures state how the institution protects information and systems and what is expected of everyone who uses them.
+    details:
+      csf_function: Govern
+      objective: Provide a consistent, enforceable statement of security expectations across the institution and its service providers.
+      threats_addressed: [insider-threat, cloud-misconfiguration, phishing-social-engineering, data-breach]
+      description: The policy set usually covers information security, acceptable use, access control, data classification and handling, change management, vendor management, incident response, business continuity and customer data privacy. Policies are approved by senior management or the board, reviewed on a schedule and supported by detailed standards and procedures.
+      implementation_considerations:
+        - Keep top-level policies short, with technical standards beneath them
+        - Define an exception process with documented risk acceptance and expiry dates
+        - Map policies to regulatory requirements to show coverage
+        - Review after significant incidents, regulatory changes or technology shifts
+      roles:
+        - Chief information security officer
+        - Compliance and legal
+        - Policy owners in business and technology
+      evidence:
+        - Approved, dated policies with named owners
+        - Staff acknowledgement records
+        - Exception register
+      verification:
+        - Confirm review dates are within the stated interval
+        - Sample practice against policy
+        - Check that exceptions are approved and tracked to expiry
+      standards:
+        - NIST Cybersecurity Framework 2.0 (GV.PO)
+        - ISO/IEC 27001
+        - NYDFS 23 NYCRR Part 500 (cybersecurity policy, for covered entities)
+        - FFIEC IT Examination Handbook, Information Security booklet
+      limitations: A policy changes nothing by itself. It needs procedures, training, tools and follow-up.
+      availability_note: Policies should require that security changes affecting payment, settlement or market-facing systems go through change management with business and operations sign-off.
+    sources: [nist-csf-2, iso-27001, nydfs, ffiec-it-handbook]
+    related:
+      - control:roles-and-accountability
+      - control:regulatory-compliance-management
+      - control:security-awareness-training
+      - "GUIDED_BY regulation:nydfs-part-500"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: third-party-risk-management
+    name: Third-party risk management
+    category: Govern
+    summary: The institution identifies, assesses, contracts with, monitors and exits third-party relationships in proportion to the risk and criticality of each.
+    details:
+      csf_function: Govern
+      objective: Ensure that outsourcing does not reduce the security, resilience or compliance of services the institution provides to customers.
+      threats_addressed: [third-party-compromise, ransomware, data-breach, ddos]
+      description: Following the interagency guidance, the life cycle covers planning, due diligence, contract negotiation, ongoing monitoring and termination. Critical activities receive more rigorous oversight, including review of the provider's security, business continuity, subcontractors and financial condition, along with contractual rights to audit, incident notification and orderly exit.
+      implementation_considerations:
+        - Maintain a complete inventory of third parties and rate their criticality
+        - Include security, resilience and incident notification requirements in contracts
+        - Review independent assurance reports and follow up on exceptions
+        - Identify concentration risk where many critical services depend on one provider
+        - Plan and test exit or substitution for critical services
+      roles:
+        - Business relationship owners
+        - Third-party risk management function
+        - Information security and procurement
+        - Legal
+      evidence:
+        - Third-party inventory with criticality ratings
+        - Due diligence and ongoing monitoring records
+        - Contracts with security and notification clauses
+        - Exit plans for critical relationships
+      verification:
+        - Sample critical vendors for complete due diligence and current monitoring
+        - Confirm contract clauses meet policy
+        - Test that issues identified in monitoring were resolved
+      standards:
+        - Interagency Guidance on Third-Party Relationships, Risk Management (2023)
+        - NIST Cybersecurity Framework 2.0 (GV.SC)
+        - FFIEC IT Examination Handbook, Outsourcing Technology Services booklet
+        - EU Digital Operational Resilience Act (for EU-regulated entities)
+      limitations: Institutions often have limited leverage over very large providers and limited visibility into fourth parties.
+      availability_note: Due diligence for providers of payment, core processing and market services should confirm recovery capabilities and how the provider coordinates outages with clients.
+    sources: [federal-register, nist-csf-2, ffiec-it-handbook, eur-lex]
+    related:
+      - control:supply-chain-risk-management
+      - threat:third-party-compromise
+      - dependency:core-processing-providers
+      - dependency:cloud-services
+      - guidance:third-party-concentration-risk
+      - "GUIDED_BY regulation:interagency-tprm-guidance"
+      - "GUIDED_BY regulation:eu-dora"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: supply-chain-risk-management
+    name: Supply chain risk management
+    category: Govern
+    summary: The institution manages risks from the hardware, software and services it acquires, including the integrity of software updates and components built into its systems.
+    details:
+      csf_function: Govern
+      objective: Reduce the chance that compromised or faulty products and components introduce risk into critical systems.
+      threats_addressed: [third-party-compromise, destructive-attacks]
+      description: Cybersecurity supply chain risk management extends beyond vendor contracts to the products themselves. It covers secure acquisition requirements, software bills of materials, provenance of components, controlled update processes and planning for the failure of widely used products. Faulty updates from trusted vendors can cause widespread outages even without malicious intent.
+      implementation_considerations:
+        - Set security requirements in procurement for critical software and hardware
+        - Request software bills of materials and secure development attestations where appropriate
+        - Stage and test updates for critical systems where the vendor model allows it
+        - Track open-source components and their vulnerabilities
+      roles:
+        - Procurement
+        - Information security and architecture
+        - Application owners
+      evidence:
+        - Procurement security requirements
+        - Software bills of materials for critical applications
+        - Update and release management records
+      verification:
+        - Check critical acquisitions against requirements
+        - Confirm vulnerable components are identified and tracked
+      standards:
+        - NIST SP 800-161 Rev. 1
+        - NIST Cybersecurity Framework 2.0 (GV.SC)
+        - NIST SP 800-218 Secure Software Development Framework
+      limitations: Visibility into vendor development practices and component provenance is often limited.
+      availability_note: Staged deployment of vendor updates reduces the risk of a faulty update taking down payment or trading systems everywhere at once, but delays must be balanced against urgent security fixes.
+    sources: [nist-sp-800-161, nist-csf-2, nist-sp-800-218]
+    related:
+      - control:third-party-risk-management
+      - control:secure-software-development
+      - threat:third-party-compromise
+      - dependency:software-supply-chain
+      - "RELATED_TO incident:crowdstrike-outage-2024"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: regulatory-compliance-management
+    name: Regulatory compliance management
+    category: Govern
+    summary: The institution tracks the cybersecurity, privacy and resilience requirements that apply to it and shows how its controls meet them.
+    details:
+      csf_function: Govern
+      objective: Ensure legal and supervisory obligations are known, owned, implemented and evidenced.
+      threats_addressed: [data-breach, third-party-compromise]
+      description: Financial institutions face overlapping requirements from federal and state regulators, self-regulatory organizations, card networks and, for some firms, foreign regimes. A compliance management process maintains an inventory of obligations, maps them to controls and owners, monitors regulatory change and coordinates responses to examinations and findings.
+      implementation_considerations:
+        - Maintain a requirements register mapped to controls
+        - Use a common control framework to reduce duplicate testing
+        - Track regulatory changes and assess their impact early
+        - Manage examination findings to closure with evidence
+      roles:
+        - Compliance
+        - Legal
+        - Chief information security officer
+        - Internal audit
+      evidence:
+        - Obligations register and control mapping
+        - Regulatory change log
+        - Examination finding tracker
+      verification:
+        - Sample obligations for mapped controls and evidence
+        - Confirm findings are closed on time
+      standards:
+        - NIST Cybersecurity Framework 2.0 (GV.OC)
+        - FFIEC IT Examination Handbook
+        - ISO/IEC 27001 (compliance requirements)
+      limitations: Compliance is a baseline, not a guarantee of security or resilience.
+      availability_note: Compliance-driven changes to production systems should follow normal change management so that remediation does not cause outages.
+    sources: [nist-csf-2, ffiec-it-handbook, iso-27001]
+    related:
+      - control:cyber-policy-framework
+      - control:regulatory-incident-notification
+      - "GUIDED_BY regulation:glba"
+      - "GUIDED_BY regulation:nydfs-part-500"
+      - "GUIDED_BY regulation:regulation-sci"
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- Identify
+  - slug: asset-inventory
+    name: Asset inventory
+    category: Identify
+    summary: An accurate, maintained inventory of hardware, software, data, cloud resources and external connections, with an owner and criticality for each.
+    details:
+      csf_function: Identify
+      objective: Know what must be protected so that no critical system is overlooked.
+      threats_addressed: [cloud-misconfiguration, ransomware, third-party-compromise]
+      description: The inventory covers on-premises and cloud assets, end-user devices, applications, data stores, network connections and services provided by third parties. Each entry records its owner, location, criticality and the business services it supports, which feeds vulnerability management, incident response and recovery planning.
+      implementation_considerations:
+        - Combine automated discovery with business ownership records
+        - Link assets to the business services they support
+        - Include cloud resources and software-as-a-service applications
+        - Reconcile the inventory regularly and investigate unknown assets
+      roles:
+        - IT asset management
+        - System owners
+        - Cloud and infrastructure teams
+      evidence:
+        - Current inventory with owners and criticality
+        - Discovery scan results and reconciliation records
+      verification:
+        - Compare discovery results with the inventory
+        - Sample critical services and confirm their supporting assets are recorded
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.AM)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISO/IEC 27001 (Annex A asset controls)
+      limitations: Inventories drift quickly in dynamic cloud environments unless they are automated.
+      availability_note: Use passive or low-impact discovery on payment and trading networks and schedule active scans to avoid processing windows.
+    sources: [nist-csf-2, cisa-cpg, iso-27001]
+    related:
+      - control:data-classification
+      - control:vulnerability-management
+      - control:business-impact-analysis
+      - guidance:mapping-and-dependencies
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-20
+
+  - slug: data-classification
+    name: Data classification and handling
+    category: Identify
+    summary: Information is labelled by sensitivity, such as public, internal, confidential and restricted, and each level has defined handling, storage and retention rules.
+    details:
+      csf_function: Identify
+      objective: Apply protection in proportion to sensitivity, with the strongest safeguards for customer financial information.
+      threats_addressed: [data-breach, insider-threat, cloud-misconfiguration]
+      description: Classification identifies nonpublic personal information, cardholder data, authentication data and confidential business information, and maps where it is stored and processed. Handling rules set requirements for encryption, access, sharing, retention and disposal at each level.
+      implementation_considerations:
+        - Keep the scheme simple enough that staff can apply it
+        - Map data flows for the most sensitive categories
+        - Apply retention schedules and secure disposal
+        - Use automated discovery tools to find sensitive data in unexpected places
+      roles:
+        - Data owners
+        - Privacy and compliance
+        - Information security
+      evidence:
+        - Approved classification scheme and handling standard
+        - Data flow maps for sensitive data
+        - Retention and disposal records
+      verification:
+        - Sample repositories for correct labelling and controls
+        - Confirm disposal occurs according to schedule
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.AM, PR.DS)
+        - Interagency Guidelines Establishing Information Security Standards
+        - PCI DSS (cardholder data scope)
+        - ISO/IEC 27001 (information classification)
+      limitations: Classification is often applied inconsistently to unstructured data such as email and file shares.
+      availability_note: Data protection tools that inspect or block traffic should be tuned and tested so that they do not interrupt legitimate payment files or market data feeds.
+    sources: [nist-csf-2, ecfr, pci-ssc, iso-27001]
+    related:
+      - control:asset-inventory
+      - control:encryption-at-rest-and-in-transit
+      - threat:data-breach
+      - "GUIDED_BY regulation:glba"
+      - "GUIDED_BY regulation:pci-dss"
+      - "GUIDED_BY regulation:regulation-s-p"
+    last_verified: 2026-12-20
+
+  - slug: risk-assessment
+    name: Cyber risk assessment
+    category: Identify
+    summary: The institution regularly identifies threats and vulnerabilities, estimates the likelihood and impact of harm, and decides how to treat each risk.
+    details:
+      csf_function: Identify
+      objective: Base security decisions on a documented understanding of the risks the institution actually faces.
+      threats_addressed: [ransomware, third-party-compromise, data-breach, account-takeover]
+      description: Risk assessments consider the institution's services, assets, threats, vulnerabilities and existing controls. They are performed periodically and when significant changes occur, and their results drive risk treatment plans, control priorities and reporting to management and the board.
+      implementation_considerations:
+        - Use a consistent, documented methodology
+        - Include threat intelligence relevant to financial services
+        - Assess new products, technologies and third parties before launch
+        - Track risk treatment decisions and residual risk acceptance
+      roles:
+        - Information security risk function
+        - Business and system owners
+        - Enterprise risk management
+      evidence:
+        - Risk assessment methodology and completed assessments
+        - Risk register and treatment plans
+        - Risk acceptance approvals
+      verification:
+        - Confirm assessments are current and cover critical services
+        - Check that high risks have treatment plans with owners and dates
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.RA)
+        - NIST SP 800-30 Rev. 1
+        - FTC Safeguards Rule (written risk assessment)
+        - NYDFS 23 NYCRR Part 500 (risk assessment, for covered entities)
+      limitations: Risk assessments can become checklist exercises that understate novel or correlated risks.
+      availability_note: Include availability and integrity impacts on payment, clearing and settlement processes alongside confidentiality.
+    sources: [nist-csf-2, nist-sp-800-30, ftc, nydfs]
+    related:
+      - control:business-impact-analysis
+      - control:threat-intelligence-sharing
+      - control:cyber-risk-strategy
+      - "GUIDED_BY regulation:ftc-safeguards-rule"
+      - "GUIDED_BY regulation:nydfs-part-500"
+    last_verified: 2026-12-20
+
+  - slug: business-impact-analysis
+    name: Business impact analysis
+    category: Identify
+    summary: A structured analysis of which business services matter most, how quickly they must be restored and what they depend on.
+    details:
+      csf_function: Identify
+      objective: Set recovery priorities and objectives based on consequences for customers, markets and the institution.
+      threats_addressed: [ransomware, ddos, destructive-attacks, third-party-compromise]
+      description: The analysis identifies critical business services and the people, processes, technology, data, facilities and third parties that support them. It establishes recovery time and recovery point objectives, and for operational resilience frameworks, impact tolerances for the maximum tolerable disruption to important business services.
+      implementation_considerations:
+        - Start from the customer or market outcome, not the system
+        - Map end-to-end dependencies, including third and fourth parties
+        - Align recovery objectives with settlement deadlines and market hours
+        - Refresh the analysis after material changes
+      roles:
+        - Business continuity management
+        - Business line leaders
+        - Technology and operations
+      evidence:
+        - Approved business impact analysis
+        - Dependency maps for critical services
+        - Recovery objectives and impact tolerances
+      verification:
+        - Confirm recovery capabilities meet stated objectives through testing
+        - Check dependency maps against the asset inventory
+      standards:
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+        - ISO 22301
+        - Interagency Paper on Sound Practices to Strengthen Operational Resilience (2020)
+      limitations: Analyses that rely only on interviews can miss hidden technical dependencies.
+      availability_note: The analysis is the main tool for deciding which payment and market services receive the most resilient architecture and fastest recovery.
+    sources: [ffiec-it-handbook, iso-22301, frb-supervision]
+    related:
+      - control:recovery-planning
+      - control:asset-inventory
+      - guidance:important-business-services
+      - guidance:impact-tolerances
+      - guidance:business-continuity-planning
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: threat-intelligence-sharing
+    name: Threat intelligence and information sharing
+    category: Identify
+    summary: The institution gathers, analyses and shares information about threats with peers, sector organizations and government partners, and uses it to improve defenses.
+    details:
+      csf_function: Identify
+      objective: Learn about relevant threats early and turn that knowledge into timely defensive action.
+      threats_addressed: [ransomware, ddos, phishing-social-engineering, banking-malware, synthetic-identity-deepfakes]
+      description: Financial institutions share threat information through FS-ISAC, government partners such as Treasury, CISA and the FBI, and sector coordination bodies. Intelligence is prioritised by relevance and fed into detection rules, vulnerability management, fraud controls and exercises.
+      implementation_considerations:
+        - Join relevant sharing communities and define what can be shared and how
+        - Prioritise intelligence by relevance to the institution's technology and services
+        - Integrate indicators into security tools with appropriate vetting
+        - Contribute back anonymised observations where possible
+      roles:
+        - Threat intelligence or security operations team
+        - Fraud teams
+        - Legal (for sharing agreements)
+      evidence:
+        - Membership and sharing agreements
+        - Records of intelligence received and actions taken
+      verification:
+        - Sample recent alerts and confirm they were assessed and acted on
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.RA)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - FFIEC IT Examination Handbook, Information Security booklet
+      limitations: Intelligence volume can overwhelm small teams. Relevance and actionability matter more than quantity.
+      availability_note: Test automated blocking based on shared indicators before enforcing it on payment and market connections to avoid blocking legitimate counterparties.
+    sources: [fs-isac, treasury-ocip, cisa-cpg, nist-csf-2]
+    related:
+      - control:risk-assessment
+      - control:security-monitoring
+      - org:fs-isac
+      - org:treasury-ocip
+      - org:cisa
+      - guidance:sector-exercises
+    last_verified: 2026-12-20
+
+  - slug: vulnerability-management
+    name: Vulnerability management
+    category: Identify
+    summary: A continuous process to find, prioritise and fix security weaknesses in systems, applications and configurations.
+    details:
+      csf_function: Identify
+      objective: Reduce exploitable weaknesses, prioritising those that are known to be exploited or that affect critical services.
+      threats_addressed: [ransomware, data-breach, cloud-misconfiguration, destructive-attacks]
+      description: The process combines authenticated scanning, application testing, penetration testing and vendor advisories. Findings are prioritised using exploitability, exposure and asset criticality, with particular urgency for vulnerabilities in CISA's Known Exploited Vulnerabilities catalog and on internet-facing systems.
+      implementation_considerations:
+        - Cover infrastructure, applications, cloud and third-party components
+        - Set remediation time frames by severity and exposure
+        - Track exceptions with compensating controls and expiry dates
+        - Perform independent penetration testing of critical systems
+      roles:
+        - Vulnerability management team
+        - System and application owners
+        - Security testing providers
+      evidence:
+        - Scan coverage reports and remediation metrics
+        - Penetration test reports and remediation plans
+        - Exception register
+      verification:
+        - Measure time to remediate against targets
+        - Confirm known exploited vulnerabilities are addressed promptly
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.RA)
+        - CISA Known Exploited Vulnerabilities catalog
+        - PCI DSS (vulnerability scanning and penetration testing)
+        - NYDFS 23 NYCRR Part 500 (vulnerability management, for covered entities)
+      limitations: Scanners miss logic flaws and some misconfigurations. Remediation depends on owners having time and authority to change systems.
+      availability_note: Schedule intrusive scans and tests of payment, core banking and trading systems outside processing windows and coordinate with operations.
+    sources: [nist-csf-2, cisa-kev, pci-ssc, nydfs]
+    related:
+      - control:patch-management
+      - control:asset-inventory
+      - control:secure-configuration
+      - "GUIDED_BY regulation:pci-dss"
+      - "GUIDED_BY regulation:nydfs-part-500"
+    last_verified: 2026-12-20
+
+  # ----------------------------------------------------------------- Protect
+  - slug: multi-factor-authentication
+    name: Multifactor authentication
+    category: Protect
+    summary: Users prove their identity with two or more different kinds of evidence, such as a password plus a security key or authenticator app, before they can access systems.
+    details:
+      csf_function: Protect
+      objective: Prevent stolen or guessed passwords from being enough to access systems, email or remote services.
+      threats_addressed: [ransomware, business-email-compromise, account-takeover, phishing-social-engineering]
+      description: Multifactor authentication is applied to remote access, email, cloud administration, privileged accounts and access to sensitive data. Phishing-resistant methods, such as FIDO2 security keys or passkeys and certificate-based authentication, give stronger protection than codes sent by text message.
+      implementation_considerations:
+        - Prioritise remote access, email, privileged and cloud administrator accounts
+        - Move toward phishing-resistant methods for high-risk users
+        - Protect account recovery processes, which are a common weak point
+        - Monitor for repeated push requests and unusual enrolment changes
+      roles:
+        - Identity and access management team
+        - Infrastructure and cloud teams
+        - Help desk
+      evidence:
+        - Configuration showing enforcement on in-scope systems
+        - Coverage reports and documented exceptions
+      verification:
+        - Test that in-scope systems refuse access without a second factor
+        - Review exceptions and confirm compensating controls
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.AA)
+        - NIST SP 800-63 digital identity guidelines
+        - FFIEC guidance on authentication and access to financial institution services and systems (2021)
+        - NYDFS 23 NYCRR Part 500 (multifactor authentication, for covered entities)
+        - PCI DSS (multifactor authentication into the cardholder data environment)
+      limitations: Weaker methods can be defeated by real-time phishing or by persuading users to approve prompts.
+      availability_note: Provide resilient break-glass access for operators of payment and trading systems so that an authentication outage does not block critical processing.
+    sources: [nist-csf-2, nist-sp-800-63, ffiec, nydfs, pci-ssc]
+    related:
+      - control:privileged-access-management
+      - control:customer-authentication
+      - threat:account-takeover
+      - threat:phishing-social-engineering
+      - technology:identity-and-access-management
+      - "GUIDED_BY regulation:nydfs-part-500"
+      - "GUIDED_BY regulation:ftc-safeguards-rule"
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Protect
+    summary: Administrative and other powerful accounts are tightly controlled, monitored and granted only when needed.
+    details:
+      csf_function: Protect
+      objective: Reduce the damage an intruder or malicious insider can do with administrative access.
+      threats_addressed: [ransomware, insider-threat, destructive-attacks, third-party-compromise]
+      description: Privileged access management vaults administrative credentials, issues just-in-time access, records privileged sessions and separates administrative accounts from everyday accounts. It covers infrastructure, databases, cloud consoles, mainframes and service accounts used by applications.
+      implementation_considerations:
+        - Inventory all privileged and service accounts
+        - Remove standing privileges and use time-limited elevation
+        - Use dedicated, hardened administrative workstations
+        - Rotate credentials automatically and record sessions for critical systems
+      roles:
+        - Identity and access management team
+        - System administrators
+        - Security operations
+      evidence:
+        - Privileged account inventory
+        - Vault and session recording configuration
+        - Access reviews of privileged accounts
+      verification:
+        - Confirm no unmanaged privileged accounts exist on critical systems
+        - Review session logs for unauthorised activity
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.AA)
+        - NIST SP 800-53 Rev. 5 (AC-6 least privilege)
+        - NYDFS 23 NYCRR Part 500 (privileged access, for covered entities)
+      limitations: Service accounts embedded in legacy applications can be hard to bring under management.
+      availability_note: Design emergency access procedures so that administrators can reach payment and market systems during an incident without bypassing logging.
+    sources: [nist-csf-2, nist-sp-800-53, nydfs]
+    related:
+      - control:least-privilege-access
+      - control:multi-factor-authentication
+      - control:insider-risk-monitoring
+      - technology:identity-and-access-management
+      - technology:mainframe-platforms
+      - "GUIDED_BY regulation:nydfs-part-500"
+    last_verified: 2026-12-20
+
+  - slug: least-privilege-access
+    name: Least privilege and access reviews
+    category: Protect
+    summary: People and systems receive only the access they need for their role, and that access is reviewed and removed when it is no longer needed.
+    details:
+      csf_function: Protect
+      objective: Limit exposure of customer data and critical functions to those with a legitimate need.
+      threats_addressed: [insider-threat, data-breach, ransomware]
+      description: Access is granted through role-based or attribute-based models, approved by data or system owners, and reviewed periodically. Joiner, mover and leaver processes ensure that access changes promptly when people change roles or leave, and segregation of duties prevents one person from completing sensitive transactions alone.
+      implementation_considerations:
+        - Define roles aligned with job functions
+        - Automate provisioning and deprovisioning from human resources records
+        - Run periodic access certifications by owners
+        - Enforce segregation of duties for payments and approvals
+      roles:
+        - Identity and access management team
+        - Managers and data owners
+        - Human resources
+      evidence:
+        - Role definitions and access approval records
+        - Access review results and remediation
+        - Leaver deprovisioning records
+      verification:
+        - Sample leavers to confirm timely removal
+        - Test for segregation-of-duties conflicts
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.AA)
+        - NIST SP 800-53 Rev. 5 (AC family)
+        - PCI DSS (restrict access by business need to know)
+      limitations: Role models degrade over time as people accumulate access.
+      availability_note: Coordinate access changes for operators of payment and trading systems with shift schedules to avoid locking out staff during critical processing.
+    sources: [nist-csf-2, nist-sp-800-53, pci-ssc]
+    related:
+      - control:privileged-access-management
+      - control:roles-and-accountability
+      - threat:insider-threat
+      - technology:identity-and-access-management
+    last_verified: 2026-12-20
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Protect
+    summary: Networks are divided into zones so that critical systems, such as payment, core banking and trading environments, are separated from general user networks and from each other.
+    details:
+      csf_function: Protect
+      objective: Contain intrusions and limit the spread of malware to critical systems.
+      threats_addressed: [ransomware, destructive-attacks, third-party-compromise, banking-malware]
+      description: Segmentation uses firewalls, virtual networks, cloud security groups and access policies to permit only approved communication between zones. High-value environments, such as payment messaging interfaces, the cardholder data environment and settlement systems, are isolated with tightly controlled entry points.
+      implementation_considerations:
+        - Define zones based on criticality and data sensitivity
+        - Document approved flows and deny everything else
+        - Use jump hosts and controlled access for administration
+        - Review firewall rules regularly and remove unused rules
+      roles:
+        - Network engineering
+        - Security architecture
+        - Application owners
+      evidence:
+        - Network diagrams and zone definitions
+        - Firewall rule sets and review records
+      verification:
+        - Test that disallowed paths are blocked
+        - Validate segmentation for in-scope payment card environments
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.IR)
+        - PCI DSS (network security controls and segmentation testing)
+        - Swift Customer Security Controls Framework (for Swift users)
+        - NIST SP 800-207 Zero Trust Architecture
+      limitations: Flat legacy networks and many exceptions can erode segmentation over time.
+      availability_note: Introduce segmentation changes in stages with traffic analysis first, so that legitimate payment and market data flows are not blocked.
+    sources: [nist-csf-2, pci-ssc, swift, nist-sp-800-207]
+    related:
+      - control:zero-trust-architecture
+      - control:secure-configuration
+      - threat:ransomware
+      - technology:payment-hub
+      - technology:swift-messaging
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: encryption-at-rest-and-in-transit
+    name: Encryption at rest and in transit
+    category: Protect
+    summary: Sensitive data is encrypted when stored and when sent across networks, so that it stays protected even if storage or traffic is intercepted.
+    details:
+      csf_function: Protect
+      objective: Protect the confidentiality and integrity of customer and financial data throughout its life cycle.
+      threats_addressed: [data-breach, cloud-misconfiguration, atm-and-card-fraud]
+      description: Data is encrypted using current, validated algorithms and protocols, such as TLS for data in transit and strong encryption for databases, storage and backups. Card data receives additional protection through point-to-point encryption and tokenization, and PIN processing relies on hardware security modules.
+      implementation_considerations:
+        - Encrypt customer information at rest and over external and internal networks
+        - Use validated cryptographic modules for sensitive functions
+        - Retire weak protocols and algorithms
+        - Plan for migration to post-quantum cryptography
+      roles:
+        - Security architecture and cryptography team
+        - Infrastructure and application teams
+      evidence:
+        - Encryption standards and configuration records
+        - Inventory of cryptographic use
+      verification:
+        - Scan for weak protocols and unencrypted sensitive data stores
+        - Review encryption coverage for backups and cloud storage
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.DS)
+        - FIPS 140-3 validated cryptographic modules
+        - PCI DSS (protect stored account data and transmissions)
+        - FTC Safeguards Rule and NYDFS 23 NYCRR Part 500 encryption requirements
+      limitations: Encryption does not protect data from someone who has legitimate access or stolen credentials.
+      availability_note: Plan certificate renewals and cryptographic changes with operations, as expired certificates or protocol mismatches can interrupt payment and market connections.
+    sources: [nist-csf-2, nist-fips-140-3, pci-ssc, ftc, nydfs]
+    related:
+      - control:key-management
+      - control:data-classification
+      - technology:hardware-security-modules
+      - technology:post-quantum-cryptography
+      - dependency:cryptographic-infrastructure
+      - "GUIDED_BY regulation:pci-dss"
+      - "GUIDED_BY regulation:ftc-safeguards-rule"
+    last_verified: 2026-12-20
+
+  - slug: key-management
+    name: Cryptographic key management
+    category: Protect
+    summary: Encryption keys and certificates are generated, stored, rotated and retired securely, typically using hardware security modules for the most sensitive keys.
+    details:
+      csf_function: Protect
+      objective: Ensure that encryption remains effective by protecting the keys that it depends on.
+      threats_addressed: [data-breach, atm-and-card-fraud]
+      description: Key management covers the full life cycle of keys and certificates, including generation, distribution, storage, use, rotation, backup, recovery and destruction. Payment keys and PINs are handled in hardware security modules under dual control and split knowledge.
+      implementation_considerations:
+        - Maintain an inventory of keys and certificates and their owners
+        - Use hardware security modules for high-value keys
+        - Automate certificate renewal and monitor expiry
+        - Apply dual control and split knowledge to sensitive key ceremonies
+      roles:
+        - Cryptography or key management team
+        - Payment operations
+        - Security architecture
+      evidence:
+        - Key and certificate inventory
+        - Key ceremony records
+        - Rotation and expiry monitoring reports
+      verification:
+        - Audit key management procedures against policy
+        - Confirm no keys are stored in plain text
+      standards:
+        - NIST SP 800-57 Part 1 Rev. 5
+        - FIPS 140-3
+        - PCI PIN Security Requirements
+        - ANSI X9 standards for financial services key management
+      limitations: Key management errors, such as lost keys, can make data unrecoverable.
+      availability_note: Expired or mismanaged certificates are a common cause of outages. Automated monitoring and tested recovery of keys protect availability as well as security.
+    sources: [nist-sp-800-57, nist-fips-140-3, pci-ssc]
+    related:
+      - control:encryption-at-rest-and-in-transit
+      - technology:hardware-security-modules
+      - technology:post-quantum-cryptography
+      - dependency:cryptographic-infrastructure
+    last_verified: 2026-12-20
+
+  - slug: secure-software-development
+    name: Secure software development
+    category: Protect
+    summary: Software built or customised by the institution is designed, coded, tested and released using security practices that reduce vulnerabilities and unsafe changes.
+    details:
+      csf_function: Protect
+      objective: Prevent security flaws and faulty releases from reaching production systems.
+      threats_addressed: [data-breach, third-party-compromise, account-takeover]
+      description: Secure development integrates threat modelling, secure coding standards, code review, automated security testing, dependency management and controlled release processes into the software life cycle. For trading and payment systems, rigorous testing and deployment controls also guard against operational failures from faulty code.
+      implementation_considerations:
+        - Adopt a recognised framework such as the NIST Secure Software Development Framework
+        - Include security testing in build pipelines
+        - Manage open-source dependencies and their vulnerabilities
+        - Use staged deployment, automated rollback and kill switches for high-risk systems
+      roles:
+        - Software engineering
+        - Application security
+        - Release management
+      evidence:
+        - Secure development standards
+        - Testing results and code review records
+        - Release approvals and change records
+      verification:
+        - Sample releases for required testing and approvals
+        - Track vulnerability findings from production back to their root causes
+      standards:
+        - NIST SP 800-218 Secure Software Development Framework
+        - FFIEC IT Examination Handbook, Development, Acquisition, and Maintenance booklet
+        - PCI Secure Software Standard (for payment software)
+        - OWASP application security resources
+      limitations: Secure development reduces but does not eliminate defects. Legacy code may predate current practices.
+      availability_note: Deployment controls for trading and payment systems, such as staged rollout and tested rollback, prevent a faulty release from causing market or payment disruption.
+    sources: [nist-sp-800-218, ffiec-it-handbook, pci-ssc, owasp-api-security]
+    related:
+      - control:api-security
+      - control:supply-chain-risk-management
+      - "RELATED_TO incident:knight-capital-2012"
+      - technology:order-management-system
+      - "GUIDED_BY regulation:regulation-sci"
+    last_verified: 2026-12-20
+
+  - slug: api-security
+    name: API security
+    category: Protect
+    summary: Application programming interfaces that connect apps, partners and data aggregators are authenticated, authorised, monitored and protected against abuse.
+    details:
+      csf_function: Protect
+      objective: Allow secure data sharing and digital services without exposing customer data or account functions.
+      threats_addressed: [account-takeover, data-breach, third-party-compromise]
+      description: API security includes an inventory of APIs, strong authentication such as OAuth 2.0 with scoped tokens, object-level authorisation checks, input validation, rate limiting and monitoring. It is increasingly important as institutions offer open banking interfaces and embed services in partner platforms.
+      implementation_considerations:
+        - Maintain an inventory of internal, partner and public APIs
+        - Use token-based access with limited scopes and lifetimes
+        - Check authorisation on every request for every object
+        - Apply rate limiting and monitor for abuse patterns
+      roles:
+        - API platform team
+        - Application security
+        - Partner and product teams
+      evidence:
+        - API inventory and specifications
+        - Security testing results for APIs
+        - Gateway configuration and logs
+      verification:
+        - Test APIs for broken authorisation and excessive data exposure
+        - Confirm undocumented APIs are identified and retired
+      standards:
+        - OWASP API Security Top 10
+        - NIST Cybersecurity Framework 2.0 (PR.AA, PR.PS)
+        - CFPB personal financial data rights rule (Section 1033), where applicable
+      limitations: APIs change frequently. Security testing must keep pace with releases.
+      availability_note: Rate limits and blocking rules should be tuned so they stop abuse without interrupting legitimate partners, aggregators and payment flows.
+    sources: [owasp-api-security, nist-csf-2, cfpb]
+    related:
+      - control:secure-software-development
+      - control:customer-authentication
+      - technology:open-banking-apis
+      - technology:embedded-finance
+      - "GUIDED_BY regulation:cfpb-section-1033-rule"
+    last_verified: 2026-12-20
+
+  - slug: email-authentication
+    name: Email authentication and filtering
+    category: Protect
+    summary: SPF, DKIM and DMARC prevent criminals from sending email that appears to come from the institution's domains, and filtering blocks malicious messages before they reach staff.
+    details:
+      csf_function: Protect
+      objective: Reduce impersonation of the institution and the volume of malicious email reaching employees.
+      threats_addressed: [business-email-compromise, phishing-social-engineering]
+      description: Sender Policy Framework (SPF) and DomainKeys Identified Mail (DKIM) allow receiving systems to check whether email is legitimately sent for a domain, and DMARC tells receivers what to do with mail that fails. Inbound filtering, link and attachment analysis and external sender banners add further protection.
+      implementation_considerations:
+        - Inventory all domains and services that send email on the institution's behalf
+        - Move DMARC toward an enforcing policy after monitoring reports
+        - Protect parked and unused domains from spoofing
+        - Monitor for look-alike domains
+      roles:
+        - Messaging and email team
+        - Security operations
+        - Marketing and vendors that send email
+      evidence:
+        - DNS records for SPF, DKIM and DMARC
+        - DMARC aggregate reports
+        - Filtering configuration
+      verification:
+        - Confirm DMARC is at enforcement on primary domains
+        - Review filtering effectiveness metrics
+      standards:
+        - RFC 7489 (DMARC)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (PR.PS)
+      limitations: Email authentication does not stop look-alike domains or compromised legitimate accounts.
+      availability_note: Move to enforcement gradually using reports so that legitimate statements, notices and payment confirmations from third-party senders are not rejected.
+    sources: [rfc-7489-dmarc, cisa-cpg, nist-csf-2]
+    related:
+      - control:security-awareness-training
+      - threat:business-email-compromise
+      - threat:phishing-social-engineering
+    last_verified: 2026-12-20
+
+  - slug: endpoint-protection
+    name: Endpoint protection
+    category: Protect
+    summary: Workstations, servers and mobile devices are protected with anti-malware, application control, device encryption and hardened configurations.
+    details:
+      csf_function: Protect
+      objective: Prevent malicious software from running on devices used to access financial systems.
+      threats_addressed: [ransomware, banking-malware, phishing-social-engineering]
+      description: Endpoint protection combines anti-malware, application allow-listing for sensitive systems, host firewalls, disk encryption, browser and macro restrictions and mobile device management. Payment operator and administrator workstations receive the strictest controls.
+      implementation_considerations:
+        - Deploy protection to all managed endpoints and monitor coverage
+        - Use application allow-listing on payment and administrative workstations
+        - Disable macros and unnecessary scripting where possible
+        - Manage mobile devices that access institution data
+      roles:
+        - Endpoint engineering
+        - Security operations
+      evidence:
+        - Coverage reports and configuration baselines
+        - Allow-listing policies for sensitive workstations
+      verification:
+        - Compare coverage to the asset inventory
+        - Test that unauthorised software is blocked on sensitive systems
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.PS)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - PCI DSS (protect systems from malicious software)
+      limitations: Determined intruders may evade signature-based tools; detection and response remain necessary.
+      availability_note: Test endpoint agent updates on representative systems before broad deployment to payment and trading environments, and keep rollback procedures ready.
+    sources: [nist-csf-2, cisa-cpg, pci-ssc]
+    related:
+      - control:endpoint-detection-response
+      - control:secure-configuration
+      - threat:banking-malware
+      - "RELATED_TO incident:crowdstrike-outage-2024"
+    last_verified: 2026-12-20
+
+  - slug: patch-management
+    name: Patch management
+    category: Protect
+    summary: Security updates for operating systems, applications and devices are tested and applied within defined time frames based on risk.
+    details:
+      csf_function: Protect
+      objective: Close known vulnerabilities before they can be exploited.
+      threats_addressed: [ransomware, banking-malware, data-breach]
+      description: Patch management plans, tests, deploys and verifies updates across the environment, prioritising internet-facing and critical systems and vulnerabilities known to be exploited. Where patches cannot be applied promptly, compensating controls are documented.
+      implementation_considerations:
+        - Define patch time frames by severity and exposure
+        - Maintain test environments representative of critical systems
+        - Use maintenance windows agreed with business owners
+        - Track unsupported software and plan its replacement
+      roles:
+        - Infrastructure and application teams
+        - Change management
+        - Vulnerability management
+      evidence:
+        - Patch compliance reports
+        - Change records and exception approvals
+      verification:
+        - Measure patch latency against targets
+        - Confirm exceptions have compensating controls
+      standards:
+        - NIST SP 800-40 Rev. 4
+        - NIST Cybersecurity Framework 2.0 (PR.PS)
+        - PCI DSS (install applicable security patches)
+      limitations: Legacy and vendor-managed systems may not support timely patching.
+      availability_note: Coordinate patching of payment, settlement and trading systems with processing calendars and settlement deadlines, using redundant nodes so that services remain available.
+    sources: [nist-sp-800-40, nist-csf-2, pci-ssc]
+    related:
+      - control:vulnerability-management
+      - control:secure-configuration
+      - "GUIDED_BY regulation:pci-dss"
+    last_verified: 2026-12-20
+
+  - slug: secure-configuration
+    name: Secure configuration and change management
+    category: Protect
+    summary: Systems are built to approved, hardened baselines, and changes are reviewed, tested, approved and recorded before they reach production.
+    details:
+      csf_function: Protect
+      objective: Reduce weaknesses from insecure defaults and prevent unauthorised or untested changes.
+      threats_addressed: [cloud-misconfiguration, data-breach, ransomware]
+      description: Secure baselines disable unnecessary services, enforce strong settings and are monitored for drift. Change management requires risk assessment, testing, approval and back-out plans, with emergency change procedures for urgent fixes.
+      implementation_considerations:
+        - Adopt hardening benchmarks and tailor them to the environment
+        - Manage configuration as code where possible
+        - Detect and correct configuration drift automatically
+        - Review changes to critical systems with business and operations owners
+      roles:
+        - Infrastructure engineering
+        - Change advisory board
+        - Application owners
+      evidence:
+        - Approved baselines and drift reports
+        - Change records with approvals and test results
+      verification:
+        - Compare live configurations to baselines
+        - Sample changes for required approvals
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.PS)
+        - NIST SP 800-53 Rev. 5 (CM family)
+        - PCI DSS (secure configurations)
+        - FFIEC IT Examination Handbook, Architecture, Infrastructure, and Operations booklet
+      limitations: Strict change control can slow urgent security fixes if emergency procedures are not well defined.
+      availability_note: Change windows and back-out plans for payment and market systems protect availability; hardening changes should be tested in representative environments first.
+    sources: [nist-csf-2, nist-sp-800-53, pci-ssc, ffiec-it-handbook]
+    related:
+      - control:cloud-security-posture
+      - control:patch-management
+      - threat:cloud-misconfiguration
+      - "GUIDED_BY regulation:regulation-sci"
+    last_verified: 2026-12-20
+
+  - slug: cloud-security-posture
+    name: Cloud security posture management
+    category: Protect
+    summary: Cloud accounts and services are continuously checked against secure configuration policies, with automatic alerts or fixes for risky settings.
+    details:
+      csf_function: Protect
+      objective: Prevent and quickly correct misconfigurations in cloud environments.
+      threats_addressed: [cloud-misconfiguration, data-breach]
+      description: Posture management tools evaluate cloud resources, identities and network settings against policy, flagging exposures such as public storage, excessive permissions or missing logging. Combined with policy-as-code in deployment pipelines, they help institutions meet their responsibilities under the cloud shared responsibility model.
+      implementation_considerations:
+        - Define clear responsibilities between the institution and each provider
+        - Enforce guardrails at the organization level of cloud accounts
+        - Integrate policy checks into infrastructure-as-code pipelines
+        - Review identity permissions regularly with tooling
+      roles:
+        - Cloud platform team
+        - Cloud security
+        - Application teams
+      evidence:
+        - Posture management reports and remediation records
+        - Guardrail policies
+      verification:
+        - Track time to remediate high-risk findings
+        - Test that guardrails block prohibited configurations
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.PS, ID.AM)
+        - FFIEC statement on security in a cloud computing environment (2020)
+        - Treasury report on cloud adoption in financial services (2023)
+      limitations: Tools find known misconfiguration patterns but cannot judge business context without tuning.
+      availability_note: Automatic remediation should be tested before being enabled for production payment or trading workloads to avoid unintended outages.
+    sources: [nist-csf-2, ffiec, treasury-cloud-report]
+    related:
+      - control:secure-configuration
+      - control:asset-inventory
+      - threat:cloud-misconfiguration
+      - technology:cloud-infrastructure
+      - dependency:cloud-services
+    last_verified: 2026-12-20
+
+  - slug: security-awareness-training
+    name: Security awareness training
+    category: Protect
+    summary: Staff learn to recognise and report phishing, social engineering and fraud attempts, and understand their responsibilities for protecting customer information.
+    details:
+      csf_function: Protect
+      objective: Make the workforce an active layer of defense against social engineering and fraud.
+      threats_addressed: [phishing-social-engineering, business-email-compromise, authorized-push-payment-fraud, synthetic-identity-deepfakes, insider-threat]
+      description: Training is role-based, with extra content for payment operators, call-center staff, executives and administrators. It covers phishing, verification of payment requests, AI-enabled impersonation, data handling and incident reporting, and is reinforced with simulations and timely updates on current scams.
+      implementation_considerations:
+        - Tailor content to roles with higher exposure
+        - Use positive reinforcement and make reporting easy
+        - Update material with current fraud and scam typologies
+        - Measure reporting rates, not only click rates
+      roles:
+        - Security awareness program
+        - Fraud and compliance teams
+        - Managers
+      evidence:
+        - Training completion records
+        - Simulation results and reporting metrics
+      verification:
+        - Confirm completion for all staff and contractors in scope
+        - Track trends in reporting and simulation performance
+      standards:
+        - NIST Cybersecurity Framework 2.0 (PR.AT)
+        - FTC Safeguards Rule (security awareness training)
+        - NYDFS 23 NYCRR Part 500 (training, for covered entities)
+      limitations: Training reduces but cannot eliminate human error. Technical controls must assume some attacks succeed.
+      availability_note: Train operations staff on contingency procedures so they can keep critical payment and customer services running during incidents.
+    sources: [nist-csf-2, ftc, nydfs]
+    related:
+      - control:email-authentication
+      - control:payment-verification-procedures
+      - threat:phishing-social-engineering
+      - course:financial-cybersecurity-fundamentals
+      - course:fraud-prevention-fundamentals
+    last_verified: 2026-12-20
+
+  - slug: customer-authentication
+    name: Customer authentication
+    category: Protect
+    summary: Customers are authenticated with layered, risk-based methods in digital channels and contact centers, with stronger checks for high-risk actions.
+    details:
+      csf_function: Protect
+      objective: Keep customer accounts in the hands of the right people without making legitimate access unnecessarily hard.
+      threats_addressed: [account-takeover, banking-malware, synthetic-identity-deepfakes, authorized-push-payment-fraud, atm-and-card-fraud]
+      description: Customer authentication combines something the customer knows, has or is with device, behavioural and contextual signals. Step-up checks apply to adding payees, changing contact details or making large transfers, and contact centers use verification procedures that resist social engineering.
+      implementation_considerations:
+        - Offer phishing-resistant options such as passkeys
+        - Use device and behavioural signals to assess risk in each session
+        - Protect account recovery and contact-detail changes
+        - Avoid knowledge-based questions whose answers are easy to find
+      roles:
+        - Digital channels product teams
+        - Fraud strategy
+        - Contact center operations
+      evidence:
+        - Authentication standards by channel and risk level
+        - Fraud loss and false positive metrics
+      verification:
+        - Test step-up triggers for high-risk actions
+        - Review account takeover cases for control gaps
+      standards:
+        - FFIEC guidance on authentication and access to financial institution services and systems (2021)
+        - NIST SP 800-63 digital identity guidelines
+        - EMV 3-D Secure for card-not-present transactions
+      limitations: Strong authentication does not stop scams in which customers are persuaded to authorise payments themselves.
+      availability_note: Provide fallback authentication paths so customers can still access funds if a primary method or provider is unavailable.
+    sources: [ffiec, nist-sp-800-63, emvco]
+    related:
+      - control:multi-factor-authentication
+      - control:fraud-monitoring
+      - threat:account-takeover
+      - technology:online-banking-platform
+      - technology:mobile-banking
+      - technology:identity-and-access-management
+    last_verified: 2026-12-20
+
+  - slug: payment-verification-procedures
+    name: Payment verification procedures
+    category: Protect
+    summary: Payments and changes to payment instructions are verified through independent channels and approved under dual control before funds move.
+    details:
+      csf_function: Protect
+      objective: Stop fraudulent or erroneous payments before they are sent.
+      threats_addressed: [business-email-compromise, authorized-push-payment-fraud, synthetic-identity-deepfakes, banking-malware]
+      description: Procedures require call-back verification using known contact details for new beneficiaries and changed instructions, dual authorisation above thresholds, reconciliation of payment messages against approved instructions and clear escalation for unusual requests. They apply to the institution's own treasury payments and are offered as services to business customers.
+      implementation_considerations:
+        - Never use contact details supplied in the request itself for verification
+        - Set approval thresholds and dual control by risk
+        - Reconcile sent payment messages against approved instructions daily
+        - Offer business customers positive pay and payment approval workflows
+      roles:
+        - Payment operations
+        - Treasury
+        - Business customers
+      evidence:
+        - Written procedures and approval matrices
+        - Verification and approval records
+        - Reconciliation records
+      verification:
+        - Sample payments for documented verification and approvals
+        - Test whether staff follow procedures under realistic scenarios
+      standards:
+        - Swift Customer Security Controls Framework (for Swift users)
+        - Nacha Operating Rules (fraud monitoring requirements for ACH participants)
+        - FFIEC IT Examination Handbook, Wholesale Payment Systems booklet
+      limitations: Procedures are vulnerable to pressure and fatigue; leadership must support staff who pause payments to verify.
+      availability_note: Design verification steps to fit within payment cut-off times, with clear escalation so legitimate urgent payments can still be made.
+    sources: [swift, nacha, ffiec-it-handbook, fbi-ic3]
+    related:
+      - control:fraud-monitoring
+      - control:security-awareness-training
+      - threat:business-email-compromise
+      - threat:authorized-push-payment-fraud
+      - technology:payment-hub
+      - technology:swift-messaging
+      - "RELATED_TO incident:bangladesh-bank-heist-2016"
+    last_verified: 2026-12-20
+
+  - slug: immutable-backups
+    name: Immutable and offline backups
+    category: Protect
+    summary: Copies of critical data and systems are kept in a form that cannot be changed or deleted by an intruder, such as offline, air-gapped or immutable storage.
+    details:
+      csf_function: Protect
+      objective: Guarantee that clean copies of critical data exist after a ransomware or destructive attack.
+      threats_addressed: [ransomware, destructive-attacks, insider-threat]
+      description: Backups use write-once or immutable storage with separate credentials and administrative domains, and at least one copy is logically or physically isolated. Backup systems are monitored for tampering and restoration is tested regularly.
+      implementation_considerations:
+        - Follow a multi-copy, multi-location approach with at least one isolated copy
+        - Separate backup administration from the main identity domain
+        - Protect backup catalogues and configurations as well as data
+        - Test restoration of critical systems regularly
+      roles:
+        - Backup and storage team
+        - Infrastructure
+        - Business continuity
+      evidence:
+        - Backup policy and configuration showing immutability
+        - Restoration test results
+      verification:
+        - Attempt restoration of critical systems in tests
+        - Confirm backup credentials are separate from production
+      standards:
+        - CISA StopRansomware Guide
+        - NIST Cybersecurity Framework 2.0 (PR.DS)
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+      limitations: Backups do not prevent data theft, and restoring large environments can take a long time.
+      availability_note: Recovery point objectives for transaction systems should be set so that restored data can be reconciled with counterparties and settlement records.
+    sources: [cisa-stopransomware, nist-csf-2, ffiec-it-handbook]
+    related:
+      - control:data-vaulting-restoration
+      - control:recovery-planning
+      - threat:ransomware
+      - threat:destructive-attacks
+      - guidance:cyber-recovery-data-vaulting
+    last_verified: 2026-12-20
+
+  - slug: zero-trust-architecture
+    name: Zero trust architecture
+    category: Protect
+    summary: An approach that removes implicit trust based on network location and instead verifies every user, device and request continuously before granting access.
+    details:
+      csf_function: Protect
+      objective: Limit an intruder's ability to move between systems and reduce reliance on a single network perimeter.
+      threats_addressed: [third-party-compromise, ransomware, insider-threat, cloud-misconfiguration]
+      description: Zero trust uses strong identity, device health checks, fine-grained access policies, microsegmentation and continuous monitoring to make access decisions per request. It is a long-term architecture direction rather than a single product.
+      implementation_considerations:
+        - Start with identity and high-value applications
+        - Build an accurate inventory of users, devices and applications first
+        - Adopt incrementally alongside existing controls
+        - Measure progress with a maturity model
+      roles:
+        - Security architecture
+        - Identity and network teams
+        - Application owners
+      evidence:
+        - Zero trust roadmap and maturity assessments
+        - Access policies and enforcement points
+      verification:
+        - Test that access depends on identity and device posture, not network location
+      standards:
+        - NIST SP 800-207 Zero Trust Architecture
+        - CISA Zero Trust Maturity Model
+        - NIST Cybersecurity Framework 2.0 (PR.AA, PR.IR)
+      limitations: Legacy and mainframe systems may not support modern access controls without intermediaries.
+      availability_note: Introduce policy enforcement points carefully around payment and market systems, as latency or policy errors could interrupt time-sensitive processing.
+    sources: [nist-sp-800-207, nist-csf-2]
+    related:
+      - control:network-segmentation
+      - control:least-privilege-access
+      - technology:identity-and-access-management
+      - technology:cloud-infrastructure
+    last_verified: 2026-12-20
+
+  # ------------------------------------------------------------------ Detect
+  - slug: security-monitoring
+    name: Continuous security monitoring
+    category: Detect
+    summary: A security operations function watches systems, networks and cloud environments around the clock and investigates suspicious activity.
+    details:
+      csf_function: Detect
+      objective: Detect malicious activity early enough to limit harm.
+      threats_addressed: [ransomware, data-breach, insider-threat, third-party-compromise]
+      description: Monitoring combines a security information and event management platform, network and endpoint telemetry, cloud logs and threat intelligence, with analysts who triage alerts and escalate incidents. Detection content is mapped against known adversary behaviour to identify gaps.
+      implementation_considerations:
+        - Prioritise telemetry from critical systems and identity platforms
+        - Map detections to a reference such as MITRE ATT&CK to find coverage gaps
+        - Define escalation paths and service levels for alert triage
+        - Use managed services where in-house coverage is not feasible
+      roles:
+        - Security operations center
+        - Threat intelligence
+        - Incident response team
+      evidence:
+        - Monitoring coverage maps
+        - Alert triage records and metrics
+      verification:
+        - Run detection tests or purple-team exercises
+        - Measure time to detect and respond
+      standards:
+        - NIST Cybersecurity Framework 2.0 (DE.CM, DE.AE)
+        - FFIEC IT Examination Handbook, Information Security booklet
+        - NYDFS 23 NYCRR Part 500 (monitoring, for covered entities)
+      limitations: Monitoring is only as good as the telemetry and the analysts reviewing it. Alert fatigue is a real risk.
+      availability_note: Collect telemetry from payment and trading systems in ways that do not add latency or load, such as network taps and log forwarding.
+    sources: [nist-csf-2, ffiec-it-handbook, nydfs, mitre-attack]
+    related:
+      - control:log-management
+      - control:endpoint-detection-response
+      - control:anomaly-detection
+      - control:threat-intelligence-sharing
+    last_verified: 2026-12-20
+
+  - slug: endpoint-detection-response
+    name: Endpoint detection and response
+    category: Detect
+    summary: Software on servers and workstations records activity, flags suspicious behaviour and lets responders investigate and isolate devices quickly.
+    details:
+      csf_function: Detect
+      objective: Detect and contain malicious activity on devices, including activity that evades traditional anti-malware.
+      threats_addressed: [ransomware, banking-malware, destructive-attacks]
+      description: Endpoint detection and response tools collect process, file and network activity, apply behavioural analytics and allow remote isolation, investigation and remediation. They are monitored by the security operations function or a managed provider.
+      implementation_considerations:
+        - Deploy broadly, including servers, and monitor coverage
+        - Define who may isolate critical servers and when
+        - Integrate alerts with the security monitoring platform
+        - Test updates before broad deployment
+      roles:
+        - Security operations
+        - Endpoint engineering
+      evidence:
+        - Deployment coverage reports
+        - Alert and response records
+      verification:
+        - Compare coverage with the asset inventory
+        - Test detection with safe simulations
+      standards:
+        - NIST Cybersecurity Framework 2.0 (DE.CM)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Agents may not run on some legacy or specialised systems.
+      availability_note: Define in advance whether automated isolation applies to payment and trading servers, as isolating them may interrupt critical services.
+    sources: [nist-csf-2, cisa-cpg]
+    related:
+      - control:endpoint-protection
+      - control:security-monitoring
+      - threat:ransomware
+      - "RELATED_TO incident:crowdstrike-outage-2024"
+    last_verified: 2026-12-20
+
+  - slug: fraud-monitoring
+    name: Fraud monitoring
+    category: Detect
+    summary: Transactions, account activity and applications are analysed in real time and after the fact to identify fraud and scams.
+    details:
+      csf_function: Detect
+      objective: Stop fraudulent transactions before funds are lost and identify accounts used to receive proceeds.
+      threats_addressed: [account-takeover, authorized-push-payment-fraud, business-email-compromise, atm-and-card-fraud, synthetic-identity-deepfakes, banking-malware]
+      description: Fraud monitoring uses rules, machine learning and consortium data to score payments, card authorizations, logins and applications. It covers both sending and receiving accounts, with particular attention to faster payment rails where funds settle immediately.
+      implementation_considerations:
+        - Score transactions in real time for instant and card payments
+        - Monitor inbound payments for signs of collection accounts
+        - Combine cyber, fraud and anti-money laundering signals
+        - Manage false positives to protect customer experience
+      roles:
+        - Fraud operations and strategy
+        - Data science
+        - Anti-money laundering compliance
+      evidence:
+        - Fraud rules and model documentation
+        - Alert handling records and loss metrics
+      verification:
+        - Validate models and monitor performance drift
+        - Review missed fraud cases for rule gaps
+      standards:
+        - Nacha Operating Rules (risk-based fraud monitoring for ACH)
+        - Card network fraud programs and PCI DSS
+        - Interagency guidance on model risk management (SR 11-7)
+      limitations: Fraud patterns change quickly; models need constant tuning and can be biased if poorly governed.
+      availability_note: Real-time fraud scoring must meet tight latency targets and fail in a defined way so that payment authorizations are not blocked when the scoring service is unavailable.
+    sources: [nacha, pci-ssc, frb-supervision, fincen]
+    related:
+      - control:anomaly-detection
+      - control:payment-verification-procedures
+      - control:customer-authentication
+      - technology:fraud-detection-analytics
+      - technology:aml-transaction-monitoring
+      - technology:card-authorization-platform
+      - technology:ai-machine-learning
+      - "GUIDED_BY regulation:bank-secrecy-act"
+    last_verified: 2026-12-20
+
+  - slug: anomaly-detection
+    name: Anomaly detection
+    category: Detect
+    summary: Analytics establish normal patterns for users, systems, networks and transactions and flag significant deviations for investigation.
+    details:
+      csf_function: Detect
+      objective: Detect novel or subtle threats that rules and signatures miss.
+      threats_addressed: [account-takeover, insider-threat, synthetic-identity-deepfakes, atm-and-card-fraud]
+      description: User and entity behaviour analytics, network traffic analysis and transaction analytics model normal behaviour and score deviations. Results are combined with context such as asset criticality and threat intelligence to prioritise investigation.
+      implementation_considerations:
+        - Start with high-value use cases such as privileged accounts and payment systems
+        - Allow time for baselining and tune thresholds
+        - Govern models and document their limits
+        - Feed confirmed cases back into models
+      roles:
+        - Security operations and data science
+        - Fraud teams
+      evidence:
+        - Use case definitions and model documentation
+        - Alert outcomes and tuning records
+      verification:
+        - Measure detection rates and false positives
+        - Test with controlled simulations
+      standards:
+        - NIST Cybersecurity Framework 2.0 (DE.AE)
+        - NIST AI Risk Management Framework (for model governance)
+      limitations: Anomalies are not always malicious, and slowly changing behaviour can evade baselines.
+      availability_note: Analytics should consume copies of data rather than sit inline with payment or trading flows unless latency and failure modes are proven.
+    sources: [nist-csf-2, treasury-ai-cyber-report]
+    related:
+      - control:security-monitoring
+      - control:fraud-monitoring
+      - control:insider-risk-monitoring
+      - technology:ai-machine-learning
+    last_verified: 2026-12-20
+
+  - slug: log-management
+    name: Log management
+    category: Detect
+    summary: Security-relevant logs are collected centrally, protected from tampering, retained for required periods and available for detection and investigation.
+    details:
+      csf_function: Detect
+      objective: Provide reliable records for detecting incidents, investigating them and meeting audit and regulatory requirements.
+      threats_addressed: [insider-threat, data-breach, ransomware, cloud-misconfiguration]
+      description: Log management defines which events to record, collects them from systems, applications, cloud services and security tools, synchronises time, protects log integrity and retains logs according to policy and regulation.
+      implementation_considerations:
+        - Define logging standards for critical systems and applications
+        - Synchronise clocks across systems for accurate timelines
+        - Store logs in tamper-resistant locations separate from production
+        - Set retention to meet investigative and regulatory needs
+      roles:
+        - Security engineering
+        - System owners
+        - Security operations
+      evidence:
+        - Logging standards and source coverage
+        - Retention configuration
+      verification:
+        - Confirm critical systems send required logs
+        - Test that logs can be retrieved for investigations
+      standards:
+        - NIST SP 800-92
+        - NIST Cybersecurity Framework 2.0 (DE.CM, PR.PS)
+        - PCI DSS (log and monitor all access)
+        - NYDFS 23 NYCRR Part 500 (audit trail, for covered entities)
+      limitations: Large log volumes are costly to store and analyse; gaps often appear in cloud and software-as-a-service sources.
+      availability_note: Use asynchronous log forwarding from payment and trading systems so logging failures do not interrupt processing.
+    sources: [nist-sp-800-92, nist-csf-2, pci-ssc, nydfs]
+    related:
+      - control:security-monitoring
+      - control:forensic-readiness
+      - dependency:time-synchronization
+    last_verified: 2026-12-20
+
+  - slug: ddos-detection
+    name: DDoS detection and mitigation
+    category: Detect
+    summary: Traffic to internet-facing services is monitored for denial-of-service attacks, with mitigation services ready to absorb or filter malicious traffic.
+    details:
+      csf_function: Detect
+      objective: Keep online banking, trading and payment services available during denial-of-service attacks.
+      threats_addressed: [ddos]
+      description: The institution combines traffic monitoring, upstream scrubbing services from internet or specialist providers, content delivery networks and application-layer protections. Playbooks define when and how mitigation is activated and who communicates with customers.
+      implementation_considerations:
+        - Contract and regularly test mitigation services
+        - Baseline normal traffic to recognise attacks quickly
+        - Protect application-layer endpoints such as login and search pages
+        - Coordinate with providers that host critical services
+      roles:
+        - Network operations
+        - Security operations
+        - Service providers
+      evidence:
+        - Mitigation contracts and test results
+        - DDoS playbooks
+      verification:
+        - Conduct controlled mitigation tests with providers
+      standards:
+        - FFIEC joint statement on DDoS risk mitigation (2014)
+        - NIST Cybersecurity Framework 2.0 (DE.CM, PR.IR)
+      limitations: Very large or novel attacks can exceed capacity; customer communications and alternative channels remain important.
+      availability_note: Mitigation settings should be tuned to avoid blocking legitimate customers, counterparties and aggregator traffic.
+    sources: [ffiec, nist-csf-2]
+    related:
+      - threat:ddos
+      - control:crisis-communications
+      - technology:online-banking-platform
+      - dependency:telecommunications
+    last_verified: 2026-12-20
+
+  - slug: insider-risk-monitoring
+    name: Insider risk monitoring
+    category: Detect
+    summary: A governed program identifies risky behaviour by people with legitimate access, such as unusual data access or attempts to bypass controls.
+    details:
+      csf_function: Detect
+      objective: Detect and address insider misuse early while respecting privacy and fairness.
+      threats_addressed: [insider-threat, data-breach]
+      description: Insider risk programs combine technical signals, such as data movement and privileged activity, with appropriate input from human resources, legal and compliance. They operate under clear governance, legal review and privacy safeguards.
+      implementation_considerations:
+        - Establish governance with legal, human resources and privacy involvement
+        - Focus monitoring on high-risk roles and sensitive data
+        - Define clear thresholds for escalation
+        - Communicate monitoring policies to staff
+      roles:
+        - Insider risk program lead
+        - Human resources and legal
+        - Security operations
+      evidence:
+        - Program charter and policies
+        - Case records with appropriate confidentiality
+      verification:
+        - Review program effectiveness and compliance with privacy requirements
+      standards:
+        - NIST SP 800-53 Rev. 5 (PM-12 insider threat program)
+        - NIST Cybersecurity Framework 2.0 (DE.CM)
+      limitations: Over-broad monitoring can harm trust and raise legal issues.
+      availability_note: Monitoring tools should collect data passively from systems supporting payments and trading so they do not interfere with operations.
+    sources: [nist-sp-800-53, nist-csf-2]
+    related:
+      - control:least-privilege-access
+      - control:privileged-access-management
+      - threat:insider-threat
+    last_verified: 2026-12-20
+
+  # ----------------------------------------------------------------- Respond
+  - slug: incident-response-plan
+    name: Incident response plan
+    category: Respond
+    summary: A documented and tested plan sets out how the institution prepares for, detects, contains, investigates and recovers from cyber incidents.
+    details:
+      csf_function: Respond
+      objective: Respond quickly and consistently to limit harm to customers, markets and the institution.
+      threats_addressed: [ransomware, data-breach, destructive-attacks, ddos, third-party-compromise]
+      description: The plan defines roles, severity levels, escalation, decision authority, communications, evidence handling, regulatory notification, coordination with third parties and law enforcement, and recovery. Playbooks cover scenarios such as ransomware, data breach, DDoS and payment fraud.
+      implementation_considerations:
+        - Align with NIST SP 800-61 Rev. 3 and the institution's business continuity plans
+        - Define who can isolate systems or suspend services
+        - Keep out-of-band communication methods ready
+        - Pre-arrange external responders, counsel and insurers
+      roles:
+        - Incident response lead
+        - Executive crisis team
+        - Legal, compliance and communications
+        - Technology and business operations
+      evidence:
+        - Approved plan and playbooks
+        - Exercise and incident records
+      verification:
+        - Test through exercises and review actual incidents
+        - Confirm contact lists are current
+      standards:
+        - NIST SP 800-61 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (RS.MA, RS.AN, RS.MI)
+        - FFIEC IT Examination Handbook, Information Security booklet
+        - NYDFS 23 NYCRR Part 500 (incident response, for covered entities)
+      limitations: Plans that are not exercised tend to fail under pressure.
+      availability_note: Containment decisions for payment, clearing and settlement systems should weigh the systemic effects of taking a service offline against the risk of keeping it running.
+    sources: [nist-sp-800-61, nist-csf-2, ffiec-it-handbook, nydfs]
+    related:
+      - control:regulatory-incident-notification
+      - control:crisis-communications
+      - control:tabletop-exercises
+      - control:forensic-readiness
+      - course:incident-response-in-finance
+      - "GUIDED_BY regulation:nydfs-part-500"
+    last_verified: 2026-12-20
+
+  - slug: regulatory-incident-notification
+    name: Regulatory incident notification
+    category: Respond
+    summary: The institution knows which regulators, agencies, customers and counterparties it must notify of incidents, within what time frames, and has procedures to do so.
+    details:
+      csf_function: Respond
+      objective: Meet legal and supervisory notification obligations accurately and on time.
+      threats_addressed: [data-breach, ransomware, third-party-compromise]
+      description: Requirements include the federal banking agencies' computer-security incident notification rule (notification within 36 hours of determining a notification incident has occurred), NYDFS Part 500 notification within 72 hours for covered entities, SEC Form 8-K disclosure of material cybersecurity incidents for public companies, Regulation S-P customer notification, state breach laws, and CIRCIA reporting to CISA as defined by its implementing rule.
+      implementation_considerations:
+        - Maintain a matrix of notification requirements by jurisdiction and regulator
+        - Include notification decision points in incident playbooks
+        - Pre-draft templates and keep regulator contact details current
+        - Ensure service providers notify the institution promptly as their rules require
+      roles:
+        - Legal and compliance
+        - Incident response lead
+        - Executive management
+      evidence:
+        - Notification requirements matrix
+        - Records of notifications made
+      verification:
+        - Test notification steps during exercises
+        - Review incidents for timeliness of notification
+      standards:
+        - Computer-Security Incident Notification Rule (OCC, Federal Reserve, FDIC)
+        - NYDFS 23 NYCRR Part 500
+        - SEC cybersecurity disclosure rules
+        - SEC Regulation S-P
+      limitations: Overlapping requirements with different triggers and timelines can create confusion during an incident.
+      availability_note: Notifications to payment system operators and counterparties should be pre-agreed so they can take protective action without unnecessarily disconnecting the institution.
+    sources: [ecfr, nydfs, sec, cisa-circia]
+    related:
+      - control:incident-response-plan
+      - control:regulatory-compliance-management
+      - "GUIDED_BY regulation:computer-security-incident-notification-rule"
+      - "GUIDED_BY regulation:nydfs-part-500"
+      - "GUIDED_BY regulation:sec-cybersecurity-disclosure-rule"
+      - "GUIDED_BY regulation:regulation-s-p"
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-20
+
+  - slug: crisis-communications
+    name: Crisis communications
+    category: Respond
+    summary: Prepared plans and channels allow the institution to communicate quickly and accurately with customers, staff, regulators, counterparties and the public during an incident.
+    details:
+      csf_function: Respond
+      objective: Maintain trust and reduce harm through timely, accurate and consistent communication.
+      threats_addressed: [ddos, ransomware, data-breach, destructive-attacks]
+      description: Crisis communication plans define spokespeople, approval processes, message templates and channels, including alternatives if normal email or websites are unavailable. They coordinate with legal, regulators and sector partners to avoid confusion or panic.
+      implementation_considerations:
+        - Pre-approve holding statements for common scenarios
+        - Maintain out-of-band channels for staff and executives
+        - Coordinate messages with service providers and sector partners
+        - Monitor social media for misinformation
+      roles:
+        - Corporate communications
+        - Legal
+        - Customer service leaders
+      evidence:
+        - Communication plan and templates
+        - Exercise records
+      verification:
+        - Test communications in exercises, including channel failures
+      standards:
+        - NIST Cybersecurity Framework 2.0 (RS.CO, RC.CO)
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+      limitations: Communicating too early risks inaccuracy; too late risks rumours and loss of trust.
+      availability_note: Clear messages about which payment and account services remain available help customers use alternatives and reduce pressure on affected systems.
+    sources: [nist-csf-2, ffiec-it-handbook]
+    related:
+      - control:incident-response-plan
+      - guidance:crisis-communication-planning
+      - guidance:customer-access-during-disruptions
+    last_verified: 2026-12-20
+
+  - slug: forensic-readiness
+    name: Forensic readiness
+    category: Respond
+    summary: The institution prepares in advance to collect and preserve the evidence needed to investigate incidents and support legal or regulatory action.
+    details:
+      csf_function: Respond
+      objective: Make investigations faster and more reliable when an incident happens.
+      threats_addressed: [ransomware, insider-threat, data-breach]
+      description: Forensic readiness includes retaining appropriate logs, enabling endpoint telemetry, defining evidence handling and chain-of-custody procedures, and arranging access to forensic expertise through retainers. It supports determining scope, root cause and notification obligations.
+      implementation_considerations:
+        - Define evidence sources needed for common scenarios
+        - Establish chain-of-custody procedures
+        - Arrange forensic retainers in advance, coordinated with counsel and insurers
+        - Practise evidence collection in exercises
+      roles:
+        - Incident response team
+        - Legal counsel
+        - External forensic providers
+      evidence:
+        - Forensic procedures and retainer agreements
+        - Log retention configuration
+      verification:
+        - Test evidence collection during exercises
+      standards:
+        - NIST SP 800-86
+        - NIST SP 800-61 Rev. 3
+        - NIST Cybersecurity Framework 2.0 (RS.AN)
+      limitations: Evidence that was never collected cannot be recovered later.
+      availability_note: Plan evidence collection so it can proceed while critical payment and market systems are restored, using images and copies rather than keeping systems offline.
+    sources: [nist-sp-800-86, nist-sp-800-61, nist-csf-2]
+    related:
+      - control:log-management
+      - control:incident-response-plan
+    last_verified: 2026-12-20
+
+  - slug: tabletop-exercises
+    name: Tabletop and resilience exercises
+    category: Respond
+    summary: Leaders and teams work through realistic incident scenarios to test plans, decisions and coordination before a real crisis.
+    details:
+      csf_function: Respond
+      objective: Find gaps in plans and build familiarity with roles and decisions.
+      threats_addressed: [ransomware, destructive-attacks, ddos, third-party-compromise]
+      description: Exercises range from discussion-based tabletops to technical simulations and sector-wide exercises. Scenarios include ransomware, loss of a critical provider, data integrity attacks and payment system outages, and involve executives, technology, operations, legal and communications.
+      implementation_considerations:
+        - Use scenarios based on current threats and the business impact analysis
+        - Include third parties and executives
+        - Track findings and remediate them
+        - Participate in sector exercises where available
+      roles:
+        - Business continuity and incident response leads
+        - Executives
+        - Third parties
+      evidence:
+        - Exercise plans, after-action reports and remediation tracking
+      verification:
+        - Confirm findings are remediated and retested
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.IM)
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+        - CISA Tabletop Exercise Packages
+      limitations: Exercises can become scripted and miss the uncertainty of real incidents.
+      availability_note: Exercises are a safe way to rehearse decisions about suspending or failing over payment and market services without affecting live operations.
+    sources: [nist-csf-2, ffiec-it-handbook, fsscc]
+    related:
+      - control:incident-response-plan
+      - control:recovery-planning
+      - guidance:sector-exercises
+      - simulation:processor-outage-recovery
+    last_verified: 2026-12-20
+
+  # ----------------------------------------------------------------- Recover
+  - slug: recovery-planning
+    name: Recovery planning
+    category: Recover
+    summary: Documented and tested plans restore critical business services within their recovery objectives after a disruption.
+    details:
+      csf_function: Recover
+      objective: Return critical services to customers and markets safely and quickly.
+      threats_addressed: [ransomware, destructive-attacks, ddos]
+      description: Recovery plans set priorities based on the business impact analysis, define restoration sequences and dependencies, specify alternate sites or cloud regions and include criteria for validating data integrity before services resume. They address cyber scenarios in which backups or recovery systems may also be affected.
+      implementation_considerations:
+        - Sequence restoration by service priority and dependency
+        - Include data integrity validation and reconciliation steps
+        - Test recovery of critical services regularly, including full failover
+        - Coordinate recovery with critical third parties
+      roles:
+        - Business continuity management
+        - Technology recovery teams
+        - Business owners
+      evidence:
+        - Recovery plans and test results
+        - Recovery time and point objective achievement records
+      verification:
+        - Conduct full recovery tests for critical services
+      standards:
+        - NIST Cybersecurity Framework 2.0 (RC.RP)
+        - NIST SP 800-34 Rev. 1
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+        - ISO 22301
+        - CPMI-IOSCO Principles for Financial Market Infrastructures (two-hour recovery expectation for critical operations)
+      limitations: Rapid recovery objectives can conflict with the need to ensure restored systems are clean.
+      availability_note: For payment and settlement services, plans should consider end-of-day settlement deadlines and coordination with system operators when processing resumes.
+    sources: [nist-csf-2, nist-sp-800-34, ffiec-it-handbook, iso-22301, cpmi-iosco-pfmi]
+    related:
+      - control:business-impact-analysis
+      - control:data-vaulting-restoration
+      - control:post-incident-review
+      - guidance:business-continuity-planning
+      - guidance:payment-system-contingency
+      - "GUIDED_BY regulation:pfmi"
+      - "GUIDED_BY regulation:ffiec-it-handbook"
+    last_verified: 2026-12-20
+
+  - slug: data-vaulting-restoration
+    name: Data vaulting and restoration
+    category: Recover
+    summary: Critical customer account data is regularly saved to a secure, isolated vault in a standard format so that customers can regain access to their funds even if primary systems and backups are compromised.
+    details:
+      csf_function: Recover
+      objective: Ensure the institution can restore customer account information and access to funds after a severe cyber event.
+      threats_addressed: [ransomware, destructive-attacks]
+      description: Data vaulting extends immutable backups with a standardised, encrypted copy of critical account data, held separately from the institution's infrastructure, and a tested plan to restore that data, potentially through a separate restoration platform. The Sheltered Harbor initiative sets an industry standard for this approach.
+      implementation_considerations:
+        - Identify the minimum data needed to restore customer balances and access
+        - Vault data regularly in a standard format and verify integrity
+        - Plan and test restoration, including with service providers
+        - Coordinate with core processors that may vault on the institution's behalf
+      roles:
+        - Business continuity and technology recovery
+        - Core processing providers
+        - Executive management
+      evidence:
+        - Vaulting records and integrity checks
+        - Restoration test results
+      verification:
+        - Conduct restoration tests and confirm data completeness
+      standards:
+        - Sheltered Harbor standard
+        - FFIEC IT Examination Handbook, Business Continuity Management booklet
+        - NIST Cybersecurity Framework 2.0 (RC.RP)
+      limitations: Vaulting restores data, not complete systems or services, and restoration takes time.
+      availability_note: Vaulted data supports a minimum level of customer access to funds while full systems are rebuilt.
+    sources: [sheltered-harbor, ffiec-it-handbook, nist-csf-2]
+    related:
+      - control:immutable-backups
+      - control:recovery-planning
+      - guidance:cyber-recovery-data-vaulting
+      - org:sheltered-harbor
+      - dependency:core-processing-providers
+    last_verified: 2026-12-20
+
+  - slug: post-incident-review
+    name: Post-incident review and improvement
+    category: Recover
+    summary: After incidents and exercises, the institution reviews what happened, identifies root causes and lessons, and tracks improvements to completion.
+    details:
+      csf_function: Recover
+      objective: Turn experience into lasting improvements in prevention, detection, response and recovery.
+      threats_addressed: [ransomware, data-breach, third-party-compromise, destructive-attacks]
+      description: Reviews are blameless and fact-based, cover technical and business aspects, and produce prioritised actions with owners and dates. Lessons are shared internally and, where appropriate, with sector partners.
+      implementation_considerations:
+        - Hold reviews promptly while details are fresh
+        - Focus on systems and processes rather than blame
+        - Track actions to completion and verify effectiveness
+        - Report significant lessons to senior management and the board
+      roles:
+        - Incident response lead
+        - Business and technology owners
+        - Risk management
+      evidence:
+        - Post-incident reports
+        - Action tracking records
+      verification:
+        - Confirm actions are completed and retested
+      standards:
+        - NIST Cybersecurity Framework 2.0 (ID.IM)
+        - NIST SP 800-61 Rev. 3
+      limitations: Lessons are often identified but not implemented due to competing priorities.
+      availability_note: Reviews should examine whether response decisions appropriately balanced containment against payment and market availability.
+    sources: [nist-csf-2, nist-sp-800-61]
+    related:
+      - control:incident-response-plan
+      - control:tabletop-exercises
+      - control:board-cyber-oversight
+    last_verified: 2026-12-20

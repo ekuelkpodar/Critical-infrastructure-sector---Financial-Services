@@ -1,0 +1,695 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security, business continuity
+# and operational resilience in financial services. Educational only. Checklists support discussion
+# and planning; completing one does not demonstrate regulatory compliance. Physical security content
+# is limited to generic protective principles: nothing here describes specific sites, systems or
+# ways to defeat security measures.
+sources:
+  - {slug: frb-sr-20-24, name: "SR 20-24: Interagency Paper on Sound Practices to Strengthen Operational Resilience (revised 2 Jun 2026)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/supervisionreg/srletters/SR2024.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: bcbs-operational-resilience, name: Principles for operational resilience (March 2021), publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/bcbs/publ/d516.htm", license: BIS terms of use, access_method: manual}
+  - {slug: bcbs-climate-principles, name: Principles for the effective management and supervision of climate-related financial risks (June 2022), publisher: Basel Committee on Banking Supervision, url: "https://www.bis.org/bcbs/publ/d532.htm", license: BIS terms of use, access_method: manual}
+  - {slug: fr-climate-principles-rescission-2025, name: "Rescission of Principles for Climate-Related Financial Risk Management for Large Financial Institutions (18 Nov 2025)", publisher: Federal Register / OCC, Federal Reserve Board, FDIC, url: "https://www.federalregister.gov/d/2025-20213", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-cfp-addendum-2023, name: "Agencies update guidance on liquidity risks and contingency planning (28 Jul 2023)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20230728a.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-bank-security-procedures, name: "12 CFR Part 208 Subpart C, Bank Security Procedures (Bank Protection Act implementation, Federal Reserve)", publisher: Office of the Federal Register, url: "https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-208/subpart-C", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: sifma, name: SIFMA, publisher: Securities Industry and Financial Markets Association, url: "https://www.sifma.org/", license: SIFMA terms of use, access_method: manual}
+  - {slug: nws-safety, name: Weather safety, publisher: National Weather Service, url: "https://www.weather.gov/safety", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: branch-security
+    name: Branch and office security
+    module: physical-security
+    category: Facilities
+    summary: Protecting customers, employees and assets at branches and offices through a documented security program, sensible facility design, trained staff and a calm, practiced response to emergencies.
+    details:
+      principles:
+        - A designated security officer is responsible for the program and reports to the board
+        - Security measures follow a documented risk assessment for each location
+        - Life safety of customers and employees always comes before protecting money or property
+        - Procedures are simple enough to follow under stress and are practiced regularly
+        - Incidents are reported to law enforcement and reviewed to improve the program
+      checklist:
+        - Is there a written security program approved by the board or senior management?
+        - Has each location been assessed for risk, and are findings tracked to completion?
+        - Do employees know the steps to take during and after a robbery or other emergency?
+        - Are opening, closing and cash-handling procedures documented and followed?
+        - Are security devices inspected, tested and maintained on a schedule?
+      training_points:
+        - Comply with demands and avoid confrontation during a robbery
+        - Observe and remember details for law enforcement afterward
+        - Protect the scene and support affected colleagues and customers
+        - Report suspicious activity through the agreed channel
+    sources: [ecfr-bank-security-procedures, ffiec-it-handbook]
+    related: ["guidance:access-control-visitor-management", "guidance:workplace-violence-preparedness", "guidance:protective-design-principles", "institution:community-bank", "institution:credit-union"]
+    last_verified: 2026-12-20
+
+  - slug: atm-physical-protection
+    name: ATM and self-service terminal protection
+    module: physical-security
+    category: Facilities
+    summary: Keeping automated teller machines and other self-service terminals safe for customers to use and resistant to tampering, through good siting, maintenance, monitoring and fast response to problems.
+    details:
+      principles:
+        - Customer safety is a primary consideration in siting and lighting terminals
+        - Terminals are installed, serviced and inspected under controlled procedures
+        - Tampering and abnormal behavior are detected and responded to quickly
+        - Physical and logical protections are managed together
+        - Third parties that service terminals are held to clear security requirements
+      checklist:
+        - Are terminal locations reviewed for visibility, lighting and customer safety?
+        - Are terminals inspected regularly for signs of tampering or added devices?
+        - Are service visits authorized, scheduled and recorded?
+        - Are alerts from terminals monitored and escalated without delay?
+        - Do contracts with servicers and deployers include security and incident reporting terms?
+      training_points:
+        - Recognizing signs that a terminal may have been tampered with
+        - Escalating customer reports of suspicious devices or behavior
+        - Following dual-control procedures when servicing terminals
+    sources: [pci-ssc, ffiec-it-handbook]
+    related: ["technology:atm-network", "threat:atm-and-card-fraud", "guidance:cash-and-valuables-transport", "control:fraud-monitoring", "dependency:cash-logistics"]
+    last_verified: 2026-12-20
+
+  - slug: data-center-physical-security
+    name: Data center physical security
+    module: physical-security
+    category: Facilities
+    summary: Protecting the facilities that house critical financial systems with layered physical controls, strict access management and resilient power and environmental support.
+    details:
+      principles:
+        - Layered zones restrict access more tightly closer to critical equipment
+        - Access is granted by role and need, reviewed regularly and removed promptly
+        - Power, cooling and fire protection are designed for resilience and tested
+        - Physical security monitoring is integrated with cybersecurity monitoring
+        - Colocation and cloud providers are assessed against the same expectations
+      checklist:
+        - Is access to equipment areas limited to authorized personnel and logged?
+        - Are access rights reviewed on a schedule and after role changes?
+        - Are backup power and environmental systems tested under load?
+        - Are provider facilities covered by independent assurance reports reviewed by the institution?
+        - Are equipment removal and media destruction controlled and recorded?
+      training_points:
+        - Never allowing others to follow through controlled entrances
+        - Escorting visitors and contractors at all times in restricted areas
+        - Reporting lost credentials and unusual activity immediately
+    sources: [ffiec-it-handbook, iso-27001]
+    related: ["dependency:data-centers", "dependency:electric-power", "dependency:water-and-facilities", "guidance:access-control-visitor-management", "control:asset-inventory", "guidance:protective-design-principles"]
+    last_verified: 2026-12-20
+
+  - slug: cash-and-valuables-transport
+    name: Cash and valuables handling and transport
+    module: physical-security
+    category: Cash operations
+    summary: Moving and storing cash and other valuables under controls that protect people first and reduce opportunities for loss, theft or error.
+    details:
+      principles:
+        - Dual control and segregation of duties apply to cash handling
+        - Cash holdings are kept to what operations actually require
+        - Transport is performed by qualified carriers under written agreements
+        - Schedules and procedures are treated as confidential and varied where appropriate
+        - Discrepancies are investigated and reported promptly
+      checklist:
+        - Are dual-control requirements documented and followed for vaults and cash rooms?
+        - Are cash limits set and monitored for each location?
+        - Do armored carrier contracts define responsibilities, insurance and incident reporting?
+        - Is information about deliveries shared only with those who need it?
+        - Are reconciliations performed and exceptions escalated?
+      training_points:
+        - Following dual-control steps without shortcuts
+        - Keeping delivery information confidential
+        - Prioritizing personal safety over protecting cash
+    sources: [ecfr-bank-security-procedures, frb-supervision]
+    related: ["dependency:cash-logistics", "guidance:branch-security", "guidance:atm-physical-protection", "control:insider-risk-monitoring", "threat:insider-threat"]
+    last_verified: 2026-12-20
+
+  - slug: access-control-visitor-management
+    name: Access control and visitor management
+    module: physical-security
+    category: Access
+    summary: Making sure only authorized people enter offices, operations centers and sensitive areas, and that visitors and contractors are identified, briefed and supervised.
+    details:
+      principles:
+        - Access is based on role and need and is verified before entry
+        - Physical and logical access are provisioned and revoked through linked processes
+        - Visitors are expected, identified, recorded and escorted where required
+        - Access records are retained and reviewed
+        - Access ends promptly when employment, a contract or a visit ends
+      checklist:
+        - Is there a documented process for issuing, reviewing and revoking credentials?
+        - Are departures and role changes reflected in physical access within a defined time?
+        - Are visitors registered, badged and escorted in non-public areas?
+        - Are contractor access needs approved by an accountable manager?
+        - Are access logs reviewed for unusual patterns?
+      training_points:
+        - Displaying and protecting identification
+        - Challenging or reporting unescorted unknown persons politely
+        - Reporting lost or stolen badges at once
+    sources: [nist-sp-800-53, iso-27001]
+    related: ["technology:identity-and-access-management", "control:least-privilege-access", "guidance:data-center-physical-security", "guidance:branch-security", "threat:insider-threat"]
+    last_verified: 2026-12-20
+
+  - slug: workplace-violence-preparedness
+    name: Workplace violence preparedness
+    module: physical-security
+    category: Emergency response
+    summary: Preparing employees to prevent, recognize and respond to threats of violence at work, including emergency plans, reporting channels and support after an incident.
+    details:
+      principles:
+        - Leadership sets a clear policy that threats and violence are not tolerated
+        - Concerning behavior can be reported easily and is assessed by a trained team
+        - Emergency action plans cover evacuation, sheltering and communication
+        - Plans are coordinated with local law enforcement and emergency services
+        - Employee wellbeing and support continue after an incident
+      checklist:
+        - Is there a written workplace violence prevention policy?
+        - Is there a multidisciplinary threat assessment process?
+        - Do emergency plans address different types of threats and locations?
+        - Are drills or discussion exercises held periodically?
+        - Is employee assistance available after an incident?
+      training_points:
+        - Recognizing warning signs and reporting concerns
+        - Knowing evacuation routes and shelter locations
+        - Following instructions from emergency responders
+    sources: [fema-preparedness, cisa-sectors]
+    related: ["guidance:branch-security", "guidance:security-of-critical-staff", "guidance:crisis-communication-planning", "control:insider-risk-monitoring"]
+    last_verified: 2026-12-20
+
+  - slug: protective-design-principles
+    name: Protective design principles for financial facilities
+    module: physical-security
+    category: Facilities
+    summary: Using building layout, lighting, landscaping and engineered systems to make facilities safer and harder to misuse, while keeping them welcoming for customers.
+    details:
+      principles:
+        - Natural surveillance through clear sightlines and good lighting
+        - Clear boundaries between public, semi-private and restricted areas
+        - Critical utilities and equipment placed away from public access and flood risk
+        - Redundant building systems for facilities that support critical operations
+        - Security considered early in design rather than added afterward
+      checklist:
+        - Are security and resilience reviewed during facility design and renovation?
+        - Are restricted areas clearly separated from public areas?
+        - Are critical building systems protected and supported by backup capacity?
+        - Is the facility's exposure to natural hazards understood and addressed?
+        - Are design decisions documented for future maintenance?
+      training_points:
+        - Why facility layout matters for safety
+        - Keeping doors, sightlines and lighting unobstructed
+        - Reporting damaged or malfunctioning security features
+    sources: [fema-preparedness, cisa-sectors]
+    related: ["guidance:branch-security", "guidance:data-center-physical-security", "guidance:severe-weather-preparedness", "dependency:water-and-facilities", "dependency:electric-power"]
+    last_verified: 2026-12-20
+
+  - slug: security-of-critical-staff
+    name: Security of executives and critical staff
+    module: physical-security
+    category: People
+    summary: Reducing risks to leaders and staff in critical roles, including targeted social engineering, harassment and coercion, through awareness, privacy practices and support.
+    details:
+      principles:
+        - People with access to critical systems or decisions face elevated targeting risk
+        - Personal information exposure is reduced where practical
+        - Unusual requests are verified through independent channels
+        - Protective measures are proportionate and respect privacy
+        - Concerns can be raised confidentially and are acted on
+      checklist:
+        - Are roles with elevated risk identified and periodically reviewed?
+        - Do these staff receive targeted awareness on impersonation and coercion?
+        - Are travel and public appearances considered in risk planning?
+        - Are verification procedures in place for high-value or unusual instructions?
+        - Is there a confidential channel to report threats or pressure?
+      training_points:
+        - Recognizing impersonation and pretexting attempts
+        - Limiting personal information shared publicly
+        - Verifying unusual instructions before acting
+    sources: [fbi-ic3, cisa-sectors]
+    related: ["threat:business-email-compromise", "threat:phishing-social-engineering", "threat:synthetic-identity-deepfakes", "control:payment-verification-procedures", "guidance:succession-and-key-person-planning", "guidance:workplace-violence-preparedness"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- business continuity
+  - slug: business-continuity-planning
+    name: Business continuity planning
+    module: business-continuity
+    category: Planning
+    summary: Preparing to keep critical services running, or restore them quickly, when people, facilities, technology or suppliers are unavailable.
+    details:
+      principles:
+        - Continuity is managed as an enterprise program with board oversight
+        - Plans are based on a business impact analysis of critical operations
+        - Recovery strategies cover people, facilities, technology, data and third parties
+        - Plans are tested under realistic scenarios and improved after each test
+        - Plans account for dependencies on other institutions and infrastructure
+      checklist:
+        - Is there a current business impact analysis with recovery objectives?
+        - Do plans cover loss of staff, site, technology and key suppliers?
+        - Are plans tested at least annually, including with critical service providers?
+        - Are test findings tracked to resolution?
+        - Is the board informed of continuity risks and test results?
+      training_points:
+        - Knowing personal roles during a disruption
+        - How and where to receive emergency communications
+        - Accessing alternate work arrangements
+    sources: [ffiec-it-handbook, iso-22301]
+    related: ["control:business-impact-analysis", "control:recovery-planning", "guidance:alternate-sites-and-remote-work", "guidance:operational-resilience-framework", "regulation:ffiec-it-handbook", "course:operational-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: pandemic-preparedness
+    name: Pandemic and widespread illness preparedness
+    module: business-continuity
+    category: Planning
+    summary: Keeping critical financial services available when a large share of staff, suppliers and customers are affected by illness over weeks or months.
+    details:
+      principles:
+        - Plans address prolonged staff absence rather than short outages only
+        - Critical roles have cross-trained backups
+        - Remote and split-team working are pre-arranged and tested
+        - Third-party providers' plans are understood
+        - Public health guidance informs workplace decisions
+      checklist:
+        - Are critical roles and minimum staffing levels identified?
+        - Is remote access capacity sufficient for a large share of staff at once?
+        - Are suppliers' pandemic plans reviewed for critical services?
+        - Are communication plans ready for staff and customers?
+        - Were lessons from COVID-19 documented and incorporated?
+      training_points:
+        - Working securely from home
+        - Cross-training responsibilities for critical tasks
+        - Following workplace health measures
+    sources: [ffiec-it-handbook, fema-preparedness]
+    related: ["guidance:alternate-sites-and-remote-work", "guidance:succession-and-key-person-planning", "dependency:skilled-workforce", "control:security-awareness-training", "incident:treasury-market-stress-2020"]
+    last_verified: 2026-12-20
+
+  - slug: severe-weather-preparedness
+    name: Severe weather and natural hazard preparedness
+    module: business-continuity
+    category: Planning
+    summary: Preparing facilities, staff and operations for hurricanes, floods, wildfires, winter storms and other natural hazards that can close branches and disrupt infrastructure.
+    details:
+      principles:
+        - Hazard exposure is assessed for every critical site and supplier location
+        - Early warnings trigger predefined preparation steps
+        - Staff safety is the priority before, during and after an event
+        - Customer access is restored as soon as safely possible
+        - Coordination with local authorities and peer institutions is planned
+      checklist:
+        - Are site hazards such as flood risk documented?
+        - Are weather alerts monitored with defined action triggers?
+        - Are backup power, fuel and supplies arranged for critical sites?
+        - Are staff accountability procedures in place after an event?
+        - Are recovery priorities for branches and ATMs agreed?
+      training_points:
+        - Personal and family preparedness
+        - Reporting status after an event
+        - Safe re-entry to facilities
+    sources: [nws-safety, fema-preparedness]
+    related: ["incident:superstorm-sandy-closure-2012", "guidance:customer-access-during-disruptions", "guidance:climate-related-financial-risk", "dependency:electric-power", "dependency:telecommunications"]
+    last_verified: 2026-12-20
+
+  - slug: alternate-sites-and-remote-work
+    name: Alternate sites and remote work arrangements
+    module: business-continuity
+    category: Recovery strategy
+    summary: Having somewhere else to work, and the technology to do so securely, when a primary office or operations center cannot be used.
+    details:
+      principles:
+        - Alternate sites are far enough away not to share the same regional risks
+        - Remote access is secure, scalable and regularly exercised
+        - Data and applications needed at alternate sites are kept current
+        - Relocation plans account for staff travel and wellbeing
+        - Shared or vendor-provided recovery sites are not oversubscribed
+      checklist:
+        - Do alternate sites avoid dependence on the same power, network and transport routes?
+        - Has remote access been tested at the scale a full relocation would need?
+        - Are recovery sites tested with the staff who would use them?
+        - Are security controls equivalent at alternate locations?
+        - Are capacity commitments from recovery providers documented?
+      training_points:
+        - How to relocate or switch to remote work
+        - Security responsibilities when working remotely
+        - Who to contact if alternate access fails
+    sources: [ffiec-it-handbook, iso-22301]
+    related: ["guidance:business-continuity-planning", "dependency:telecommunications", "control:multi-factor-authentication", "incident:september-11-market-closure-2001", "incident:superstorm-sandy-closure-2012"]
+    last_verified: 2026-12-20
+
+  - slug: crisis-communication-planning
+    name: Crisis communication planning
+    module: business-continuity
+    category: Communication
+    summary: Preparing to communicate clearly and quickly with employees, customers, regulators, counterparties and the public during a disruption, so confidence is maintained and rumors do not spread.
+    details:
+      principles:
+        - Spokespeople and approval paths are defined in advance
+        - Messages are accurate, timely and consistent across channels
+        - Regulators and key counterparties are informed early
+        - Communication channels have backups if primary systems fail
+        - Social media is monitored for misinformation
+      checklist:
+        - Are crisis roles and approval authorities documented?
+        - Are prepared message templates available for common scenarios?
+        - Are contact lists for regulators, law enforcement and partners current?
+        - Can staff be reached if email and phone systems are down?
+        - Are communication steps included in exercises?
+      training_points:
+        - Directing media and public inquiries to designated spokespeople
+        - Not speculating about incidents on social media
+        - Using backup communication channels
+    sources: [fs-isac, ffiec-it-handbook]
+    related: ["control:crisis-communications", "control:regulatory-incident-notification", "guidance:sector-exercises", "incident:svb-regional-bank-stress-2023", "guidance:market-wide-disruption-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: contingency-funding-plans
+    name: Contingency funding plans
+    module: business-continuity
+    category: Liquidity
+    summary: Written plans that describe how an institution would meet its cash needs during a liquidity stress, including which sources it would use, who decides, and how readiness is tested.
+    details:
+      principles:
+        - Plans identify early warning indicators and escalation triggers
+        - Funding sources are diversified and their reliability in stress is assessed
+        - Operational readiness to use central bank facilities is maintained, including pledged collateral
+        - Plans are tested and updated as the balance sheet and deposit base change
+        - Communication with depositors, markets and supervisors is part of the plan
+      checklist:
+        - Does the plan define stress scenarios, including rapid deposit outflows?
+        - Are contingent sources such as the discount window and Federal Home Loan Bank advances tested periodically?
+        - Is collateral pre-positioned and its value monitored?
+        - Are roles and decision authorities clear?
+        - Is the plan reviewed by senior management and the board?
+      training_points:
+        - Recognizing early warning signs of funding stress
+        - Steps for drawing on contingent funding sources
+        - Coordinating messages with treasury and communications teams
+    sources: [frb-cfp-addendum-2023, frb-supervision]
+    related: ["safeguard:liquidity-coverage-ratio", "safeguard:lender-of-last-resort", "dependency:central-bank-liquidity", "dependency:collateral", "org:fhlbanks", "incident:svb-regional-bank-stress-2023"]
+    last_verified: 2026-12-20
+
+  - slug: customer-access-during-disruptions
+    name: Customer access to funds during disruptions
+    module: business-continuity
+    category: Customer service
+    summary: Making sure customers can still reach their money, make payments and get accurate information when branches, systems or payment networks are disrupted.
+    details:
+      principles:
+        - Access to cash and essential payments is treated as a critical service
+        - Multiple channels exist, including branches, ATMs, phone and digital services
+        - Customers receive clear information about what is available
+        - Vulnerable customers are considered in planning
+        - Fees and policies are reviewed for fairness during major events
+      checklist:
+        - Are critical customer services identified with recovery objectives?
+        - Can customers be informed through several channels during an outage?
+        - Are manual or offline processes available for essential transactions?
+        - Are partner institutions or shared networks considered as fallbacks?
+        - Are customer complaints during disruptions tracked and reviewed?
+      training_points:
+        - Explaining available services to customers calmly and accurately
+        - Using manual procedures safely
+        - Escalating hardship cases
+    sources: [ffiec-it-handbook, cfpb]
+    related: ["guidance:important-business-services", "guidance:payment-system-contingency", "dependency:cash-logistics", "incident:crowdstrike-outage-2024", "incident:superstorm-sandy-closure-2012"]
+    last_verified: 2026-12-20
+
+  - slug: succession-and-key-person-planning
+    name: Succession and key person planning
+    module: business-continuity
+    category: People
+    summary: Reducing dependence on individuals whose sudden absence would disrupt critical decisions, systems or relationships.
+    details:
+      principles:
+        - Key roles and single points of knowledge are identified
+        - Deputies are trained and given authority to act
+        - Critical procedures and system knowledge are documented
+        - Emergency succession for senior leadership is approved in advance
+        - Key person risk includes third-party staff
+      checklist:
+        - Is there a list of key roles with named backups?
+        - Are delegations of authority documented for emergencies?
+        - Is critical knowledge documented and accessible?
+        - Are backups given practice in the role?
+        - Is board-approved emergency succession in place for senior executives?
+      training_points:
+        - Documenting critical tasks
+        - Shadowing and cross-training
+        - Understanding emergency delegations
+    sources: [ffiec-it-handbook, iso-22301]
+    related: ["dependency:skilled-workforce", "guidance:pandemic-preparedness", "guidance:security-of-critical-staff", "control:roles-and-accountability"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- resilience
+  - slug: operational-resilience-framework
+    name: Operational resilience framework
+    module: resilience
+    category: Governance
+    summary: An approach that assumes disruptions will happen and focuses on continuing to deliver critical operations through them, bringing together continuity, cyber, third-party and incident management.
+    details:
+      principles:
+        - The board sets the institution's tolerance for disruption to critical operations
+        - Critical operations and their dependencies are identified and mapped
+        - Scenario testing uses severe but plausible disruptions, including cyber attacks
+        - Third-party, cyber and continuity risk management are integrated
+        - Lessons from incidents and tests drive improvement
+      checklist:
+        - Are critical operations defined and approved by the board?
+        - Are end-to-end dependencies mapped for each critical operation?
+        - Are tolerances for disruption set and tested?
+        - Do scenario tests include cyber events that corrupt data?
+        - Are resilience findings reported to the board with remediation plans?
+      training_points:
+        - What operational resilience means and why it matters
+        - How each team supports critical operations
+        - Reporting disruptions early
+    sources: [frb-sr-20-24, bcbs-operational-resilience]
+    related: ["guidance:important-business-services", "guidance:impact-tolerances", "guidance:mapping-and-dependencies", "regulation:eu-dora", "control:recovery-planning", "course:operational-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: important-business-services
+    name: Critical operations and important business services
+    module: resilience
+    category: Planning
+    summary: Identifying the services whose disruption would most harm customers, markets or the institution's safety and soundness, and organizing resilience around them.
+    details:
+      principles:
+        - Services are defined from the customer or market perspective
+        - Selection considers harm to customers, market integrity and financial stability
+        - Ownership of each service is clear
+        - The list is reviewed as the business changes
+        - Supervisory concepts such as core business lines and critical operations are aligned
+      checklist:
+        - Is there an approved list of critical operations or important business services?
+        - Is each service owned by an accountable executive?
+        - Were customer and market impacts considered in selection?
+        - Is the list consistent with resolution planning and continuity plans?
+        - Is the list reviewed at least annually?
+      training_points:
+        - Thinking about services from the customer's point of view
+        - How a team's work supports important services
+        - Escalating issues that threaten critical services
+    sources: [frb-sr-20-24, bcbs-operational-resilience]
+    related: ["guidance:operational-resilience-framework", "guidance:impact-tolerances", "safeguard:resolution-planning", "control:business-impact-analysis"]
+    last_verified: 2026-12-20
+
+  - slug: impact-tolerances
+    name: Impact tolerances and tolerance for disruption
+    module: resilience
+    category: Planning
+    summary: Setting the maximum level of disruption an important service can tolerate, often expressed as a time limit, and testing whether the institution can stay within it.
+    details:
+      principles:
+        - Tolerances are set by the board based on harm to customers and markets
+        - Tolerances assume disruption will occur rather than whether it will
+        - Testing measures whether services can recover within tolerance under severe scenarios
+        - Gaps lead to investment decisions and remediation plans
+        - Tolerances are distinct from internal recovery time objectives for systems
+      checklist:
+        - Is a tolerance defined for each important service?
+        - Were tolerances approved by the board?
+        - Have severe but plausible scenarios been tested against tolerances?
+        - Are breaches of tolerance in tests tracked to remediation?
+        - Are tolerances consistent with industry expectations for systemic services?
+      training_points:
+        - Difference between a tolerance and a recovery time objective
+        - How test results drive improvement
+        - Why severe scenarios are used
+    sources: [bcbs-operational-resilience, frb-sr-20-24]
+    related: ["guidance:important-business-services", "guidance:operational-resilience-framework", "control:recovery-planning", "control:tabletop-exercises"]
+    last_verified: 2026-12-20
+
+  - slug: third-party-concentration-risk
+    name: Third-party and concentration risk
+    module: resilience
+    category: Third parties
+    summary: Managing the risk that many institutions depend on the same few providers, such as cloud platforms, core processors or market data vendors, so that one provider's failure affects the whole sector.
+    details:
+      principles:
+        - Critical third parties are identified and overseen in proportion to risk
+        - Concentrations are assessed at institution and, where possible, sector level
+        - Exit and substitution plans exist for critical services
+        - Contracts secure audit, data access, incident notification and resilience commitments
+        - Fourth-party dependencies are considered
+      checklist:
+        - Is there an inventory of third parties supporting critical operations?
+        - Are concentrations on single providers or regions assessed?
+        - Are exit strategies documented and realistic?
+        - Do contracts require timely incident notification?
+        - Are providers' resilience tests and assurance reports reviewed?
+      training_points:
+        - Why vendor problems become institution problems
+        - Escalating vendor incidents promptly
+        - Following onboarding and change procedures for providers
+    sources: [treasury-cloud-report, frb-sr-20-24]
+    related: ["control:third-party-risk-management", "control:supply-chain-risk-management", "regulation:interagency-tprm-guidance", "regulation:eu-dora", "dependency:cloud-services", "dependency:core-processing-providers", "incident:ion-markets-ransomware-2023", "incident:crowdstrike-outage-2024"]
+    last_verified: 2026-12-20
+
+  - slug: sector-exercises
+    name: Sector-wide exercises
+    module: resilience
+    category: Exercises
+    summary: Exercises that bring together financial institutions, infrastructure providers and government agencies to rehearse responses to shared threats such as major cyber attacks or market disruptions.
+    details:
+      principles:
+        - Scenarios reflect sector-wide threats and dependencies
+        - Public and private participants rehearse coordination and communication
+        - Exercises test decision-making, not only technical recovery
+        - After-action findings are shared appropriately and tracked
+        - Participation includes smaller institutions where possible
+      checklist:
+        - Does the institution participate in sector or regional exercises?
+        - Are lessons from sector exercises incorporated into internal plans?
+        - Are key counterparties and providers included in internal exercises?
+        - Are communication paths with FS-ISAC and regulators exercised?
+        - Are senior leaders involved in decision-making exercises?
+      training_points:
+        - Purpose of sector exercises
+        - Roles during coordinated sector response
+        - Sharing information through trusted channels
+    sources: [fs-isac, fsscc, treasury-ocip]
+    related: ["control:tabletop-exercises", "control:threat-intelligence-sharing", "org:fs-isac", "org:fsscc", "org:treasury-ocip", "guidance:market-wide-disruption-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: cyber-recovery-data-vaulting
+    name: Cyber recovery and data vaulting
+    module: resilience
+    category: Recovery
+    summary: Protecting copies of critical customer and account data in isolated, unchangeable storage so that an institution, or another institution on its behalf, can restore services after a destructive cyber attack.
+    details:
+      principles:
+        - Backups are isolated from production networks and protected from alteration
+        - Critical account data is stored in standardized formats that can be restored elsewhere
+        - Recovery is tested, including restoring from vaulted data
+        - Integrity of data is verified before restoration
+        - Industry standards such as Sheltered Harbor provide common approaches
+      checklist:
+        - Are critical data sets identified and backed up to immutable storage?
+        - Are backups logically or physically isolated from production credentials?
+        - Has restoration from isolated backups been tested end to end?
+        - Is there a plan to provide customer access if core systems cannot be restored quickly?
+        - Is data integrity checked before and after restoration?
+      training_points:
+        - Why traditional backups may not survive a destructive attack
+        - Roles during cyber recovery
+        - Protecting backup credentials
+    sources: [sheltered-harbor, cisa-stopransomware]
+    related: ["control:immutable-backups", "control:data-vaulting-restoration", "threat:ransomware", "threat:destructive-attacks", "org:sheltered-harbor", "incident:icbc-fs-ransomware-2023"]
+    last_verified: 2026-12-20
+
+  - slug: payment-system-contingency
+    name: Payment system contingency
+    module: resilience
+    category: Payments
+    summary: Planning for disruptions to payment systems and messaging networks, so that institutions can still send critical payments, manage liquidity and communicate with counterparties.
+    details:
+      principles:
+        - Critical payment flows and deadlines are identified
+        - Alternate channels and manual procedures exist for urgent payments
+        - Liquidity management accounts for delayed or failed settlement
+        - Operators' contingency procedures are understood and practiced
+        - Fraud controls remain in place during contingency operations
+      checklist:
+        - Are critical payments prioritized in contingency plans?
+        - Are backup access methods to payment operators tested?
+        - Are intraday liquidity needs modeled for disruption scenarios?
+        - Are contingency procedures from operators such as the Federal Reserve Banks and The Clearing House known to staff?
+        - Are payment verification controls maintained during manual processing?
+      training_points:
+        - Contingency procedures for payment operations
+        - Verifying payment instructions during disruptions
+        - Escalating settlement issues
+    sources: [frb-fedwire-funds, nacha, swift]
+    related: ["technology:payment-hub", "technology:rtgs-system", "technology:swift-messaging", "dependency:payment-messaging-networks", "control:payment-verification-procedures", "org:the-clearing-house", "org:federal-reserve-banks"]
+    last_verified: 2026-12-20
+
+  - slug: market-wide-disruption-coordination
+    name: Market-wide disruption coordination
+    module: resilience
+    category: Markets
+    summary: How exchanges, clearing houses, regulators and firms coordinate decisions to close, delay or reopen markets during major disruptions so that markets resume fairly and safely.
+    details:
+      principles:
+        - Decisions to close or reopen markets are coordinated among exchanges, regulators and industry
+        - Readiness of critical participants and infrastructure is assessed before reopening
+        - Communication to market participants is timely and consistent
+        - Industry-wide testing verifies backup sites and connectivity
+        - Lessons from past closures inform current procedures
+      checklist:
+        - Does the firm understand industry procedures for market closures?
+        - Has the firm participated in industry-wide business continuity tests?
+        - Are communication channels with exchanges and clearing houses current?
+        - Can the firm operate from backup sites if markets reopen during a disruption?
+        - Are trading and risk controls ready for volatile reopening conditions?
+      training_points:
+        - Industry roles during market closures
+        - Firm procedures for halts and reopenings
+        - Managing risk during volatile conditions
+    sources: [sifma, sec, frb-supervision]
+    related: ["incident:september-11-market-closure-2001", "incident:superstorm-sandy-closure-2012", "regulation:regulation-sci", "safeguard:market-circuit-breakers", "org:sifma", "org:sec", "guidance:sector-exercises"]
+    last_verified: 2026-12-20
+
+  - slug: climate-related-financial-risk
+    name: Climate-related financial risk
+    module: resilience
+    category: Emerging risk
+    summary: Understanding how physical climate hazards and the transition to a lower-carbon economy can affect the value of loans, investments and insurance, and the operational resilience of financial institutions.
+    details:
+      principles:
+        - Physical risks such as floods and wildfires can affect collateral, borrowers and facilities
+        - Transition risks arise from changes in policy, technology and market preferences
+        - Risks are assessed within existing risk management frameworks
+        - Scenario analysis helps explore uncertain long-term outcomes
+        - Supervisory expectations differ by jurisdiction and have changed over time
+      checklist:
+        - Are physical hazards considered for critical facilities and providers?
+        - Are concentrations of exposure to high-hazard regions understood?
+        - Is insurance availability considered in collateral risk assessments?
+        - Are current supervisory expectations in each jurisdiction tracked?
+        - Are data limitations acknowledged in analysis?
+      training_points:
+        - Difference between physical and transition risk
+        - How weather hazards affect operations and credit
+        - Limits of long-horizon scenario analysis
+    sources: [bcbs-climate-principles, fr-climate-principles-rescission-2025, frb-financial-stability-report]
+    related: ["guidance:severe-weather-preparedness", "segment:insurance", "segment:housing-finance", "instrument:catastrophe-bond", "org:bcbs", "org:fsb"]
+    last_verified: 2026-12-20
+
+  - slug: mapping-and-dependencies
+    name: Mapping and dependencies
+    module: resilience
+    category: Planning
+    summary: Documenting the people, processes, technology, facilities, data and third parties that each critical operation relies on, so that weak points and shared dependencies become visible.
+    details:
+      principles:
+        - Maps are built end to end for each critical operation
+        - Maps include external dependencies such as utilities, providers and infrastructure
+        - Single points of failure are identified and addressed
+        - Maps are kept current as systems and providers change
+        - Mapping informs testing, investment and recovery priorities
+      checklist:
+        - Are dependency maps documented for each critical operation?
+        - Do maps include third and fourth parties and shared infrastructure?
+        - Are single points of failure recorded with remediation plans?
+        - Are maps updated after significant changes?
+        - Are maps used to design scenario tests?
+      training_points:
+        - Why understanding dependencies matters
+        - Reporting changes that affect critical operations
+        - Using maps during incident response
+    sources: [frb-sr-20-24, bcbs-operational-resilience]
+    related: ["control:asset-inventory", "control:business-impact-analysis", "guidance:important-business-services", "guidance:third-party-concentration-risk", "dependency:electric-power", "dependency:telecommunications", "dependency:time-synchronization"]
+    last_verified: 2026-12-20

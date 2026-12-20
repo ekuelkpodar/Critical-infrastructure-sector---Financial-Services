@@ -1,0 +1,230 @@
+# Critical dependencies of the Financial Services Sector: inputs supplied by other sectors and by shared
+# financial infrastructure. Industry-level, educational descriptions only. No specific provider, facility,
+# location or institution configuration is described.
+table: critical_dependencies
+sources:
+  - {slug: nist-time-services, name: "NIST Time and Frequency Division - time services", publisher: "National Institute of Standards and Technology", url: "https://www.nist.gov/pml/time-and-frequency-division/time-services", license: "U.S. Government work (public domain)", access_method: manual}
+items:
+  - slug: electric-power
+    name: Electric power
+    category: Cross-sector infrastructure
+    summary: Every data center, trading floor, branch, ATM and payment system needs reliable electricity. Power is the most fundamental external dependency of the financial sector.
+    details:
+      what_it_is: Electricity delivered from the bulk power system and local distribution utilities, supplemented on site by uninterruptible power supplies, batteries and backup generators.
+      role_in_financial_sector: Electricity runs computing and network equipment, cooling, security systems and the workplaces of financial staff. Because most financial services are now digital, even short interruptions at critical facilities can halt processing unless backup power works as designed.
+      providing_sectors: [Energy, "Water and Wastewater (cooling water for some generation)", "Transportation Systems (fuel delivery for backup generators)"]
+      dependent_functions: [Data center and core processing operations, Payment and settlement systems, Trading and market data, Branch and ATM services, Telecommunications equipment that financial firms rely on]
+      resilience_considerations: Financial institutions and utilities plan for outages with uninterruptible power, on-site generation, fuel supply contracts and geographically separated backup sites that do not share the same grid exposure. Regional events such as hurricanes and severe winter storms have shown that extended outages can also affect staff, fuel deliveries and telecommunications at the same time, so continuity plans consider these together. Coordination between the Energy and Financial Services sectors on priorities during grid emergencies is a recurring topic in cross-sector exercises.
+    sources: [cisa-sectors, cisa-financial-sector, ffiec-it-handbook, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:energy", "dependency:data-centers", "dependency:water-and-facilities", "dependency:telecommunications", "guidance:severe-weather-preparedness", "guidance:data-center-physical-security", "guidance:business-continuity-planning", "control:recovery-planning", "incident:superstorm-sandy-closure-2012", "segment:financial-market-utilities"]
+    last_verified: 2026-12-20
+
+  - slug: telecommunications
+    name: Telecommunications
+    category: Cross-sector infrastructure
+    summary: Payments, trading and online banking all travel over communications networks. Without telecommunications, financial institutions cannot talk to each other, to markets or to their customers.
+    details:
+      what_it_is: Fixed-line, fiber, wireless, satellite and internet connectivity, including dedicated circuits between institutions, data centers and financial market utilities, and the public internet used by customers.
+      role_in_financial_sector: Telecommunications carry payment messages, market data, trading orders, ATM and card authorizations, customer digital banking sessions and voice communications. Low-latency links are essential to electronic markets.
+      providing_sectors: [Communications, Information Technology, Energy]
+      dependent_functions: [Payment messaging and settlement, Card and ATM authorization, Trading and market data distribution, Online and mobile banking, Branch connectivity, Remote work for staff]
+      resilience_considerations: Institutions seek diverse carriers and physically diverse routes so that one cable cut or carrier outage does not isolate a critical site, while recognizing that apparently separate carriers can share conduits or facilities. Priority restoration and priority calling programs administered by the federal government support critical operations in emergencies. Distributed denial-of-service protection and diverse internet connectivity help keep customer-facing services available.
+    sources: [cisa-sectors, cisa-financial-sector, ffiec-it-handbook, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:communications", "dependency:payment-messaging-networks", "dependency:data-centers", "dependency:cloud-services", "threat:ddos", "control:ddos-detection", "control:network-segmentation", "guidance:mapping-and-dependencies", "guidance:third-party-concentration-risk", "segment:payment-systems"]
+    last_verified: 2026-12-20
+
+  - slug: data-centers
+    name: Data centers
+    category: Technology infrastructure
+    summary: Data centers house the computers that run banking, payments and markets. Financial institutions operate their own and also rely on colocation facilities and the data centers behind cloud services.
+    details:
+      what_it_is: Purpose-built facilities that provide space, power, cooling, physical security and network connectivity for computing equipment, whether owned by the institution, leased in colocation facilities or operated by cloud and service providers.
+      role_in_financial_sector: Core banking ledgers, payment systems, trading platforms, market data, customer channels and backups all run in data centers. Exchanges and trading firms place equipment in shared facilities to be close to matching engines.
+      providing_sectors: [Information Technology, Commercial Facilities, Energy, Communications, Water and Wastewater]
+      dependent_functions: [Core processing and account ledgers, Payment and settlement, Trading and matching, Data backup and recovery, Customer digital channels]
+      resilience_considerations: Resilient designs use redundant power, cooling and network paths and a secondary site far enough away not to share the same regional hazards, with tested failover. Physical access control, environmental monitoring and change management protect daily operations. Increasing concentration of workloads in a few large facilities and providers is a sector-level resilience concern, and data center locations are treated as sensitive information.
+    sources: [ffiec-it-handbook, treasury-cloud-report, cisa-sectors, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "DEPENDS_ON_CATEGORY sector:commercial-facilities", "dependency:electric-power", "dependency:cloud-services", "dependency:water-and-facilities", "guidance:data-center-physical-security", "guidance:alternate-sites-and-remote-work", "control:asset-inventory", "technology:cloud-infrastructure", "technology:mainframe-platforms"]
+    last_verified: 2026-12-20
+
+  - slug: cloud-services
+    name: Cloud services
+    category: Technology infrastructure
+    summary: Financial firms increasingly run applications and store data on cloud platforms. Cloud can improve resilience and scale, but it also concentrates many institutions on a small number of large providers.
+    details:
+      what_it_is: Infrastructure, platform and software services delivered over networks by third-party providers, from raw computing and storage to complete software-as-a-service applications such as customer relationship management, email and analytics.
+      role_in_financial_sector: Cloud hosts customer-facing applications, data analytics, fraud models, collaboration tools and increasingly core and payments workloads. The U.S. Treasury's 2023 report on cloud adoption in the financial sector described both the benefits and the challenges, including concentration, transparency and skills.
+      providing_sectors: [Information Technology, Communications, Energy]
+      dependent_functions: [Digital banking and customer channels, Data analytics and fraud detection, Collaboration and email, Software development, Disaster recovery capacity]
+      resilience_considerations: Under the shared responsibility model, the provider secures the underlying infrastructure and the customer secures its configurations, identities and data. Institutions manage cloud providers as critical third parties, design applications across zones or regions, guard against misconfiguration with posture management, and plan exit and recovery strategies. Sector-level concentration on a few providers is monitored by regulators and the Treasury.
+    sources: [treasury-cloud-report, ffiec-it-handbook, fsoc-annual-report, nist-csf-2, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "dependency:data-centers", "dependency:software-supply-chain", "technology:cloud-infrastructure", "threat:cloud-misconfiguration", "threat:third-party-compromise", "control:cloud-security-posture", "control:third-party-risk-management", "guidance:third-party-concentration-risk", "REGULATED_BY regulation:interagency-tprm-guidance", "org:us-treasury"]
+    last_verified: 2026-12-20
+
+  - slug: core-processing-providers
+    name: Core processing and technology service providers
+    category: Financial infrastructure
+    summary: Many banks and credit unions run their accounts, cards and online banking on systems provided by a small number of specialist technology companies. A problem at one provider can affect many institutions at once.
+    details:
+      what_it_is: Third-party providers of core banking platforms, card processing, digital banking, payment processing and related services, often delivered as an outsourced or hosted service. Regulators examine significant providers through interagency technology service provider programs.
+      role_in_financial_sector: Core systems maintain the official record of deposits and loans and post every transaction. For smaller institutions in particular, outsourcing to a core provider is how they offer modern services without building systems themselves.
+      providing_sectors: [Information Technology, Financial Services]
+      dependent_functions: [Deposit and loan account processing, Card issuing and processing, Online and mobile banking, ACH and wire processing, Regulatory reporting]
+      resilience_considerations: Because many institutions share the same providers, a provider outage or cyber incident can become a sector-wide event. Institutions remain responsible for outsourced activities and are expected to perform due diligence, set contractual requirements for security, incident notification and recovery, review independent assessments and test contingency plans. Bank service providers must notify their bank customers of significant computer-security incidents under federal rules. Initiatives such as Sheltered Harbor promote secure, immutable data vaulting so account data can be restored if primary and backup systems are lost.
+    sources: [ffiec-it-handbook, ffiec, sheltered-harbor, fsoc-annual-report, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "technology:core-banking-system", "institution:community-bank", "institution:credit-union", "threat:third-party-compromise", "threat:ransomware", "control:third-party-risk-management", "control:data-vaulting-restoration", "org:sheltered-harbor", "REGULATED_BY regulation:interagency-tprm-guidance", "REGULATED_BY regulation:computer-security-incident-notification-rule", "guidance:third-party-concentration-risk", "incident:icbc-fs-ransomware-2023"]
+    last_verified: 2026-12-20
+
+  - slug: market-and-reference-data
+    name: Market and reference data
+    category: Financial infrastructure
+    summary: Prices, rates, indexes, security identifiers and corporate information feed every trade, valuation and risk calculation. Markets cannot function without accurate, timely data.
+    details:
+      what_it_is: Real-time and historical prices and quotes, benchmark rates such as SOFR, indexes, credit ratings, security and entity identifiers, corporate actions and other reference information, distributed by exchanges, securities information processors, benchmark administrators and data vendors.
+      role_in_financial_sector: Data drives trading decisions, order routing, fund net asset values, collateral valuation, margin calculations, risk management and regulatory reporting.
+      providing_sectors: [Financial Services, Information Technology, Communications]
+      dependent_functions: [Trading and best execution, Fund pricing and valuation, Margin and collateral management, Risk modeling and stress testing, Benchmark-linked contracts such as loans and swaps]
+      resilience_considerations: Firms use multiple data sources where possible, validate data quality and plan for stale or missing prices, including fallback valuation procedures. Benchmark administrators publish fallback methodologies. Distribution depends on telecommunications and on a limited number of vendors, so vendor outages are a recognized operational risk. Accurate timestamps depend on time synchronization.
+    sources: [sec, fred, ofr, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "technology:market-data-platform", "dependency:time-synchronization", "dependency:telecommunications", "segment:capital-markets", "segment:investment-management", "instrument:interest-rate-swap", "control:third-party-risk-management", "incident:ion-markets-ransomware-2023"]
+    last_verified: 2026-12-20
+
+  - slug: time-synchronization
+    name: Precise time and synchronization
+    category: Cross-sector infrastructure
+    summary: Financial systems need accurate, shared time to put trades in the right order, timestamp transactions and keep encrypted connections working. Much of this time ultimately comes from satellite navigation and national time standards.
+    details:
+      what_it_is: Positioning, navigation and timing services and time distribution protocols that keep computer clocks aligned to Coordinated Universal Time (UTC), sourced from GPS and other satellite systems, national time services such as those of NIST, and local atomic clocks.
+      role_in_financial_sector: Accurate time is needed to sequence orders, comply with trade reporting and audit-trail timestamp requirements, synchronize distributed databases, validate certificates and correlate security logs.
+      providing_sectors: [Communications, Information Technology, "Government Services and Facilities (federal time and satellite navigation services)"]
+      dependent_functions: [Order sequencing and trade reporting, Settlement cut-offs, Security log correlation and forensics, Certificate and authentication validation, Database replication]
+      resilience_considerations: Good practice includes multiple independent time sources, local holdover clocks that maintain accuracy if external signals are lost, monitoring for drift or anomalies and awareness that satellite signals can be disrupted by interference. Federal policy encourages critical infrastructure to use positioning, navigation and timing services responsibly and to plan for disruption.
+    sources: [nist-time-services, cisa-sectors, finra, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:communications", "DEPENDS_ON_CATEGORY sector:government-services-and-facilities", "dependency:market-and-reference-data", "dependency:cryptographic-infrastructure", "technology:matching-engine", "control:log-management", "control:forensic-readiness", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: payment-messaging-networks
+    name: Payment messaging networks
+    category: Financial infrastructure
+    summary: Banks instruct payments by sending standardized messages over secure networks. These networks carry the instructions behind domestic and cross-border payments, securities settlement and trade confirmations.
+    details:
+      what_it_is: Secure messaging networks and standards used to send payment and financial instructions between institutions, including Swift for cross-border messaging, the networks of the Federal Reserve Banks and private operators for domestic systems, and the ISO 20022 message standard.
+      role_in_financial_sector: Messaging is how a bank tells another bank, or a payment system, to move money or securities. Message integrity and availability are therefore as important as the settlement systems themselves.
+      providing_sectors: [Financial Services, Information Technology, Communications]
+      dependent_functions: [Cross-border payments and correspondent banking, Fedwire and CHIPS transfers, Securities settlement instructions, Foreign exchange confirmations, Trade finance]
+      resilience_considerations: Protecting the institution's own messaging environment - its interfaces, operator credentials and reconciliation - is essential, as the 2016 theft from a central bank's account showed. Swift's Customer Security Programme sets mandatory controls for users. Institutions also plan for message network outages with contingency channels agreed in advance with counterparties, and the shift to richer ISO 20022 data supports better screening and reconciliation.
+    sources: [swift, iso-20022, frb-fedwire-funds, cpmi-iosco-pfmi, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:communications", "DEPENDS_ON_CATEGORY sector:information-technology", "org:swift", "technology:swift-messaging", "technology:iso-20022", "technology:payment-hub", "incident:bangladesh-bank-heist-2016", "control:privileged-access-management", "control:payment-verification-procedures", "guidance:payment-system-contingency", "segment:payment-systems"]
+    last_verified: 2026-12-20
+
+  - slug: central-bank-liquidity
+    name: Central bank liquidity and settlement
+    category: Financial infrastructure
+    summary: The Federal Reserve provides the accounts in which banks settle payments with each other and lends to sound institutions that need short-term liquidity. These services are the foundation of the payment system and of financial stability.
+    details:
+      what_it_is: Reserve and settlement accounts at the Federal Reserve Banks, intraday credit, discount window loans, the standing repo facility and, in crises, emergency lending facilities, together with Federal Reserve payment services such as Fedwire, FedACH and FedNow.
+      role_in_financial_sector: Final settlement of most interbank payments occurs in central bank money. Liquidity facilities let solvent institutions meet withdrawals and payment obligations without fire-selling assets, which helps stop local stress from spreading.
+      providing_sectors: [Financial Services]
+      dependent_functions: [Interbank settlement, Large-value and instant payments, Bank liquidity management, Money market functioning, Crisis response]
+      resilience_considerations: Institutions are encouraged to be operationally ready to borrow - with collateral pledged and procedures tested - before they need to, a lesson highlighted by the 2023 regional bank stress. Contingency funding plans should consider how central bank facilities fit alongside market funding. Federal Reserve services maintain their own contingency and resilience arrangements.
+    sources: [frb-supervision, frb-fedwire-funds, frb-fednow, frb-financial-stability-report, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:financial-services", "org:federal-reserve-banks", "org:federal-reserve-board", "PROTECTED_BY safeguard:lender-of-last-resort", "dependency:collateral", "guidance:contingency-funding-plans", "incident:svb-regional-bank-stress-2023", "incident:treasury-market-stress-2020", "technology:rtgs-system", "segment:depository-institutions"]
+    last_verified: 2026-12-20
+
+  - slug: collateral
+    name: Collateral
+    category: Financial infrastructure
+    summary: Much of modern finance runs on collateral - safe assets such as Treasury securities pledged to secure loans, repo, derivatives and central bank borrowing. If collateral is scarce or cannot move, markets seize up.
+    details:
+      what_it_is: Assets pledged to secure an obligation, most importantly U.S. Treasury and agency securities and cash, along with loans pledged to the Federal Reserve or Federal Home Loan Banks, held and moved through custodians, depositories and triparty agents.
+      role_in_financial_sector: Collateral secures repo funding, derivatives margin, payment system credit, central counterparty obligations and central bank loans. Its availability and mobility determine how easily liquidity flows through the system.
+      providing_sectors: [Financial Services]
+      dependent_functions: [Repo and securities lending, Derivatives margining, CCP default resources, Discount window and FHLB borrowing, Intraday payment system credit]
+      resilience_considerations: Haircuts and margin can rise sharply in stress, creating sudden liquidity demands. Institutions track available unencumbered collateral, pre-position it where it can be used quickly and monitor operational dependence on settlement agents and depositories. Supervisors study procyclical margin calls as a channel of stress.
+    sources: [ofr, frb-financial-stability-report, cpmi-iosco-pfmi, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:financial-services", "instrument:repurchase-agreement", "instrument:treasury-note-bond", "instrument:treasury-bill", "PROTECTED_BY safeguard:margin-requirements", "safeguard:central-clearing", "dependency:central-bank-liquidity", "org:ficc", "org:dtc", "segment:financial-market-utilities", "incident:archegos-2021"]
+    last_verified: 2026-12-20
+
+  - slug: skilled-workforce
+    name: Skilled workforce
+    category: People
+    summary: Financial services depend on people - operations staff, technologists, security analysts, risk managers, traders and customer-facing employees - who must be available and able to work during disruptions.
+    details:
+      what_it_is: The employees and contractors who operate, secure and oversee financial systems, including specialized roles in cybersecurity, payments operations, mainframe and legacy systems, risk, compliance and incident response.
+      role_in_financial_sector: Even highly automated systems need people to monitor them, approve exceptions, respond to incidents and serve customers. Some roles, such as mainframe specialists and experienced incident responders, are scarce.
+      providing_sectors: [All sectors (cross-sector workforce), "Transportation Systems (commuting and travel)", "Healthcare and Public Health (workforce health during pandemics)"]
+      dependent_functions: [Payment and settlement operations, Security operations and incident response, Trading and market making, Customer service and branch operations, Regulatory reporting]
+      resilience_considerations: Continuity plans address pandemics, regional disasters and transport disruptions through remote work capability, cross-training, geographically split teams, succession planning and arrangements for critical staff. Security awareness training makes the workforce a line of defense, while insider risk programs address misuse of access.
+    sources: [bls-ces, fema-preparedness, ffiec-it-handbook, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:healthcare-and-public-health", "DEPENDS_ON_CATEGORY sector:transportation-systems", "guidance:succession-and-key-person-planning", "guidance:pandemic-preparedness", "guidance:alternate-sites-and-remote-work", "guidance:security-of-critical-staff", "control:security-awareness-training", "threat:insider-threat", "course:intro-financial-services-sector"]
+    last_verified: 2026-12-20
+
+  - slug: cash-logistics
+    name: Cash logistics
+    category: Physical infrastructure
+    summary: Physical cash still matters, especially in emergencies and for people without bank accounts. Getting currency to branches, ATMs and retailers depends on the Federal Reserve, armored carriers and transportation.
+    details:
+      what_it_is: The production, distribution, processing and recirculation of banknotes and coins - from the Bureau of Engraving and Printing and the U.S. Mint, through Federal Reserve cash offices, to armored carriers, branch vaults, ATMs and retailers.
+      role_in_financial_sector: Cash provides a payment option that works without power or networks, supports households that rely on it and is often in heightened demand before and after disasters.
+      providing_sectors: [Transportation Systems, "Government Services and Facilities (currency production)", Commercial Facilities, Energy]
+      dependent_functions: [ATM and branch cash services, Retail cash acceptance, Emergency cash access after disasters, Currency processing and authentication]
+      resilience_considerations: Plans address surges in cash demand, disruption of roads and fuel, and the safety of cash-in-transit operations. Branch and ATM physical security and coordination with local authorities after disasters help maintain access. Security details for cash handling and transport are sensitive and not described here.
+    sources: [frb-payments-study, fema-preparedness, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:transportation-systems", "DEPENDS_ON_CATEGORY sector:government-services-and-facilities", "guidance:cash-and-valuables-transport", "guidance:atm-physical-protection", "guidance:customer-access-during-disruptions", "technology:atm-network", "org:federal-reserve-banks", "threat:atm-and-card-fraud"]
+    last_verified: 2026-12-20
+
+  - slug: identity-verification
+    name: Identity verification
+    category: Digital trust
+    summary: Before opening an account, approving a loan or allowing a login, a financial institution must confirm who it is dealing with. Identity verification relies on documents, data sources, phone numbers and authentication services provided by many parties.
+    details:
+      what_it_is: Services and data used to establish and authenticate identity, including government-issued identity documents, credit bureau and other data sources, phone and email verification, biometrics and authentication technologies, guided by standards such as NIST SP 800-63.
+      role_in_financial_sector: Identity proofing supports customer identification program requirements under anti-money-laundering rules, and authentication protects accounts from takeover. Both are central to fraud prevention.
+      providing_sectors: [Information Technology, Communications, "Government Services and Facilities (identity documents and records)", Financial Services]
+      dependent_functions: [Account opening and customer identification, Login and transaction authentication, Loan underwriting, Payments fraud prevention]
+      resilience_considerations: Breaches of personal data, SIM swapping and AI-generated deepfakes weaken traditional verification methods. Institutions layer controls - phishing-resistant multi-factor authentication, device and behavioral signals, document and liveness checks - and avoid relying on a single factor or data source.
+    sources: [nist-sp-800-63, fincen, ftc, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "DEPENDS_ON_CATEGORY sector:communications", "threat:synthetic-identity-deepfakes", "threat:account-takeover", "control:customer-authentication", "control:multi-factor-authentication", "technology:identity-and-access-management", "REGULATED_BY regulation:bank-secrecy-act", "REGULATED_BY regulation:usa-patriot-act", "course:aml-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: cryptographic-infrastructure
+    name: Cryptographic infrastructure
+    category: Digital trust
+    summary: Encryption, digital signatures and certificates keep financial data and transactions confidential and tamper-evident. The keys, certificates and devices behind them are critical infrastructure in their own right.
+    details:
+      what_it_is: Cryptographic algorithms, public key infrastructure, certificate authorities, hardware security modules and key management processes used to protect data, authenticate systems and sign transactions.
+      role_in_financial_sector: Cryptography secures card PINs and chip transactions, online banking sessions, payment messages, interbank connections and stored data. Hardware security modules protect the most sensitive keys.
+      providing_sectors: [Information Technology, Critical Manufacturing, Financial Services]
+      dependent_functions: [Card and PIN security, Secure communications between institutions, Customer digital channels, Data protection at rest, Code and transaction signing]
+      resilience_considerations: Expired or mismanaged certificates can cause outages, and compromised keys undermine trust. Institutions maintain cryptographic inventories, automate certificate lifecycle management and plan migration to post-quantum algorithms that NIST standardized in 2024, because data captured today could be decrypted later by a future quantum computer.
+    sources: [nist-pqc, pci-ssc, nist-sp-800-53, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "technology:hardware-security-modules", "technology:post-quantum-cryptography", "control:key-management", "control:encryption-at-rest-and-in-transit", "dependency:time-synchronization", "REGULATED_BY regulation:pci-dss", "course:emerging-technology-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: software-supply-chain
+    name: Software supply chain
+    category: Technology infrastructure
+    summary: Financial institutions run software from vendors, open-source projects and their own developers. A flaw or compromise anywhere in that chain - or a faulty update - can spread to many institutions at once.
+    details:
+      what_it_is: Commercial software, open-source components, development tools, update mechanisms and managed service providers that together make up the code running in financial institutions.
+      role_in_financial_sector: Nearly every financial process depends on software that the institution did not write entirely itself, from operating systems and security tools to trading platforms and core systems.
+      providing_sectors: [Information Technology]
+      dependent_functions: [All digital services, Security tooling and endpoint protection, Trading and payment platforms, Development and deployment pipelines]
+      resilience_considerations: The July 2024 faulty security software update that crashed many Windows systems worldwide showed that non-malicious failures in widely deployed software can disrupt financial services alongside other sectors. Institutions manage software suppliers through third-party and supply chain risk programs, maintain software inventories and bills of materials, stage updates, practice secure development and plan for rapid recovery of endpoints and servers.
+    sources: [nist-sp-800-53, cisa-cpg, ffiec-it-handbook, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:information-technology", "threat:third-party-compromise", "control:supply-chain-risk-management", "control:secure-software-development", "control:patch-management", "control:asset-inventory", "incident:crowdstrike-outage-2024", "dependency:cloud-services", "guidance:third-party-concentration-risk"]
+    last_verified: 2026-12-20
+
+  - slug: water-and-facilities
+    name: Water and facilities services
+    category: Physical infrastructure
+    summary: Offices, branches and data centers need water, cooling, heating, building systems and safe physical premises. These everyday services are easy to overlook until they fail.
+    details:
+      what_it_is: Municipal water and wastewater service, cooling and heating systems, building management systems, fire protection, physical security services and the commercial buildings that house financial operations.
+      role_in_financial_sector: Many data centers rely on water for cooling, and every workplace needs safe, habitable premises. Building management and physical security systems are themselves networked technology that must be protected.
+      providing_sectors: [Water and Wastewater, Commercial Facilities, Energy]
+      dependent_functions: [Data center cooling, Office and branch operations, Physical security, Fire protection]
+      resilience_considerations: Facilities plans address water outages and boil-water advisories, cooling redundancy, fire suppression and building access during emergencies. Building and physical security systems should be segmented from business networks and included in asset inventories.
+    sources: [cisa-sectors, fema-preparedness, applied-insight-editorial]
+    related: ["DEPENDS_ON_CATEGORY sector:water-and-wastewater", "DEPENDS_ON_CATEGORY sector:commercial-facilities", "dependency:data-centers", "dependency:electric-power", "guidance:protective-design-principles", "guidance:access-control-visitor-management", "guidance:branch-security", "control:network-segmentation"]
+    last_verified: 2026-12-20

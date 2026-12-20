@@ -1,0 +1,1032 @@
+# Publicly documented organizations in the U.S. Financial Services Sector ecosystem.
+# Profiles contain only name, official website, headquarters country, organization type, public role
+# and broad publicly described services. No financial figures, no rankings and no commentary on any
+# organization's systems, security posture or site locations. `parent` is set only where certain.
+# FSOC designations of systemically important financial market utilities were checked on 2026-12-20
+# against the Federal Reserve Board's "Designated Financial Market Utilities" page (source frb-fmu).
+table: organizations
+sources:
+  - {slug: organization-public-websites, name: "Organizations' own public websites", publisher: "Respective organizations", url: "", license: "Facts summarised; no content reproduced", access_method: manual, notes: "Name, website, headquarters country and broad services as publicly described by each organization."}
+  - {slug: frb-system-structure, name: "Structure of the Federal Reserve System", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/aboutthefed/structure-federal-reserve-system.htm", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: frb-reserve-banks, name: "Federal Reserve Banks", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/aboutthefed/structure-federal-reserve-banks.htm", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: frbservices, name: "Federal Reserve Financial Services", publisher: "Federal Reserve Banks", url: "https://www.frbservices.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: treasury-home, name: "U.S. Department of the Treasury", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: treasury-financial-institutions-office, name: "Office of Financial Institutions (including the Office of Cybersecurity and Critical Infrastructure Protection)", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/about/offices/domestic-finance/financial-institutions", license: "U.S. Government work (public domain)", access_method: manual, notes: "Verified 2026-12-20. The previous treasury-ocip URL returned HTTP 404 on that date; sources.yaml now points here."}
+  - {slug: fsoc, name: "Financial Stability Oversight Council", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: fhfa, name: "Federal Housing Finance Agency", publisher: "Federal Housing Finance Agency", url: "https://www.fhfa.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: csbs, name: "Conference of State Bank Supervisors", publisher: "Conference of State Bank Supervisors", url: "https://www.csbs.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: cisa-home, name: "Cybersecurity and Infrastructure Security Agency", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: the-clearing-house, name: "The Clearing House", publisher: "The Clearing House", url: "https://www.theclearinghouse.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: cls-group, name: "CLS Group", publisher: "CLS Group", url: "https://www.cls-group.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: cme-group, name: "CME Group", publisher: "CME Group Inc.", url: "https://www.cmegroup.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: dtcc, name: "The Depository Trust & Clearing Corporation", publisher: "DTCC", url: "https://www.dtcc.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: ice, name: "Intercontinental Exchange", publisher: "Intercontinental Exchange, Inc.", url: "https://www.ice.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: ice-clear-credit, name: "ICE Clear Credit", publisher: "Intercontinental Exchange, Inc.", url: "https://www.ice.com/clear-credit", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: theocc, name: "The Options Clearing Corporation", publisher: "The Options Clearing Corporation", url: "https://www.theocc.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: nyse, name: "New York Stock Exchange", publisher: "Intercontinental Exchange, Inc.", url: "https://www.nyse.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: nasdaq, name: "Nasdaq", publisher: "Nasdaq, Inc.", url: "https://www.nasdaq.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: cboe, name: "Cboe Global Markets", publisher: "Cboe Global Markets, Inc.", url: "https://www.cboe.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: fsisac-sheltered-harbor, name: "Sheltered Harbor announces planned wind-down", publisher: "FS-ISAC", url: "https://www.fsisac.com/who-we-are/sheltered-harbor", license: "Facts summarised; no content reproduced", access_method: manual, notes: "shelteredharbor.org redirected to this page on 2026-12-20."}
+  - {slug: sifma, name: "Securities Industry and Financial Markets Association", publisher: "SIFMA", url: "https://www.sifma.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: aba, name: "American Bankers Association", publisher: "American Bankers Association", url: "https://www.aba.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: icba, name: "Independent Community Bankers of America", publisher: "ICBA", url: "https://www.icba.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: acli, name: "American Council of Life Insurers", publisher: "ACLI", url: "https://www.acli.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: emvco, name: "EMVCo", publisher: "EMVCo", url: "https://www.emvco.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: bis-cpmi, name: "Committee on Payments and Market Infrastructures", publisher: "Bank for International Settlements", url: "https://www.bis.org/committees/cpmi/overview", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: iosco, name: "International Organization of Securities Commissions", publisher: "IOSCO", url: "https://www.iosco.org/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: fannie-mae, name: "Fannie Mae", publisher: "Fannie Mae", url: "https://www.fanniemae.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: freddie-mac, name: "Freddie Mac", publisher: "Freddie Mac", url: "https://www.freddiemac.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: ginnie-mae, name: "Ginnie Mae", publisher: "Government National Mortgage Association", url: "https://www.ginniemae.gov/", license: "U.S. Government work (public domain)", access_method: manual}
+  - {slug: fhlbanks, name: "Federal Home Loan Banks", publisher: "Council of Federal Home Loan Banks", url: "https://www.fhlbanks.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: visa, name: "Visa", publisher: "Visa Inc.", url: "https://www.visa.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+  - {slug: mastercard, name: "Mastercard", publisher: "Mastercard Incorporated", url: "https://www.mastercard.com/", license: "Facts summarised; no content reproduced", access_method: manual}
+items:
+  # ---------------------------------------------------------------------------------------------
+  # Regulators and government
+  # ---------------------------------------------------------------------------------------------
+  - slug: federal-reserve-board
+    name: Board of Governors of the Federal Reserve System
+    category: Regulators and government
+    summary: The federal agency at the center of the U.S. central bank. It sets monetary policy with the Federal Open Market Committee, supervises bank holding companies and many banks, and oversees the payment system.
+    website: https://www.federalreserve.gov/
+    hq_country: United States
+    org_type: central_bank
+    parent: null
+    details:
+      role_in_sector: The Board guides monetary policy, supervises and regulates bank holding companies, state member banks and other institutions, writes rules such as Regulation E for electronic fund transfers, and oversees the Federal Reserve Banks. It is the Supervisory Agency for several FSOC-designated financial market utilities, including the Clearing House Interbank Payments System and CLS Bank International.
+      industry_categories: [Monetary authorities, Depository credit institutions, Payment processing and clearing]
+      services: [Monetary policy, Bank holding company supervision, Financial stability monitoring, Payment system oversight, Consumer protection rulemaking for certain laws, Economic research and statistical releases]
+      educational_resources: ["https://www.federalreserve.gov/aboutthefed.htm", "https://www.federalreserve.gov/publications/financial-stability-report.htm", "https://www.federalreserve.gov/paymentsystems/designated_fmu_about.htm"]
+    sources: [frb-system-structure, frb-supervision, frb-fmu, frb-financial-stability-report]
+    related: ["org:federal-reserve-banks", "org:fsoc", "org:ffiec", "org:the-clearing-house", "org:cls-bank", "category:monetary-authorities", "segment:depository-institutions", "segment:financial-market-utilities", "safeguard:stress-testing", "safeguard:lender-of-last-resort", "regulation:regulation-e", "regulation:fsoc-fmu-designation", "regulation:computer-security-incident-notification-rule", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: federal-reserve-banks
+    name: Federal Reserve Banks
+    category: Regulators and government
+    summary: The twelve regional Reserve Banks that carry out the Federal Reserve's day-to-day work, including bank supervision, lending to depository institutions and operating payment services such as Fedwire, FedACH and FedNow.
+    website: https://www.federalreserve.gov/aboutthefed/structure-federal-reserve-banks.htm
+    hq_country: United States
+    org_type: central_bank
+    parent: null
+    details:
+      role_in_sector: The Reserve Banks hold reserve accounts for depository institutions, lend through the discount window, distribute currency and coin, act as fiscal agents for the U.S. Treasury, and operate payment and settlement services used across the banking system, including the Fedwire Funds and Fedwire Securities services, FedACH, check services and the FedNow instant payment service.
+      industry_categories: [Monetary authorities, Payment processing and clearing]
+      services: [Fedwire Funds Service, Fedwire Securities Service, FedACH, FedNow Service, Check services, Discount window lending, Currency and coin distribution, Fiscal agency services, Bank supervision under delegated authority]
+      educational_resources: ["https://www.frbservices.org/", "https://www.federalreserve.gov/aboutthefed/structure-federal-reserve-banks.htm"]
+    sources: [frb-reserve-banks, frbservices, frb-fedwire-funds, frb-fedach, frb-fednow]
+    related: ["org:federal-reserve-board", "org:us-treasury", "category:monetary-authorities", "segment:payment-systems", "technology:rtgs-system", "technology:ach-processing", "technology:instant-payments-fednow", "safeguard:lender-of-last-resort", "dependency:central-bank-liquidity", "instrument:wire-transfer", "instrument:ach-payment", "instrument:instant-payment", "instrument:check"]
+    last_verified: 2026-12-20
+
+  - slug: fdic
+    name: Federal Deposit Insurance Corporation (FDIC)
+    category: Regulators and government
+    summary: Independent federal agency that insures deposits at banks and savings associations, supervises many state-chartered banks, and resolves failed insured banks.
+    website: https://www.fdic.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: The FDIC protects depositors by insuring deposits, up to the standard maximum of $250,000 per depositor, per insured bank, for each account ownership category. It is the primary federal supervisor of state-chartered banks that are not members of the Federal Reserve System, manages the Deposit Insurance Fund, and acts as receiver for failed insured banks. It also publishes widely used banking statistics.
+      industry_categories: [Depository credit institutions]
+      services: [Deposit insurance, Bank supervision and examination, Resolution of failed banks, Resolution planning oversight, Banking statistics and research, Consumer protection for supervised banks]
+      educational_resources: ["https://www.fdic.gov/resources/deposit-insurance", "https://www.fdic.gov/analysis/quarterly-banking-profile", "https://banks.data.fdic.gov/"]
+    sources: [fdic-deposit-insurance, fdic-qbp, fdic-bankfind, fdic-failed-banks]
+    related: ["safeguard:deposit-insurance", "safeguard:resolution-planning", "org:ffiec", "org:fsoc", "org:occ", "org:federal-reserve-board", "segment:depository-institutions", "institution:community-bank", "institution:savings-institution", "category:depository-credit", "regulation:computer-security-incident-notification-rule", "incident:svb-regional-bank-stress-2023"]
+    last_verified: 2026-12-20
+
+  - slug: occ
+    name: Office of the Comptroller of the Currency (OCC)
+    category: Regulators and government
+    summary: Independent bureau of the U.S. Department of the Treasury that charters, regulates and supervises national banks, federal savings associations and federal branches and agencies of foreign banks.
+    website: https://www.occ.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: us-treasury
+    details:
+      role_in_sector: The OCC grants national bank and federal savings association charters, examines those institutions for safety and soundness and compliance with laws, and issues rules and guidance, including on operational risk and third-party relationships.
+      industry_categories: [Depository credit institutions]
+      services: [Bank chartering, Supervision and examination, Rulemaking and guidance, Enforcement, Bulletins on operational and cybersecurity risk]
+      educational_resources: ["https://www.occ.gov/"]
+    sources: [occ]
+    related: ["org:us-treasury", "org:ffiec", "org:fsoc", "org:fdic", "org:federal-reserve-board", "segment:depository-institutions", "institution:large-banking-organization", "institution:regional-bank", "category:depository-credit", "regulation:interagency-tprm-guidance", "regulation:computer-security-incident-notification-rule"]
+    last_verified: 2026-12-20
+
+  - slug: sec
+    name: U.S. Securities and Exchange Commission (SEC)
+    category: Regulators and government
+    summary: Independent federal agency that regulates the securities markets. Its mission is to protect investors, maintain fair, orderly and efficient markets, and facilitate capital formation.
+    website: https://www.sec.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: The SEC oversees securities exchanges, broker-dealers, investment advisers, investment companies, clearing agencies and transfer agents, and requires public companies to disclose information to investors through EDGAR. It is the Supervisory Agency for several FSOC-designated financial market utilities, including the Depository Trust Company, the Fixed Income Clearing Corporation, the National Securities Clearing Corporation and the Options Clearing Corporation.
+      industry_categories: [Securities and commodities markets, Investment management and advice, Funds, trusts and other financial vehicles]
+      services: [Securities rulemaking, Examinations, Enforcement, Corporate disclosure review, EDGAR filing system, Oversight of self-regulatory organizations and clearing agencies]
+      educational_resources: ["https://www.investor.gov/", "https://www.sec.gov/edgar"]
+    sources: [sec, sec-edgar, frb-fmu]
+    related: ["org:finra", "org:fsoc", "org:dtc", "org:nscc", "org:ficc", "org:options-clearing-corporation", "segment:capital-markets", "segment:investment-management", "category:securities-commodities", "regulation:regulation-sci", "regulation:regulation-s-p", "regulation:sec-cybersecurity-disclosure-rule", "regulation:sarbanes-oxley-act", "safeguard:customer-asset-protection", "safeguard:market-circuit-breakers"]
+    last_verified: 2026-12-20
+
+  - slug: cftc
+    name: Commodity Futures Trading Commission (CFTC)
+    category: Regulators and government
+    summary: Independent federal agency that regulates the U.S. derivatives markets, including futures, options on futures and swaps.
+    website: https://www.cftc.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: The CFTC oversees designated contract markets, derivatives clearing organizations, swap execution facilities, swap data repositories, futures commission merchants and swap dealers. It is the Supervisory Agency for two FSOC-designated financial market utilities, Chicago Mercantile Exchange Inc. and ICE Clear Credit.
+      industry_categories: [Securities and commodities markets]
+      services: [Derivatives market regulation, Clearinghouse supervision, Market surveillance, Enforcement, Commitments of Traders reports]
+      educational_resources: ["https://www.cftc.gov/LearnAndProtect"]
+    sources: [cftc, frb-fmu]
+    related: ["org:cme-group", "org:ice-clear-credit", "org:fsoc", "segment:capital-markets", "segment:financial-market-utilities", "category:securities-commodities", "instrument:futures-contract", "instrument:interest-rate-swap", "instrument:credit-default-swap", "safeguard:central-clearing", "safeguard:margin-requirements", "regulation:dodd-frank-act"]
+    last_verified: 2026-12-20
+
+  - slug: ncua
+    name: National Credit Union Administration (NCUA)
+    category: Regulators and government
+    summary: Independent federal agency that charters and supervises federal credit unions and insures deposits at federally insured credit unions through the National Credit Union Share Insurance Fund.
+    website: https://ncua.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: The NCUA protects credit union members' deposits, examines federal credit unions, and publishes credit union call report data. It is a member of the FFIEC and a voting member of FSOC.
+      industry_categories: [Depository credit institutions]
+      services: [Credit union chartering, Supervision and examination, Share insurance, Credit union data and call reports, Consumer education]
+      educational_resources: ["https://mycreditunion.gov/", "https://ncua.gov/analysis/credit-union-corporate-call-report-data"]
+    sources: [ncua]
+    related: ["segment:credit-unions", "institution:credit-union", "category:depository-credit", "safeguard:deposit-insurance", "org:ffiec", "org:fsoc", "industry:52213"]
+    last_verified: 2026-12-20
+
+  - slug: cfpb
+    name: Consumer Financial Protection Bureau (CFPB)
+    category: Regulators and government
+    summary: Federal agency created by the Dodd-Frank Act that writes and enforces rules under federal consumer financial laws for banks, credit unions and nonbank financial companies.
+    website: https://www.consumerfinance.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: The CFPB administers federal consumer financial protection laws, supervises large banks and credit unions and certain nonbank firms for consumer compliance, handles consumer complaints, and publishes consumer education materials. Its rules include Regulation E and the personal financial data rights rule under Section 1033.
+      industry_categories: [Depository credit institutions, Nondepository credit providers, Real estate finance and housing services, Payment processing and clearing]
+      services: [Consumer financial rulemaking, Supervision, Enforcement, Consumer complaint database, Consumer education]
+      educational_resources: ["https://www.consumerfinance.gov/consumer-tools/"]
+    sources: [cfpb]
+    related: ["regulation:dodd-frank-act", "regulation:regulation-e", "regulation:cfpb-section-1033-rule", "org:ffiec", "org:fsoc", "segment:consumer-commercial-credit", "category:nondepository-credit", "institution:nonbank-lender", "technology:open-banking-apis"]
+    last_verified: 2026-12-20
+
+  - slug: fincen
+    name: Financial Crimes Enforcement Network (FinCEN)
+    category: Regulators and government
+    summary: Bureau of the U.S. Department of the Treasury that administers the Bank Secrecy Act and serves as the nation's financial intelligence unit.
+    website: https://www.fincen.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: us-treasury
+    details:
+      role_in_sector: FinCEN issues anti-money laundering and countering the financing of terrorism regulations, collects and analyzes reports from financial institutions such as suspicious activity reports and currency transaction reports, registers money services businesses, and shares financial intelligence with law enforcement.
+      industry_categories: [Depository credit institutions, Credit intermediation support services, Securities and commodities markets, Insurance carriers]
+      services: [Bank Secrecy Act regulation, Financial intelligence analysis, Advisories and alerts, Money services business registration, Information sharing with law enforcement]
+      educational_resources: ["https://www.fincen.gov/resources/advisoriesbulletinsfact-sheets"]
+    sources: [fincen]
+    related: ["org:us-treasury", "regulation:bank-secrecy-act", "regulation:usa-patriot-act", "institution:money-services-business", "technology:aml-transaction-monitoring", "course:aml-fundamentals", "category:credit-intermediation-support"]
+    last_verified: 2026-12-20
+
+  - slug: us-treasury
+    name: U.S. Department of the Treasury
+    category: Regulators and government
+    summary: Executive department responsible for the nation's finances. It is the Sector Risk Management Agency for the Financial Services Sector and its Secretary chairs the Financial Stability Oversight Council.
+    website: https://home.treasury.gov/
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: Treasury manages federal finances and borrowing, issues Treasury securities, and develops policy on financial institutions and markets. As Sector Risk Management Agency it coordinates federal efforts with financial firms and other agencies to strengthen the sector's security and resilience. Its bureaus and offices include the OCC, FinCEN, the Office of Financial Research and the Bureau of the Fiscal Service.
+      industry_categories: [Monetary authorities]
+      services: [Sector Risk Management Agency for Financial Services, Debt management and Treasury securities, Financial institutions policy, Sanctions administration, Fiscal Data publications]
+      educational_resources: ["https://fiscaldata.treasury.gov/", "https://home.treasury.gov/about/offices/domestic-finance/financial-institutions"]
+    sources: [treasury-home, treasury-financial-institutions-office, treasury-fiscal-data, cisa-financial-sector]
+    related: ["org:treasury-ocip", "org:occ", "org:fincen", "org:ofr", "org:fsoc", "org:fsscc", "org:cisa", "instrument:treasury-bill", "instrument:treasury-note-bond", "sector:financial-services", "regulation:genius-act"]
+    last_verified: 2026-12-20
+
+  - slug: treasury-ocip
+    name: Treasury Office of Cybersecurity and Critical Infrastructure Protection (OCCIP)
+    category: Regulators and government
+    summary: Treasury office that coordinates the department's work to improve the security and resilience of financial services critical infrastructure and reduce operational risk.
+    website: https://home.treasury.gov/about/offices/domestic-finance/financial-institutions
+    hq_country: United States
+    org_type: government
+    parent: us-treasury
+    details:
+      role_in_sector: OCCIP sits within Treasury's Office of Financial Institutions and carries out much of Treasury's role as Sector Risk Management Agency. It works closely with financial sector companies, industry groups such as the FSSCC and FS-ISAC, and government partners on information sharing, exercises and incident coordination. Older Treasury material refers to its predecessor as the Office of Critical Infrastructure Protection and Compliance Policy (OCIP).
+      industry_categories: [Financial technology and service providers]
+      services: [Sector Risk Management Agency coordination, Public-private information sharing, Sector exercises, Incident coordination, Resilience policy and reports]
+      educational_resources: ["https://home.treasury.gov/about/offices/domestic-finance/financial-institutions", "https://home.treasury.gov/news/press-releases/jy1252"]
+    sources: [treasury-financial-institutions-office, treasury-cloud-report]
+    related: ["org:us-treasury", "org:fsscc", "org:fs-isac", "org:cisa", "guidance:sector-exercises", "guidance:market-wide-disruption-coordination", "control:threat-intelligence-sharing", "sector:financial-services", "course:intro-financial-services-sector"]
+    last_verified: 2026-12-20
+
+  - slug: fsoc
+    name: Financial Stability Oversight Council (FSOC)
+    category: Regulators and government
+    summary: Council created in 2010 by the Dodd-Frank Act to identify risks to U.S. financial stability, promote market discipline and respond to emerging threats. It is chaired by the Secretary of the Treasury.
+    website: https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: FSOC brings together federal financial regulators, state regulators and an independent insurance expert. It has 10 voting members and 5 nonvoting members. Under Title VIII of the Dodd-Frank Act it has designated eight financial market utilities as systemically important, and its annual reports describe threats such as cybersecurity and operational risks.
+      industry_categories: [Monetary authorities, Depository credit institutions, Securities and commodities markets, Insurance carriers, Payment processing and clearing]
+      services: [Financial stability monitoring, FMU and nonbank designation authority, Annual reports, Interagency coordination]
+      educational_resources: ["https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/studies-and-reports/annual-reports"]
+    sources: [fsoc, fsoc-annual-report, frb-fmu]
+    related: ["org:us-treasury", "org:ofr", "org:federal-reserve-board", "org:sec", "org:cftc", "org:fdic", "org:occ", "org:ncua", "org:cfpb", "org:fhfa", "regulation:dodd-frank-act", "regulation:fsoc-fmu-designation", "segment:financial-market-utilities", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  - slug: ofr
+    name: Office of Financial Research (OFR)
+    category: Regulators and government
+    summary: Office within the Treasury Department, created by the Dodd-Frank Act, that supports the Financial Stability Oversight Council with data, research and financial stability monitoring.
+    website: https://www.financialresearch.gov/
+    hq_country: United States
+    org_type: government
+    parent: us-treasury
+    details:
+      role_in_sector: The OFR collects and standardizes financial data, studies risks to financial stability, publishes monitors and working papers, and promotes data standards such as the Legal Entity Identifier.
+      industry_categories: [Securities and commodities markets, Funds, trusts and other financial vehicles]
+      services: [Financial stability monitors, Data collection and standards, Research and working papers, Support for FSOC]
+      educational_resources: ["https://www.financialresearch.gov/"]
+    sources: [ofr]
+    related: ["org:fsoc", "org:us-treasury", "course:reading-financial-statistics", "course:financial-stability-systemic-risk", "instrument:repurchase-agreement"]
+    last_verified: 2026-12-20
+
+  - slug: fhfa
+    name: Federal Housing Finance Agency (FHFA)
+    category: Regulators and government
+    summary: Independent federal agency that regulates Fannie Mae, Freddie Mac and the Federal Home Loan Bank System, and serves as conservator of Fannie Mae and Freddie Mac.
+    website: https://www.fhfa.gov/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: FHFA supervises the housing government-sponsored enterprises for safety and soundness and their housing mission. The Federal Home Loan Bank System it regulates includes the 11 Federal Home Loan Banks and the Office of Finance. FHFA also publishes housing market data such as its house price index.
+      industry_categories: [Real estate finance and housing services]
+      services: [GSE supervision, Conservatorship of Fannie Mae and Freddie Mac, Federal Home Loan Bank regulation, House price index and housing data]
+      educational_resources: ["https://www.fhfa.gov/"]
+    sources: [fhfa]
+    related: ["org:fannie-mae", "org:freddie-mac", "org:fhlbanks", "org:fsoc", "segment:housing-finance", "institution:government-sponsored-enterprise", "category:real-estate-finance-services", "instrument:agency-mbs"]
+    last_verified: 2026-12-20
+
+  - slug: ffiec
+    name: Federal Financial Institutions Examination Council (FFIEC)
+    category: Regulators and government
+    summary: Interagency body that sets uniform principles, standards and report forms for the federal examination of financial institutions.
+    website: https://www.ffiec.gov/
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: The FFIEC brings together the Federal Reserve Board, FDIC, NCUA, OCC and CFPB, along with a State Liaison Committee, to promote consistent supervision. It maintains the Call Report forms that banks file and the IT Examination Handbook used by examiners to assess technology risk management.
+      industry_categories: [Depository credit institutions]
+      services: [Uniform examination standards, Call Report forms, IT Examination Handbook, Examiner training, Interagency statements]
+      educational_resources: ["https://ithandbook.ffiec.gov/", "https://www.ffiec.gov/"]
+    sources: [ffiec, ffiec-it-handbook]
+    related: ["org:federal-reserve-board", "org:fdic", "org:ncua", "org:occ", "org:cfpb", "org:csbs", "regulation:ffiec-it-handbook", "regulation:ffiec-cat", "segment:depository-institutions", "course:nist-csf-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: finra
+    name: Financial Industry Regulatory Authority (FINRA)
+    category: Regulators and government
+    summary: Not-for-profit self-regulatory organization, overseen by the SEC, that writes and enforces rules for broker-dealer firms in the United States.
+    website: https://www.finra.org/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: FINRA examines member broker-dealers, licenses registered representatives, conducts market surveillance, operates the BrokerCheck tool and publishes guidance, including on cybersecurity for member firms.
+      industry_categories: [Securities and commodities markets]
+      services: [Broker-dealer rulemaking, Examinations, Market surveillance, Qualification exams and registration, BrokerCheck, Investor education]
+      educational_resources: ["https://www.finra.org/investors", "https://brokercheck.finra.org/"]
+    sources: [finra]
+    related: ["org:sec", "institution:broker-dealer", "segment:capital-markets", "category:securities-commodities", "regulation:regulation-s-p"]
+    last_verified: 2026-12-20
+
+  - slug: naic
+    name: National Association of Insurance Commissioners (NAIC)
+    category: Regulators and government
+    summary: Standard-setting organization governed by the chief insurance regulators of the states, the District of Columbia and the U.S. territories.
+    website: https://content.naic.org/
+    hq_country: United States
+    org_type: standards_body
+    parent: null
+    details:
+      role_in_sector: Insurance in the United States is regulated mainly by the states. The NAIC helps state regulators coordinate by developing model laws, accounting and reporting standards, risk-based capital requirements and financial analysis tools, including the Insurance Data Security Model Law.
+      industry_categories: [Insurance carriers, Insurance agencies and related services]
+      services: [Model laws and regulations, Statutory accounting standards, Risk-based capital framework, Financial data and analysis, Consumer information]
+      educational_resources: ["https://content.naic.org/consumer"]
+    sources: [naic]
+    related: ["segment:insurance", "category:insurance-carriers", "category:insurance-agencies-services", "safeguard:insurance-risk-based-capital", "safeguard:insurance-guaranty-funds", "org:iais", "org:amer-council-life-insurers", "course:insurance-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: csbs
+    name: Conference of State Bank Supervisors (CSBS)
+    category: Regulators and government
+    summary: National organization of state financial regulators, who charter and supervise state banks and license many nonbank financial companies.
+    website: https://www.csbs.org/
+    hq_country: United States
+    org_type: regulator
+    parent: null
+    details:
+      role_in_sector: CSBS supports coordination among state banking and financial regulators, develops supervisory tools and resources, and operates the Nationwide Multistate Licensing System (NMLS) used by state agencies to license mortgage companies, money services businesses and other nonbank firms.
+      industry_categories: [Depository credit institutions, Nondepository credit providers, Credit intermediation support services]
+      services: [State regulatory coordination, Nationwide Multistate Licensing System, Supervisory resources, Research and policy]
+      educational_resources: ["https://www.csbs.org/"]
+    sources: [csbs]
+    related: ["org:ffiec", "institution:community-bank", "institution:money-services-business", "institution:nonbank-lender", "category:nondepository-credit"]
+    last_verified: 2026-12-20
+
+  - slug: cisa
+    name: Cybersecurity and Infrastructure Security Agency (CISA)
+    category: Regulators and government
+    summary: Federal agency, part of the Department of Homeland Security, that leads national efforts to understand and reduce risk to cyber and physical infrastructure across all 16 critical infrastructure sectors.
+    website: https://www.cisa.gov/
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: CISA is the national coordinator for critical infrastructure security and resilience and works with Treasury, the Sector Risk Management Agency for Financial Services. It publishes cybersecurity advisories, the Cross-Sector Cybersecurity Performance Goals and StopRansomware guidance, and is responsible for implementing CIRCIA incident reporting rules.
+      industry_categories: [Financial technology and service providers]
+      services: [Cybersecurity advisories, Cross-sector performance goals, Vulnerability and threat information sharing, Incident response assistance, CIRCIA implementation, Exercises and training]
+      educational_resources: ["https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/financial-services-sector", "https://www.cisa.gov/stopransomware", "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"]
+    sources: [cisa-home, cisa-financial-sector, cisa-sectors, cisa-cpg, cisa-stopransomware, cisa-circia]
+    related: ["org:us-treasury", "org:treasury-ocip", "org:fs-isac", "regulation:circia", "threat:ransomware", "control:threat-intelligence-sharing", "sector:financial-services", "sector:information-technology", "sector:communications", "sector:energy"]
+    last_verified: 2026-12-20
+
+  - slug: ftc
+    name: Federal Trade Commission (FTC)
+    category: Regulators and government
+    summary: Independent federal agency that protects consumers and promotes competition. It enforces the Safeguards Rule, which requires many nonbank financial institutions to protect customer information.
+    website: https://www.ftc.gov/
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: Under the Gramm-Leach-Bliley Act, the FTC sets and enforces information security and privacy requirements for financial institutions under its jurisdiction, such as many mortgage brokers, nonbank lenders, tax preparers and other firms not supervised by a banking regulator. It also collects fraud reports and publishes consumer guidance on scams and identity theft.
+      industry_categories: [Nondepository credit providers, Credit intermediation support services]
+      services: [Safeguards Rule enforcement, Consumer protection enforcement, Fraud and identity theft reporting, Consumer and business education]
+      educational_resources: ["https://consumer.ftc.gov/", "https://www.identitytheft.gov/"]
+    sources: [ftc]
+    related: ["regulation:ftc-safeguards-rule", "regulation:glba", "institution:nonbank-lender", "threat:synthetic-identity-deepfakes", "course:fraud-prevention-fundamentals"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # Financial market utilities and infrastructure
+  # ---------------------------------------------------------------------------------------------
+  - slug: the-clearing-house
+    name: The Clearing House
+    category: Financial market utilities and infrastructure
+    summary: Bank-owned company that operates core U.S. payment systems, including the Clearing House Interbank Payments System (CHIPS) and the RTP real-time payments network. Its payments company is an FSOC-designated systemically important financial market utility.
+    website: https://www.theclearinghouse.org/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: null
+    details:
+      role_in_sector: The Clearing House Payments Company operates CHIPS, a real-time, multilateral system typically used for large-dollar payments, along with an ACH network and the RTP network for instant payments. FSOC designated The Clearing House Payments Company as systemically important on the basis of its role as operator of CHIPS; the Federal Reserve Board is its Supervisory Agency. A related association advocates for its owner banks.
+      industry_categories: [Payment processing and clearing]
+      services: [CHIPS large-value payments, RTP network instant payments, ACH network operation, Check image exchange, Banking policy advocacy]
+      educational_resources: ["https://www.theclearinghouse.org/"]
+    sources: [the-clearing-house, frb-fmu]
+    related: ["org:federal-reserve-board", "org:fsoc", "org:nacha", "segment:payment-systems", "segment:financial-market-utilities", "institution:payment-processor", "technology:rtgs-system", "technology:ach-processing", "instrument:wire-transfer", "instrument:instant-payment", "regulation:fsoc-fmu-designation", "regulation:pfmi", "category:payment-processing"]
+    last_verified: 2026-12-20
+
+  - slug: cls-bank
+    name: CLS Bank International
+    category: Financial market utilities and infrastructure
+    summary: Specialized U.S. bank, part of CLS Group, that settles foreign exchange transactions on a payment-versus-payment basis to remove the risk that one side of a currency trade pays while the other does not. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.cls-group.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: null
+    details:
+      role_in_sector: CLS settles both legs of eligible foreign exchange trades simultaneously, which addresses foreign exchange settlement risk. The Federal Reserve Board is its Supervisory Agency, and it is overseen cooperatively by central banks whose currencies it settles.
+      industry_categories: [Payment processing and clearing]
+      services: [Payment-versus-payment FX settlement, FX trade matching and processing, Netting and data services]
+      educational_resources: ["https://www.cls-group.com/"]
+    sources: [cls-group, frb-fmu]
+    related: ["org:federal-reserve-board", "org:fsoc", "segment:financial-market-utilities", "instrument:fx-forward-swap", "safeguard:settlement-finality", "regulation:fsoc-fmu-designation", "regulation:pfmi", "technology:securities-settlement-system"]
+    last_verified: 2026-12-20
+
+  - slug: cme-group
+    name: CME Group
+    category: Financial market utilities and infrastructure
+    summary: Derivatives marketplace company whose exchanges list futures and options on interest rates, equity indexes, currencies, energy, agricultural products and metals. Its subsidiary Chicago Mercantile Exchange Inc. is an FSOC-designated systemically important financial market utility.
+    website: https://www.cmegroup.com/
+    hq_country: United States
+    org_type: exchange
+    parent: null
+    details:
+      role_in_sector: CME Group operates designated contract markets and CME Clearing, a derivatives clearing organization that acts as central counterparty to the trades it clears. FSOC designated Chicago Mercantile Exchange Inc.; the CFTC is its Supervisory Agency.
+      industry_categories: [Securities and commodities markets]
+      services: [Futures and options exchanges, Central counterparty clearing, Market data, Trade processing]
+      educational_resources: ["https://www.cmegroup.com/education.html"]
+    sources: [cme-group, frb-fmu]
+    related: ["org:cftc", "org:fsoc", "institution:central-counterparty", "institution:securities-exchange", "segment:capital-markets", "segment:financial-market-utilities", "instrument:futures-contract", "instrument:options-contract", "instrument:interest-rate-swap", "safeguard:central-clearing", "safeguard:margin-requirements", "regulation:fsoc-fmu-designation", "category:securities-commodities"]
+    last_verified: 2026-12-20
+
+  - slug: dtcc
+    name: The Depository Trust & Clearing Corporation (DTCC)
+    category: Financial market utilities and infrastructure
+    summary: User-owned holding company for the main U.S. clearing and settlement utilities for equities, corporate and municipal bonds, government securities and mortgage-backed securities.
+    website: https://www.dtcc.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: null
+    details:
+      role_in_sector: DTCC's subsidiaries include the Depository Trust Company, the National Securities Clearing Corporation and the Fixed Income Clearing Corporation, each designated by FSOC as systemically important with the SEC as Supervisory Agency. DTCC also provides trade reporting, data and post-trade services.
+      industry_categories: [Securities and commodities markets, Payment processing and clearing]
+      services: [Securities clearing, Securities settlement and custody, Trade repositories, Post-trade processing, Industry resilience programs]
+      educational_resources: ["https://www.dtcc.com/"]
+    sources: [dtcc, frb-fmu]
+    related: ["org:dtc", "org:nscc", "org:ficc", "org:sec", "segment:financial-market-utilities", "institution:central-counterparty", "institution:central-securities-depository", "technology:securities-settlement-system", "category:securities-commodities"]
+    last_verified: 2026-12-20
+
+  - slug: dtc
+    name: The Depository Trust Company (DTC)
+    category: Financial market utilities and infrastructure
+    summary: Central securities depository that holds securities in electronic form and settles transfers of ownership between participants. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.dtcc.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: dtcc
+    details:
+      role_in_sector: DTC provides custody and book-entry settlement for equities, corporate and municipal debt and other securities, and processes asset servicing events such as dividend and interest payments. The SEC is its Supervisory Agency.
+      industry_categories: [Securities and commodities markets]
+      services: [Securities custody, Book-entry settlement, Asset servicing, Underwriting and issuance support]
+      educational_resources: ["https://www.dtcc.com/"]
+    sources: [dtcc, frb-fmu]
+    related: ["org:dtcc", "org:sec", "org:fsoc", "institution:central-securities-depository", "segment:financial-market-utilities", "instrument:common-stock", "instrument:corporate-bond", "instrument:municipal-bond", "safeguard:settlement-finality", "regulation:fsoc-fmu-designation"]
+    last_verified: 2026-12-20
+
+  - slug: nscc
+    name: National Securities Clearing Corporation (NSCC)
+    category: Financial market utilities and infrastructure
+    summary: Central counterparty that clears and nets most broker-to-broker trades in U.S. equities, corporate and municipal bonds and unit investment trusts. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.dtcc.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: dtcc
+    details:
+      role_in_sector: NSCC steps between buyers and sellers, guarantees completion of cleared trades, and nets obligations so that far fewer securities and payments need to move at settlement. It also supports mutual fund and insurance processing services. The SEC is its Supervisory Agency.
+      industry_categories: [Securities and commodities markets]
+      services: [Equity and bond clearing, Continuous net settlement, Mutual fund processing, Insurance and retirement processing]
+      educational_resources: ["https://www.dtcc.com/"]
+    sources: [dtcc, frb-fmu]
+    related: ["org:dtcc", "org:sec", "org:fsoc", "institution:central-counterparty", "segment:financial-market-utilities", "instrument:common-stock", "instrument:exchange-traded-fund", "safeguard:central-clearing", "safeguard:margin-requirements", "regulation:fsoc-fmu-designation"]
+    last_verified: 2026-12-20
+
+  - slug: ficc
+    name: Fixed Income Clearing Corporation (FICC)
+    category: Financial market utilities and infrastructure
+    summary: Central counterparty for U.S. government securities and agency mortgage-backed securities transactions, including Treasury repo. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.dtcc.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: dtcc
+    details:
+      role_in_sector: FICC operates a Government Securities Division and a Mortgage-Backed Securities Division that clear, net and guarantee trades in Treasury and agency securities. The SEC is its Supervisory Agency.
+      industry_categories: [Securities and commodities markets]
+      services: [Government securities clearing, Repo clearing, Agency MBS clearing, Netting and risk management]
+      educational_resources: ["https://www.dtcc.com/"]
+    sources: [dtcc, frb-fmu]
+    related: ["org:dtcc", "org:sec", "org:fsoc", "institution:central-counterparty", "segment:financial-market-utilities", "instrument:treasury-note-bond", "instrument:repurchase-agreement", "instrument:agency-mbs", "safeguard:central-clearing", "incident:treasury-market-stress-2020", "regulation:fsoc-fmu-designation"]
+    last_verified: 2026-12-20
+
+  - slug: ice
+    name: Intercontinental Exchange (ICE)
+    category: Financial market utilities and infrastructure
+    summary: Company that operates exchanges, clearinghouses, data services and mortgage technology, including the New York Stock Exchange and ICE Clear Credit.
+    website: https://www.ice.com/
+    hq_country: United States
+    org_type: exchange
+    parent: null
+    details:
+      role_in_sector: ICE operates futures and equity exchanges, several clearinghouses, fixed income and market data services, and mortgage technology platforms. Its subsidiary ICE Clear Credit is an FSOC-designated systemically important financial market utility.
+      industry_categories: [Securities and commodities markets, Financial technology and service providers, Real estate finance and housing services]
+      services: [Futures and equity exchanges, Central counterparty clearing, Fixed income and market data, Mortgage technology]
+      educational_resources: ["https://www.ice.com/"]
+    sources: [ice, frb-fmu]
+    related: ["org:nyse", "org:ice-clear-credit", "institution:securities-exchange", "institution:central-counterparty", "segment:capital-markets", "dependency:market-and-reference-data", "technology:market-data-platform", "category:securities-commodities"]
+    last_verified: 2026-12-20
+
+  - slug: ice-clear-credit
+    name: ICE Clear Credit
+    category: Financial market utilities and infrastructure
+    summary: Central counterparty for credit default swaps, owned by Intercontinental Exchange. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.ice.com/clear-credit
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: ice
+    details:
+      role_in_sector: ICE Clear Credit clears credit default swaps on indexes and single names, becoming buyer to every seller and seller to every buyer for cleared trades and collecting margin and default fund contributions. The CFTC is its Supervisory Agency.
+      industry_categories: [Securities and commodities markets]
+      services: [Credit default swap clearing, Margin and default fund management, Risk management]
+      educational_resources: ["https://www.ice.com/clear-credit"]
+    sources: [ice-clear-credit, frb-fmu]
+    related: ["org:ice", "org:cftc", "org:fsoc", "institution:central-counterparty", "segment:financial-market-utilities", "instrument:credit-default-swap", "safeguard:central-clearing", "safeguard:margin-requirements", "regulation:fsoc-fmu-designation", "regulation:dodd-frank-act"]
+    last_verified: 2026-12-20
+
+  - slug: options-clearing-corporation
+    name: The Options Clearing Corporation (OCC)
+    category: Financial market utilities and infrastructure
+    summary: Central counterparty for U.S.-listed equity options and certain other derivatives. It is an FSOC-designated systemically important financial market utility.
+    website: https://www.theocc.com/
+    hq_country: United States
+    org_type: financial_market_utility
+    parent: null
+    details:
+      role_in_sector: The Options Clearing Corporation guarantees the performance of options contracts traded on U.S. options exchanges and clears certain futures and securities lending transactions. The SEC is its Supervisory Agency. It is not related to the Office of the Comptroller of the Currency, which shares the abbreviation.
+      industry_categories: [Securities and commodities markets]
+      services: [Listed options clearing, Futures clearing, Stock loan clearing, Investor education]
+      educational_resources: ["https://www.theocc.com/"]
+    sources: [theocc, frb-fmu]
+    related: ["org:sec", "org:cftc", "org:fsoc", "org:cboe-global-markets", "institution:central-counterparty", "segment:financial-market-utilities", "instrument:options-contract", "safeguard:central-clearing", "safeguard:margin-requirements", "regulation:fsoc-fmu-designation"]
+    last_verified: 2026-12-20
+
+  - slug: nacha
+    name: Nacha
+    category: Financial market utilities and infrastructure
+    summary: Not-for-profit organization that governs the ACH Network by writing and maintaining the Nacha Operating Rules used for direct deposit, bill payment and other bank-to-bank transfers.
+    website: https://www.nacha.org/
+    hq_country: United States
+    org_type: standards_body
+    parent: null
+    details:
+      role_in_sector: Nacha sets the rules, risk management requirements and standards that financial institutions and businesses follow when sending ACH payments. ACH transactions are processed by two ACH operators, the Federal Reserve's FedACH and The Clearing House's network.
+      industry_categories: [Payment processing and clearing]
+      services: [Nacha Operating Rules, ACH risk management standards, Accreditation and education, Payment industry data]
+      educational_resources: ["https://www.nacha.org/"]
+    sources: [nacha, frb-fedach]
+    related: ["org:federal-reserve-banks", "org:the-clearing-house", "segment:payment-systems", "technology:ach-processing", "instrument:ach-payment", "threat:business-email-compromise", "course:how-payments-work", "category:payment-processing"]
+    last_verified: 2026-12-20
+
+  - slug: swift
+    name: SWIFT
+    category: Financial market utilities and infrastructure
+    summary: Member-owned cooperative that provides a secure messaging network financial institutions use to exchange payment, securities and trade instructions across borders.
+    website: https://www.swift.com/
+    hq_country: Belgium
+    org_type: company
+    parent: null
+    details:
+      role_in_sector: SWIFT carries standardized financial messages between institutions worldwide; it does not hold funds or settle payments itself. It has led the migration of cross-border payment messages to ISO 20022 and runs the Customer Security Programme for its users. It is overseen by central banks led by the National Bank of Belgium.
+      industry_categories: [Payment processing and clearing, Financial technology and service providers]
+      services: [Financial messaging network, Messaging standards, Customer Security Programme, Payment tracking, Compliance and data services]
+      educational_resources: ["https://www.swift.com/", "https://www.iso20022.org/"]
+    sources: [swift, iso-20022]
+    related: ["technology:swift-messaging", "technology:iso-20022", "dependency:payment-messaging-networks", "instrument:wire-transfer", "incident:bangladesh-bank-heist-2016", "segment:payment-systems"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # Exchanges
+  # ---------------------------------------------------------------------------------------------
+  - slug: nyse
+    name: New York Stock Exchange (NYSE)
+    category: Exchanges
+    summary: U.S. securities exchange, owned by Intercontinental Exchange, where companies list their shares and investors trade stocks and exchange-traded funds.
+    website: https://www.nyse.com/
+    hq_country: United States
+    org_type: exchange
+    parent: ice
+    details:
+      role_in_sector: The NYSE group of exchanges provides listing services and markets for trading equities, exchange-traded products and options. As a registered national securities exchange it is overseen by the SEC and is subject to Regulation SCI.
+      industry_categories: [Securities and commodities markets]
+      services: [Equity listings, Equity and ETF trading, Options trading, Market data]
+      educational_resources: ["https://www.nyse.com/"]
+    sources: [nyse]
+    related: ["org:ice", "org:sec", "institution:securities-exchange", "technology:matching-engine", "instrument:common-stock", "instrument:exchange-traded-fund", "safeguard:market-circuit-breakers", "regulation:regulation-sci", "incident:september-11-market-closure-2001", "incident:superstorm-sandy-closure-2012", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: nasdaq
+    name: Nasdaq
+    category: Exchanges
+    summary: Company that operates the Nasdaq Stock Market and other exchanges and provides market technology, data and financial crime management software.
+    website: https://www.nasdaq.com/
+    hq_country: United States
+    org_type: exchange
+    parent: null
+    details:
+      role_in_sector: Nasdaq operates U.S. equity and options exchanges, provides listing services, and sells trading, surveillance, data and anti-financial crime technology to other market operators and financial institutions. Its U.S. exchanges are overseen by the SEC and subject to Regulation SCI.
+      industry_categories: [Securities and commodities markets, Financial technology and service providers]
+      services: [Equity listings, Equity and options trading, Market data and indexes, Market technology, Anti-financial crime software]
+      educational_resources: ["https://www.nasdaq.com/"]
+    sources: [nasdaq]
+    related: ["org:sec", "institution:securities-exchange", "technology:matching-engine", "technology:market-data-platform", "instrument:common-stock", "safeguard:market-circuit-breakers", "regulation:regulation-sci", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: cboe-global-markets
+    name: Cboe Global Markets
+    category: Exchanges
+    summary: Company that operates options, equities and futures markets, including the Cboe Options Exchange.
+    website: https://www.cboe.com/
+    hq_country: United States
+    org_type: exchange
+    parent: null
+    details:
+      role_in_sector: Cboe operates several U.S. options and equity exchanges and a futures exchange, and calculates volatility indexes widely used by market participants. Its U.S. securities exchanges are overseen by the SEC and its futures exchange by the CFTC.
+      industry_categories: [Securities and commodities markets]
+      services: [Options exchanges, Equity exchanges, Futures trading, Index and market data products]
+      educational_resources: ["https://www.cboe.com/"]
+    sources: [cboe]
+    related: ["org:sec", "org:cftc", "org:options-clearing-corporation", "institution:securities-exchange", "instrument:options-contract", "instrument:futures-contract", "regulation:regulation-sci", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # Industry and information sharing
+  # ---------------------------------------------------------------------------------------------
+  - slug: fs-isac
+    name: Financial Services Information Sharing and Analysis Center (FS-ISAC)
+    category: Industry and information sharing
+    summary: Member-driven, not-for-profit organization through which financial institutions around the world share cyber threat intelligence and coordinate on resilience.
+    website: https://www.fsisac.com/
+    hq_country: United States
+    org_type: information_sharing
+    parent: null
+    details:
+      role_in_sector: FS-ISAC lets member firms share threat indicators, incident information and best practices, runs exercises, and coordinates with government partners during significant events. Following the planned wind-down of Sheltered Harbor, the Sheltered Harbor specification and supporting documents are being made available to FS-ISAC members through its Resilience Congress.
+      industry_categories: [Depository credit institutions, Securities and commodities markets, Insurance carriers, Payment processing and clearing]
+      services: [Threat intelligence sharing, Member alerts, Exercises, Working groups and communities, Resilience resources]
+      educational_resources: ["https://www.fsisac.com/"]
+    sources: [fs-isac, fsisac-sheltered-harbor]
+    related: ["org:sheltered-harbor", "org:fsscc", "org:treasury-ocip", "org:cisa", "control:threat-intelligence-sharing", "guidance:sector-exercises", "guidance:cyber-recovery-data-vaulting", "course:financial-threat-landscape", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: fsscc
+    name: Financial Services Sector Coordinating Council (FSSCC)
+    category: Industry and information sharing
+    summary: Industry-led council of financial firms and trade associations that works with government partners on the security and resilience of the Financial Services Sector.
+    website: https://fsscc.org/
+    hq_country: United States
+    org_type: information_sharing
+    parent: null
+    details:
+      role_in_sector: The FSSCC is the private-sector coordinating council for the Financial Services Sector under the national critical infrastructure partnership model. It works with Treasury as Sector Risk Management Agency and with financial regulators on policy, planning and preparedness.
+      industry_categories: [Depository credit institutions, Securities and commodities markets, Insurance carriers, Payment processing and clearing]
+      services: [Public-private policy coordination, Sector planning, Preparedness and exercises, Guidance and resources for members]
+      educational_resources: ["https://fsscc.org/"]
+    sources: [fsscc, cisa-financial-sector]
+    related: ["org:us-treasury", "org:treasury-ocip", "org:fs-isac", "org:cisa", "guidance:market-wide-disruption-coordination", "guidance:sector-exercises", "sector:financial-services"]
+    last_verified: 2026-12-20
+
+  - slug: sheltered-harbor
+    name: Sheltered Harbor
+    category: Industry and information sharing
+    summary: Industry-led initiative, a subsidiary of FS-ISAC, that developed a standard for protecting and restoring critical customer account data after a severe cyberattack. Its board has approved a wind-down, with its key assets transferring to FS-ISAC.
+    website: https://www.fsisac.com/who-we-are/sheltered-harbor
+    hq_country: United States
+    org_type: information_sharing
+    parent: fs-isac
+    details:
+      role_in_sector: Sheltered Harbor published a specification for securely vaulting critical customer data in an immutable format and for restoring customer access to balances and funds if core systems become unavailable. Following the announced wind-down, the specification and supporting documents are to be available to all FS-ISAC members, managed by FS-ISAC's Resilience Congress.
+      industry_categories: [Depository credit institutions, Securities and commodities markets]
+      services: [Data vaulting specification, Resilience planning guidance, Restoration concepts for customer access]
+      educational_resources: ["https://www.fsisac.com/who-we-are/sheltered-harbor"]
+    sources: [fsisac-sheltered-harbor, sheltered-harbor]
+    related: ["org:fs-isac", "control:immutable-backups", "control:data-vaulting-restoration", "guidance:cyber-recovery-data-vaulting", "threat:destructive-attacks", "threat:ransomware", "course:operational-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: sifma
+    name: Securities Industry and Financial Markets Association (SIFMA)
+    category: Industry and information sharing
+    summary: Trade association for broker-dealers, investment banks and asset managers active in U.S. and global capital markets.
+    website: https://www.sifma.org/
+    hq_country: United States
+    org_type: industry_association
+    parent: null
+    details:
+      role_in_sector: SIFMA represents securities firms on policy, publishes capital markets research and statistics, recommends bond market trading hours and holiday schedules, and coordinates industry-wide business continuity exercises.
+      industry_categories: [Securities and commodities markets, Investment management and advice]
+      services: [Policy advocacy, Capital markets research and statistics, Industry exercises, Operations and technology committees]
+      educational_resources: ["https://www.sifma.org/"]
+    sources: [sifma]
+    related: ["segment:capital-markets", "institution:broker-dealer", "institution:asset-manager", "guidance:sector-exercises", "guidance:market-wide-disruption-coordination", "category:securities-commodities"]
+    last_verified: 2026-12-20
+
+  - slug: aba
+    name: American Bankers Association (ABA)
+    category: Industry and information sharing
+    summary: Trade association representing banks of all sizes in the United States.
+    website: https://www.aba.com/
+    hq_country: United States
+    org_type: industry_association
+    parent: null
+    details:
+      role_in_sector: ABA advocates for the banking industry, offers training and professional certifications, and publishes resources on topics such as fraud prevention, cybersecurity and compliance. It also administers the ABA routing number program through its registrar.
+      industry_categories: [Depository credit institutions]
+      services: [Policy advocacy, Training and certifications, Fraud and cybersecurity resources, Compliance resources]
+      educational_resources: ["https://www.aba.com/"]
+    sources: [aba]
+    related: ["segment:depository-institutions", "institution:community-bank", "institution:regional-bank", "institution:large-banking-organization", "course:banking-fundamentals", "category:depository-credit"]
+    last_verified: 2026-12-20
+
+  - slug: icba
+    name: Independent Community Bankers of America (ICBA)
+    category: Industry and information sharing
+    summary: Trade association that represents community banks in the United States.
+    website: https://www.icba.org/
+    hq_country: United States
+    org_type: industry_association
+    parent: null
+    details:
+      role_in_sector: ICBA advocates for community banks, provides education and training, and offers resources and services tailored to smaller institutions, including on cybersecurity, payments and technology.
+      industry_categories: [Depository credit institutions]
+      services: [Policy advocacy, Education and training, Community bank resources, Technology and payments programs]
+      educational_resources: ["https://www.icba.org/"]
+    sources: [icba]
+    related: ["institution:community-bank", "segment:depository-institutions", "category:depository-credit", "dependency:core-processing-providers"]
+    last_verified: 2026-12-20
+
+  - slug: amer-council-life-insurers
+    name: American Council of Life Insurers (ACLI)
+    category: Industry and information sharing
+    summary: Trade association representing life insurance companies in the United States.
+    website: https://www.acli.com/
+    hq_country: United States
+    org_type: industry_association
+    parent: null
+    details:
+      role_in_sector: ACLI represents life insurers and fraternal benefit societies on policy matters and publishes industry data and research on life insurance, annuities, retirement and related products.
+      industry_categories: [Insurance carriers]
+      services: [Policy advocacy, Industry data and research, Consumer information]
+      educational_resources: ["https://www.acli.com/"]
+    sources: [acli]
+    related: ["segment:insurance", "institution:life-insurer", "instrument:life-insurance-policy", "instrument:annuity", "org:naic", "category:insurance-carriers"]
+    last_verified: 2026-12-20
+
+  - slug: pci-ssc
+    name: PCI Security Standards Council (PCI SSC)
+    category: Industry and information sharing
+    summary: Global forum founded by major payment card brands that develops and maintains security standards for payment card data, including the Payment Card Industry Data Security Standard (PCI DSS).
+    website: https://www.pcisecuritystandards.org/
+    hq_country: United States
+    org_type: standards_body
+    parent: null
+    details:
+      role_in_sector: PCI SSC maintains PCI DSS and related standards for payment software, PIN security and card production, and runs programs that qualify assessors and list validated products. Compliance is enforced by the card brands and acquiring banks, not by the Council itself.
+      industry_categories: [Payment processing and clearing]
+      services: [PCI DSS and related standards, Assessor qualification programs, Validated product listings, Training]
+      educational_resources: ["https://www.pcisecuritystandards.org/"]
+    sources: [pci-ssc]
+    related: ["regulation:pci-dss", "org:visa", "org:mastercard", "org:emvco", "institution:payment-processor", "instrument:payment-card", "threat:atm-and-card-fraud", "control:encryption-at-rest-and-in-transit"]
+    last_verified: 2026-12-20
+
+  - slug: emvco
+    name: EMVCo
+    category: Industry and information sharing
+    summary: Technical body, collectively owned by American Express, Discover, JCB, Mastercard, UnionPay and Visa, that manages the EMV specifications for secure card and mobile payments.
+    website: https://www.emvco.com/
+    org_type: standards_body
+    hq_country: null
+    parent: null
+    details:
+      role_in_sector: EMVCo develops and manages specifications for chip cards, contactless payments, payment tokenization, secure remote commerce and 3-D Secure, and runs testing and approval processes so that cards and terminals work together securely.
+      industry_categories: [Payment processing and clearing]
+      services: [EMV chip specifications, Contactless specifications, Payment tokenization specifications, EMV 3-D Secure, Testing and approval]
+      educational_resources: ["https://www.emvco.com/"]
+    sources: [emvco]
+    related: ["org:visa", "org:mastercard", "org:pci-ssc", "instrument:payment-card", "technology:card-authorization-platform", "technology:tokenization-dlt", "threat:atm-and-card-fraud"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # International bodies
+  # ---------------------------------------------------------------------------------------------
+  - slug: bis
+    name: Bank for International Settlements (BIS)
+    category: International bodies
+    summary: International financial institution owned by member central banks that supports central bank cooperation and hosts several global standard-setting committees.
+    website: https://www.bis.org/
+    hq_country: Switzerland
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The BIS provides banking services to central banks, conducts research and statistics on the global financial system, and hosts the secretariats of the Basel Committee on Banking Supervision, the Committee on Payments and Market Infrastructures and other bodies, as well as the Financial Stability Board and the IAIS.
+      industry_categories: [Monetary authorities]
+      services: [Central bank cooperation, Banking services for central banks, Research and international statistics, Innovation Hub projects, Hosting standard-setting committees]
+      educational_resources: ["https://www.bis.org/"]
+    sources: [bis]
+    related: ["org:bcbs", "org:cpmi", "org:fsb", "org:iais", "regulation:basel-iii", "regulation:pfmi", "technology:cbdc-research", "technology:tokenization-dlt"]
+    last_verified: 2026-12-20
+
+  - slug: fsb
+    name: Financial Stability Board (FSB)
+    category: International bodies
+    summary: International body that monitors the global financial system and coordinates the work of national authorities and standard setters to promote financial stability.
+    website: https://www.fsb.org/
+    hq_country: Switzerland
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The FSB brings together finance ministries, central banks, regulators and international standard setters from major economies. It develops policy recommendations on topics such as resolution of large financial institutions, nonbank financial intermediation, cyber incident reporting and third-party risk, and reports to the G20.
+      industry_categories: [Depository credit institutions, Securities and commodities markets, Insurance carriers]
+      services: [Financial stability monitoring, Policy recommendations, Peer reviews, Implementation monitoring]
+      educational_resources: ["https://www.fsb.org/"]
+    sources: [fsb]
+    related: ["org:bis", "org:bcbs", "org:iosco", "org:iais", "org:imf", "safeguard:resolution-planning", "guidance:third-party-concentration-risk", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  - slug: bcbs
+    name: Basel Committee on Banking Supervision (BCBS)
+    category: International bodies
+    summary: Primary global standard setter for the prudential regulation of banks, hosted at the BIS. It developed the Basel III framework.
+    website: https://www.bis.org/bcbs/
+    hq_country: Switzerland
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The Basel Committee develops standards on bank capital, liquidity and leverage, principles for operational resilience and risk data, and guidance on supervisory practice. Its members commit to implementing its standards in their jurisdictions; U.S. banking agencies adopt them through their own rulemaking.
+      industry_categories: [Depository credit institutions]
+      services: [Basel III standards, Core principles for banking supervision, Principles for operational resilience, Implementation monitoring]
+      educational_resources: ["https://www.bis.org/bcbs/"]
+    sources: [bcbs]
+    related: ["org:bis", "org:fsb", "regulation:basel-iii", "safeguard:risk-based-capital", "safeguard:leverage-ratio", "safeguard:liquidity-coverage-ratio", "safeguard:net-stable-funding-ratio", "safeguard:countercyclical-capital-buffer", "guidance:operational-resilience-framework"]
+    last_verified: 2026-12-20
+
+  - slug: cpmi
+    name: Committee on Payments and Market Infrastructures (CPMI)
+    category: International bodies
+    summary: International standard setter for payment, clearing and settlement systems, hosted at the BIS. With IOSCO it issued the Principles for Financial Market Infrastructures.
+    website: https://www.bis.org/committees/cpmi/overview
+    hq_country: Switzerland
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The CPMI promotes the safety and efficiency of payment, clearing, settlement and related arrangements. It sets standards jointly with IOSCO, including the PFMI and guidance on cyber resilience for financial market infrastructures, and works on enhancing cross-border payments.
+      industry_categories: [Payment processing and clearing, Monetary authorities]
+      services: [Principles for Financial Market Infrastructures, FMI cyber resilience guidance, Cross-border payments work, Payment statistics]
+      educational_resources: ["https://www.bis.org/committees/cpmi/overview", "https://www.bis.org/cpmi/info_pfmi.htm"]
+    sources: [bis-cpmi, cpmi-iosco-pfmi]
+    related: ["org:bis", "org:iosco", "regulation:pfmi", "segment:financial-market-utilities", "segment:payment-systems", "safeguard:settlement-finality", "course:financial-market-infrastructure"]
+    last_verified: 2026-12-20
+
+  - slug: iosco
+    name: International Organization of Securities Commissions (IOSCO)
+    category: International bodies
+    summary: International association of securities regulators that develops and promotes standards for securities regulation.
+    website: https://www.iosco.org/
+    hq_country: Spain
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: IOSCO brings together securities and futures regulators, including the SEC and CFTC, to develop the Objectives and Principles of Securities Regulation and to cooperate on enforcement and market oversight. It developed the PFMI jointly with the CPMI.
+      industry_categories: [Securities and commodities markets, Investment management and advice]
+      services: [Securities regulation standards, Multilateral enforcement cooperation, Policy reports, Investor education initiatives]
+      educational_resources: ["https://www.iosco.org/"]
+    sources: [iosco]
+    related: ["org:sec", "org:cftc", "org:cpmi", "org:fsb", "regulation:pfmi", "segment:capital-markets"]
+    last_verified: 2026-12-20
+
+  - slug: iais
+    name: International Association of Insurance Supervisors (IAIS)
+    category: International bodies
+    summary: Global standard-setting body for insurance supervision, whose members include insurance supervisors and regulators from many jurisdictions.
+    website: https://www.iais.org/
+    hq_country: Switzerland
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The IAIS develops the Insurance Core Principles and other supervisory material, monitors risks in the global insurance sector, and supports consistent supervision of internationally active insurance groups. U.S. members include state insurance regulators and the NAIC.
+      industry_categories: [Insurance carriers]
+      services: [Insurance Core Principles, Global insurance market monitoring, Supervisory guidance, Implementation assessments]
+      educational_resources: ["https://www.iais.org/"]
+    sources: [iais]
+    related: ["org:naic", "org:fsb", "org:bis", "segment:insurance", "safeguard:insurance-risk-based-capital", "category:insurance-carriers"]
+    last_verified: 2026-12-20
+
+  - slug: imf
+    name: International Monetary Fund (IMF)
+    category: International bodies
+    summary: International organization of member countries that works to support global monetary cooperation and financial stability through surveillance, lending and capacity development.
+    website: https://www.imf.org/
+    hq_country: United States
+    org_type: international_body
+    parent: null
+    details:
+      role_in_sector: The IMF monitors economic and financial conditions in member countries, lends to countries facing balance of payments problems, assesses national financial systems through the Financial Sector Assessment Program, and publishes the Global Financial Stability Report and international financial statistics.
+      industry_categories: [Monetary authorities]
+      services: [Economic and financial surveillance, Financial Sector Assessment Program, Lending to member countries, Technical assistance and training, International statistics]
+      educational_resources: ["https://www.imf.org/"]
+    sources: [imf]
+    related: ["org:fsb", "org:bis", "org:us-treasury", "course:financial-stability-systemic-risk"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # Housing finance
+  # ---------------------------------------------------------------------------------------------
+  - slug: fannie-mae
+    name: Fannie Mae (Federal National Mortgage Association)
+    category: Housing finance
+    summary: Government-sponsored enterprise chartered by Congress that buys mortgages from lenders and packages them into mortgage-backed securities it guarantees, providing a steady source of mortgage funding.
+    website: https://www.fanniemae.com/
+    hq_country: United States
+    org_type: government_sponsored_enterprise
+    parent: null
+    details:
+      role_in_sector: Fannie Mae supports liquidity in the secondary mortgage market by purchasing single-family and multifamily loans that meet its standards and issuing guaranteed mortgage-backed securities. It has been in conservatorship under FHFA since 2008.
+      industry_categories: [Real estate finance and housing services]
+      services: [Mortgage purchases, MBS issuance and guarantee, Multifamily financing, Underwriting standards and tools, Housing research]
+      educational_resources: ["https://www.fanniemae.com/"]
+    sources: [fannie-mae, fhfa]
+    related: ["org:fhfa", "org:freddie-mac", "org:ginnie-mae", "institution:government-sponsored-enterprise", "instrument:agency-mbs", "instrument:residential-mortgage", "segment:housing-finance", "category:real-estate-finance-services", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: freddie-mac
+    name: Freddie Mac (Federal Home Loan Mortgage Corporation)
+    category: Housing finance
+    summary: Government-sponsored enterprise chartered by Congress that buys mortgages from lenders and issues guaranteed mortgage-backed securities, supporting the supply of mortgage credit.
+    website: https://www.freddiemac.com/
+    hq_country: United States
+    org_type: government_sponsored_enterprise
+    parent: null
+    details:
+      role_in_sector: Freddie Mac purchases single-family and multifamily mortgages, pools them into securities it guarantees, and transfers some of the credit risk to private investors. It has been in conservatorship under FHFA since 2008.
+      industry_categories: [Real estate finance and housing services]
+      services: [Mortgage purchases, MBS issuance and guarantee, Multifamily financing, Credit risk transfer, Housing research]
+      educational_resources: ["https://www.freddiemac.com/"]
+    sources: [freddie-mac, fhfa]
+    related: ["org:fhfa", "org:fannie-mae", "org:ginnie-mae", "institution:government-sponsored-enterprise", "instrument:agency-mbs", "instrument:residential-mortgage", "segment:housing-finance", "category:real-estate-finance-services", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: ginnie-mae
+    name: Ginnie Mae (Government National Mortgage Association)
+    category: Housing finance
+    summary: Government corporation within the U.S. Department of Housing and Urban Development that guarantees mortgage-backed securities backed by federally insured or guaranteed home loans.
+    website: https://www.ginniemae.gov/
+    hq_country: United States
+    org_type: government
+    parent: null
+    details:
+      role_in_sector: Ginnie Mae does not buy or issue loans. It guarantees the timely payment of principal and interest on securities issued by approved private lenders and backed by loans insured or guaranteed by programs such as those of the Federal Housing Administration and the Department of Veterans Affairs. The guarantee carries the full faith and credit of the U.S. government.
+      industry_categories: [Real estate finance and housing services]
+      services: [MBS guarantee, Issuer approval and oversight, Disclosure data]
+      educational_resources: ["https://www.ginniemae.gov/"]
+    sources: [ginnie-mae]
+    related: ["org:fannie-mae", "org:freddie-mac", "instrument:agency-mbs", "instrument:residential-mortgage", "segment:housing-finance", "category:real-estate-finance-services"]
+    last_verified: 2026-12-20
+
+  - slug: fhlbanks
+    name: Federal Home Loan Banks (FHLBanks)
+    category: Housing finance
+    summary: System of 11 regional, member-owned cooperative banks that provide loans, called advances, and other funding to member financial institutions to support housing finance and community lending.
+    website: https://www.fhlbanks.com/
+    hq_country: United States
+    org_type: government_sponsored_enterprise
+    parent: null
+    details:
+      role_in_sector: The FHLBanks are government-sponsored enterprises whose members include banks, savings institutions, credit unions and insurance companies. They fund themselves mainly by issuing consolidated debt through their Office of Finance and lend to members against eligible collateral. They are regulated by FHFA.
+      industry_categories: [Real estate finance and housing services, Depository credit institutions]
+      services: [Advances to members, Mortgage purchase programs, Affordable housing programs, Community investment programs]
+      educational_resources: ["https://www.fhlbanks.com/", "https://www.fhfa.gov/"]
+    sources: [fhlbanks, fhfa]
+    related: ["org:fhfa", "institution:government-sponsored-enterprise", "segment:housing-finance", "dependency:collateral", "dependency:central-bank-liquidity", "category:real-estate-finance-services", "incident:svb-regional-bank-stress-2023"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------------------------------------
+  # Payment networks
+  # ---------------------------------------------------------------------------------------------
+  - slug: visa
+    name: Visa
+    category: Payment networks
+    summary: Global payment card network company that connects card-issuing banks, merchants' acquiring banks, merchants and cardholders to authorize, clear and settle card transactions.
+    website: https://www.visa.com/
+    hq_country: United States
+    org_type: company
+    parent: null
+    details:
+      role_in_sector: Visa operates a card network and sets the rules under which issuers and acquirers process Visa-branded payments. It does not issue cards or extend credit to consumers; banks and other issuers do. It is a founding member of the PCI Security Standards Council and a member of EMVCo.
+      industry_categories: [Payment processing and clearing]
+      services: [Card network authorization, clearing and settlement, Payment tokenization, Risk and fraud tools, Cross-border payment services]
+      educational_resources: ["https://www.visa.com/"]
+    sources: [visa, pci-ssc, emvco]
+    related: ["org:mastercard", "org:pci-ssc", "org:emvco", "institution:card-network", "instrument:payment-card", "technology:card-authorization-platform", "technology:fraud-detection-analytics", "regulation:pci-dss", "segment:payment-systems", "category:payment-processing"]
+    last_verified: 2026-12-20
+
+  - slug: mastercard
+    name: Mastercard
+    category: Payment networks
+    summary: Global payment card network company that connects card issuers, acquirers, merchants and cardholders to authorize, clear and settle card and other electronic payments.
+    website: https://www.mastercard.com/
+    hq_country: United States
+    org_type: company
+    parent: null
+    details:
+      role_in_sector: Mastercard operates a card network and sets the rules under which issuers and acquirers process Mastercard-branded payments. It does not issue cards or extend credit to consumers; banks and other issuers do. It is a founding member of the PCI Security Standards Council and a member of EMVCo.
+      industry_categories: [Payment processing and clearing]
+      services: [Card network authorization, clearing and settlement, Payment tokenization, Risk and fraud tools, Account-to-account payment services]
+      educational_resources: ["https://www.mastercard.com/"]
+    sources: [mastercard, pci-ssc, emvco]
+    related: ["org:visa", "org:pci-ssc", "org:emvco", "institution:card-network", "instrument:payment-card", "technology:card-authorization-platform", "technology:fraud-detection-analytics", "regulation:pci-dss", "segment:payment-systems", "category:payment-processing"]
+    last_verified: 2026-12-20

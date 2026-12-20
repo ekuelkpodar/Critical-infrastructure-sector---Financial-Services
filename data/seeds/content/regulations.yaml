@@ -1,0 +1,710 @@
+table: regulatory_documents
+# Status information verified on 2026-12-20 against official pages (Federal Register API, eCFR,
+# agency sites, EUR-Lex, govinfo) and, where noted, secondary reporting. Plain-language summaries
+# only; no standard or rule text is reproduced. Nothing here is legal advice. Applicability depends
+# on the facts of each institution and must be confirmed against the official text and with counsel.
+sources:
+  - {slug: frb-sr-24-7, name: "SR 24-7: Sunset of the FFIEC Cybersecurity Assessment Tool", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/supervisionreg/srletters/SR2407.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-incident-notification-2021, name: "Computer-Security Incident Notification Requirements for Banking Organizations and Their Bank Service Providers (final rule, 23 Nov 2021)", publisher: Federal Register / OCC, Federal Reserve Board, FDIC, url: "https://www.federalregister.gov/d/2021-25510", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-incident-notification-frb, name: "12 CFR Part 225 Subpart N (computer-security incident notification, Federal Reserve)", publisher: Office of the Federal Register, url: "https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-225/subpart-N", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-ftc-safeguards, name: "16 CFR Part 314, Standards for Safeguarding Customer Information", publisher: Office of the Federal Register, url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ftc-safeguards-2021, name: "Standards for Safeguarding Customer Information (final rule, 9 Dec 2021)", publisher: Federal Register / Federal Trade Commission, url: "https://www.federalregister.gov/d/2021-25736", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-ftc-safeguards-2023, name: "Standards for Safeguarding Customer Information (notification amendment, 13 Nov 2023)", publisher: Federal Register / Federal Trade Commission, url: "https://www.federalregister.gov/d/2023-24412", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-sec-cyber-disclosure-2023, name: "Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure (final rule, 4 Aug 2023)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/d/2023-16194", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-reg-sp-2024, name: "Regulation S-P: Privacy of Consumer Financial Information and Safeguarding Customer Information (final rule, 3 Jun 2024)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/d/2024-11116", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: finra-reg-sp-reminder, name: "SEC Regulation S-P compliance date reminder", publisher: FINRA, url: "https://www.finra.org/rules-guidance/guidance/sec-regulation-s-p-compliance-date-reminder-20251114", license: FINRA terms of use, access_method: manual}
+  - {slug: fr-reg-sci-2014, name: "Regulation Systems Compliance and Integrity (final rule, 5 Dec 2014)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/d/2014-27767", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-sec-withdrawal-2025, name: "Withdrawal of Proposed Regulatory Actions (17 Jun 2025)", publisher: Federal Register / U.S. Securities and Exchange Commission, url: "https://www.federalregister.gov/d/2025-11110", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ecfr-nydfs-part-500, name: "23 NYCRR Part 500, Cybersecurity Requirements for Financial Services Companies", publisher: Office of the Federal Register (eCFR mirror of New York regulation), url: "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-A/part-500", license: New York State government work, access_method: manual}
+  - {slug: nydfs-cyber-resource-center, name: DFS Cybersecurity Resource Center, publisher: New York State Department of Financial Services, url: "https://www.dfs.ny.gov/industry_guidance/cybersecurity", license: New York State government work, access_method: manual}
+  - {slug: fr-circia-nprm-2024, name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements (proposed rule, 4 Apr 2024)", publisher: Federal Register / Cybersecurity and Infrastructure Security Agency, url: "https://www.federalregister.gov/d/2024-06526", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-circia-town-halls-2026, name: "Town Hall Meetings To Provide Input on CIRCIA Rulemaking (26 May 2026)", publisher: Federal Register / Department of Homeland Security, url: "https://www.federalregister.gov/d/2026-10417", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-csf-2-publication, name: "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)", publisher: National Institute of Standards and Technology, url: "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: pci-dss-v401-announcement, name: "Just published: PCI DSS v4.0.1", publisher: PCI Security Standards Council, url: "https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1", license: Copyrighted (summarised only), access_method: manual}
+  - {slug: frb-capital-fact-sheet-2026, name: "Fact Sheet on Draft Final Rules to Modernize the Regulatory Capital Framework (10 Dec 2026)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/aboutthefed/boardmeetings/files/fact-sheet-20261210.pdf", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-capital-proposal-2026, name: "Regulatory Capital Rule: Category I and II Banking Organizations, Banking Organizations With Significant Trading Activity (proposed rule, 27 Mar 2026)", publisher: Federal Register / OCC, Federal Reserve Board, FDIC, url: "https://www.federalregister.gov/d/2026-05959", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: eur-lex-dora, name: "Regulation (EU) 2022/2554 on digital operational resilience for the financial sector (DORA)", publisher: Publications Office of the European Union, url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj", license: EUR-Lex reuse policy, access_method: manual}
+  - {slug: ecfr-reg-e, name: "12 CFR Part 1005, Electronic Fund Transfers (Regulation E)", publisher: Office of the Federal Register, url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1005", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cfpb-1033-page, name: Personal financial data rights (compliance resources), publisher: Consumer Financial Protection Bureau, url: "https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/personal-financial-data-rights/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-1033-final-2024, name: "Required Rulemaking on Personal Financial Data Rights (final rule, 18 Nov 2024)", publisher: Federal Register / Consumer Financial Protection Bureau, url: "https://www.federalregister.gov/d/2024-25079", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: govinfo-genius-act, name: "Public Law 119-27 (S. 1582), GENIUS Act", publisher: U.S. Government Publishing Office, url: "https://www.govinfo.gov/app/details/PLAW-119publ27", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: occ-bulletin-2026-50, name: "OCC Bulletin 2026-50, GENIUS Act Regulations: Final Rule", publisher: Office of the Comptroller of the Currency, url: "https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-50.html", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-fdic-genius-final-2026, name: "Approval Requirements for Issuance of Payment Stablecoins by Subsidiaries of FDIC-Supervised Insured Depository Institutions and GENIUS Act Requirements (final rule, 14 Dec 2026)", publisher: Federal Register / Federal Deposit Insurance Corporation, url: "https://www.federalregister.gov/d/2026-25361", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-frb-genius-proposal-2026, name: "Implementing the Federal Reserve Board's Responsibilities Under the GENIUS Act (proposed rule, 29 Sep 2026)", publisher: Federal Register / Board of Governors of the Federal Reserve System, url: "https://www.federalregister.gov/d/2026-19860", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: treasury-fsoc-designations, name: FSOC designations (nonbank financial companies and financial market utilities), publisher: U.S. Department of the Treasury, url: "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/designations", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-tprm-final-2023, name: "Agencies issue final guidance on third-party risk management (6 Jun 2023)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20230606a.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-tprm-2023, name: "Interagency Guidance on Third-Party Relationships: Risk Management (9 Jun 2023)", publisher: Federal Register / Federal Reserve Board, FDIC, OCC, url: "https://www.federalregister.gov/d/2023-12340", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fr-tprm-proposal-2026, name: "Proposed Third-Party Risk Management Guidance (15 Sep 2026)", publisher: Federal Register / Federal Reserve Board, FDIC, OCC, NCUA, url: "https://www.federalregister.gov/d/2026-18859", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: frb-tprm-proposal-2026, name: "Agencies propose updated third-party risk management guidance (11 Sep 2026)", publisher: Board of Governors of the Federal Reserve System, url: "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260911a.htm", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fincen-patriot-act, name: USA PATRIOT Act, publisher: Financial Crimes Enforcement Network, url: "https://www.fincen.gov/resources/statutes-regulations/usa-patriot-act", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- U.S. laws
+  - slug: glba
+    name: Gramm-Leach-Bliley Act (GLBA)
+    category: U.S. federal law
+    summary: A 1999 federal law that modernized the structure of the financial industry and requires financial institutions to explain how they share personal information and to protect customer data.
+    issuing_authority: U.S. Congress (privacy and safeguarding provisions administered by the federal banking agencies, NCUA, SEC, CFTC, FTC, CFPB and state insurance regulators)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1999-11-12"
+    revision_date: null
+    effective_date: null
+    legal_status: In force. Title V privacy and safeguarding obligations are implemented through agency rules and guidelines (for example the FTC Safeguards Rule, the banking agencies' Interagency Guidelines Establishing Information Security Standards, SEC Regulation S-P and CFPB Regulation P), which are revised separately.
+    official_url: "https://www.govinfo.gov/app/details/PLAW-106publ102"
+    versions:
+      - {label: Enacted, date: "1999-11-12", change_summary: "Removed remaining barriers between banking, securities and insurance affiliations and created Title V privacy and information-security obligations for financial institutions."}
+    details:
+      scope: Financial institutions that collect nonpublic personal information from consumers, including banks, credit unions, securities firms, insurers and many nonbank financial companies such as lenders, brokers and tax preparers.
+      applicability: Which implementing rule applies depends on who regulates the institution. Banks follow the banking agencies' guidelines, SEC registrants follow Regulation S-P, nonbank financial institutions under FTC jurisdiction follow the Safeguards Rule, and insurers follow state law based on NAIC models.
+      relevant_controls:
+        - A written information security program with board or senior management oversight
+        - Risk assessment covering customer information
+        - Access controls, encryption and service provider oversight
+        - Privacy notices and opt-out handling for information sharing
+        - Incident response for unauthorized access to customer information
+    sources: [ftc, congress-gov]
+    related: ["regulation:ftc-safeguards-rule", "regulation:regulation-s-p", "control:data-classification", "control:encryption-at-rest-and-in-transit", "control:third-party-risk-management", "threat:data-breach", "org:ftc", "org:cfpb", "course:financial-regulatory-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: ftc-safeguards-rule
+    name: FTC Safeguards Rule (16 CFR Part 314)
+    category: U.S. federal regulation
+    summary: Requires nonbank financial institutions under Federal Trade Commission jurisdiction, such as mortgage brokers, auto dealers that finance, payday lenders and tax preparers, to run a written information security program and, since 2024, to notify the FTC of certain data breaches.
+    issuing_authority: Federal Trade Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2002-05-23"
+    revision_date: "2023-11-13"
+    effective_date: "2024-05-13"
+    legal_status: "In force. The 2021 amendments are fully applicable after their delayed compliance date passed in 2023, and the notification amendment published 13 November 2023 took effect 13 May 2024 (per the Federal Register record)."
+    official_url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+    versions:
+      - {label: Original rule, date: "2002-05-23", change_summary: "Implemented the GLBA safeguarding requirement for financial institutions under FTC jurisdiction with a flexible, process-based standard."}
+      - {label: 2021 amendments, date: "2021-12-09", change_summary: "Added specific elements such as a designated qualified individual, written risk assessment, access controls, encryption, multi-factor authentication, monitoring or testing, incident response planning and reporting to the board; effective 10 January 2022 with later compliance for many elements."}
+      - {label: 2023 notification amendment, date: "2023-11-13", change_summary: "Requires notifying the FTC after discovering a notification event involving unencrypted information of a threshold number of consumers; effective 13 May 2024."}
+    details:
+      scope: Customer information held by nonbank financial institutions within FTC jurisdiction.
+      applicability: Applies by type of business rather than size, although some elements have exemptions for small institutions. Banks, credit unions and SEC registrants follow different safeguarding rules. Confirm current thresholds and exemptions in the eCFR text.
+      relevant_controls:
+        - Qualified individual accountable for the program
+        - Written risk assessment and safeguards tied to it
+        - Multi-factor authentication and encryption of customer information
+        - Service provider oversight
+        - Written incident response plan and regulator notification
+    sources: [ecfr-ftc-safeguards, fr-ftc-safeguards-2021, fr-ftc-safeguards-2023, ftc]
+    related: ["BELONGS_TO regulation:glba", "org:ftc", "control:multi-factor-authentication", "control:encryption-at-rest-and-in-transit", "control:incident-response-plan", "control:regulatory-incident-notification", "institution:nonbank-lender", "threat:data-breach"]
+    last_verified: 2026-12-20
+
+  - slug: bank-secrecy-act
+    name: Bank Secrecy Act (BSA)
+    category: U.S. federal law
+    summary: The core U.S. anti-money laundering law. It requires financial institutions to keep records, file reports such as currency transaction reports and suspicious activity reports, and run anti-money laundering programs that help law enforcement trace illicit finance.
+    issuing_authority: U.S. Congress (administered by FinCEN; examined by the federal functional regulators)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "1970-10-26"
+    revision_date: "2021-01-01"
+    effective_date: null
+    legal_status: In force as amended, including by the USA PATRIOT Act (2001) and the Anti-Money Laundering Act of 2020 (enacted 1 January 2021 within the National Defense Authorization Act). Implementing rules in 31 CFR Chapter X continue to be proposed and revised; FinCEN and the banking agencies published AML/CFT program proposals in 2026. Check FinCEN for current rule status.
+    official_url: "https://www.fincen.gov/resources/statutes-regulations"
+    versions:
+      - {label: Enacted, date: "1970-10-26", change_summary: "Established recordkeeping and currency reporting requirements for financial institutions."}
+      - {label: USA PATRIOT Act Title III, date: "2001-10-26", change_summary: "Extended AML program requirements to more types of institutions and added customer identification and information-sharing provisions."}
+      - {label: Anti-Money Laundering Act of 2020, date: "2021-01-01", change_summary: "Modernized the AML framework, emphasized risk-based programs and technology, and included the Corporate Transparency Act on beneficial ownership."}
+    details:
+      scope: Banks, credit unions, broker-dealers, mutual funds, money services businesses, casinos, insurance companies offering covered products and other financial institutions defined in the statute and regulations.
+      applicability: Requirements vary by institution type. Core elements are internal controls, independent testing, a designated compliance officer, training and customer due diligence, plus reporting and recordkeeping.
+      relevant_controls:
+        - Customer identification and due diligence
+        - Transaction monitoring and suspicious activity reporting
+        - Currency transaction reporting and recordkeeping
+        - Independent testing and staff training
+        - Sanctions screening (under separate OFAC requirements)
+    sources: [fincen, congress-gov]
+    related: ["regulation:usa-patriot-act", "org:fincen", "technology:aml-transaction-monitoring", "control:fraud-monitoring", "institution:money-services-business", "course:aml-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: usa-patriot-act
+    name: USA PATRIOT Act (Title III, International Money Laundering Abatement and Anti-Terrorist Financing Act)
+    category: U.S. federal law
+    summary: A 2001 law whose Title III strengthened the Bank Secrecy Act, requiring customer identification programs, enhanced due diligence for certain foreign accounts and new channels for sharing information about terrorist financing and money laundering.
+    issuing_authority: U.S. Congress (financial provisions administered by FinCEN)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2001-10-26"
+    revision_date: null
+    effective_date: null
+    legal_status: Title III anti-money laundering provisions are in force as amendments to the Bank Secrecy Act. Some other, non-financial provisions of the broader Act have expired or been modified; those are outside this summary.
+    official_url: "https://www.fincen.gov/resources/statutes-regulations/usa-patriot-act"
+    versions:
+      - {label: Enacted, date: "2001-10-26", change_summary: "Title III amended the Bank Secrecy Act with customer identification, correspondent account due diligence, special measures and information-sharing provisions (sections 314(a) and 314(b))."}
+    details:
+      scope: Financial institutions covered by the Bank Secrecy Act, with particular provisions for correspondent and private banking accounts for non-U.S. persons.
+      applicability: Implemented through FinCEN regulations. Section 314(b) voluntary information sharing among financial institutions supports fraud and money laundering detection when the regulatory conditions are met.
+      relevant_controls:
+        - Customer identification program
+        - Enhanced due diligence for higher-risk foreign relationships
+        - Responding to law enforcement information requests
+        - Voluntary peer information sharing under program conditions
+    sources: [fincen-patriot-act, fincen]
+    related: ["BELONGS_TO regulation:bank-secrecy-act", "org:fincen", "control:customer-authentication", "control:threat-intelligence-sharing", "course:aml-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: dodd-frank-act
+    name: Dodd-Frank Wall Street Reform and Consumer Protection Act
+    category: U.S. federal law
+    summary: The main U.S. legislative response to the 2008 financial crisis. It created the Financial Stability Oversight Council and the Consumer Financial Protection Bureau, added enhanced oversight of large firms and financial market utilities, and brought most swaps under regulation.
+    issuing_authority: U.S. Congress (implemented by many agencies)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2010-07-21"
+    revision_date: "2018-05-24"
+    effective_date: null
+    legal_status: In force as amended, notably by the Economic Growth, Regulatory Relief, and Consumer Protection Act of 2018, which raised thresholds for several enhanced prudential standards. Implementing rules continue to be revised.
+    official_url: "https://www.govinfo.gov/app/details/PLAW-111publ203"
+    versions:
+      - {label: Enacted, date: "2010-07-21", change_summary: "Created FSOC, OFR and the CFPB; enhanced prudential standards and stress testing for large firms; orderly liquidation authority; Title VII swaps regulation; Title VIII oversight of systemically important financial market utilities; the Volcker rule."}
+      - {label: Economic Growth, Regulatory Relief, and Consumer Protection Act, date: "2018-05-24", change_summary: "Raised the asset threshold for automatic application of enhanced prudential standards and provided tailoring and relief for smaller institutions."}
+    details:
+      scope: Bank holding companies, nonbank financial companies designated by FSOC, swap dealers and markets, financial market utilities, consumer financial products and services, and credit rating agencies, among others.
+      applicability: Obligations depend on the institution's size, activities and designation status. Many requirements apply only above asset thresholds that have been revised over time.
+      relevant_controls:
+        - Capital planning and stress testing for large firms
+        - Resolution planning
+        - Central clearing and margin for swaps
+        - Risk management standards for designated financial market utilities
+        - Consumer protection compliance management
+    sources: [congress-gov, fsoc-annual-report]
+    related: ["regulation:fsoc-fmu-designation", "regulation:cfpb-section-1033-rule", "org:fsoc", "org:cfpb", "org:ofr", "safeguard:stress-testing", "safeguard:resolution-planning", "safeguard:central-clearing", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: sarbanes-oxley-act
+    name: Sarbanes-Oxley Act (SOX)
+    category: U.S. federal law
+    summary: A 2002 law that strengthened corporate governance and financial reporting for public companies, including management assessment and auditor attestation of internal control over financial reporting, which depends on reliable IT controls.
+    issuing_authority: U.S. Congress (administered by the SEC and PCAOB)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2002-07-30"
+    revision_date: null
+    effective_date: null
+    legal_status: In force. Implemented through SEC rules and PCAOB auditing standards that are updated separately.
+    official_url: "https://www.govinfo.gov/app/details/PLAW-107publ204"
+    versions:
+      - {label: Enacted, date: "2002-07-30", change_summary: "Created the PCAOB, required CEO and CFO certifications, and required assessment of internal control over financial reporting (section 404)."}
+    details:
+      scope: Public companies registered with the SEC, including publicly traded banks, insurers and other financial firms, and their auditors.
+      applicability: Smaller reporting companies have some relief from auditor attestation. IT general controls over access, change management and operations are typically assessed as part of internal control over financial reporting.
+      relevant_controls:
+        - Access management and segregation of duties for financial systems
+        - Change management for applications that affect financial reporting
+        - Logging and review of privileged activity
+        - Board audit committee oversight
+    sources: [congress-gov, sec]
+    related: ["org:sec", "control:privileged-access-management", "control:log-management", "control:board-cyber-oversight", "regulation:sec-cybersecurity-disclosure-rule"]
+    last_verified: 2026-12-20
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: U.S. federal law
+    summary: A 2022 law directing CISA to create a rule requiring covered critical infrastructure entities, which are expected to include many financial institutions, to report substantial cyber incidents and ransom payments to CISA.
+    issuing_authority: U.S. Congress (rulemaking by the Cybersecurity and Infrastructure Security Agency)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-03-15"
+    revision_date: "2024-04-04"
+    effective_date: null
+    legal_status: "Law in force, but reporting obligations are not yet in effect. CISA published its proposed rule on 4 April 2024. The statutory deadline for the final rule (October 2025) passed; CISA held further town halls in 2026, and secondary reporting indicates the final rule was sent to OMB for review on 1 October 2026. No final rule was found in the Federal Register as of 2026-12-20. CISA states that reports are not required until the final rule takes effect. Re-verify before relying on this."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: Enacted, date: "2022-03-15", change_summary: "Enacted as part of the Consolidated Appropriations Act, 2022. Directed CISA to issue regulations requiring reports of covered cyber incidents (within 72 hours of reasonable belief) and ransom payments (within 24 hours)."}
+      - {label: Proposed rule, date: "2024-04-04", change_summary: "CISA proposed definitions of covered entities and incidents, report contents, exceptions for substantially similar reporting and data protections."}
+      - {label: Town hall notices (not a rule), date: "2026-05-26", change_summary: "CISA announced town hall meetings to gather further input on the rulemaking."}
+    details:
+      scope: Entities in critical infrastructure sectors that meet the final rule's covered-entity criteria; the proposed rule included criteria that would capture many banks, credit unions and other financial firms.
+      applicability: Not yet operative. The statute allows CISA to avoid duplicate reporting where an entity already reports substantially similar information to another federal agency under an agreement, which could matter for banks already subject to the 36-hour notification rule.
+      relevant_controls:
+        - Incident classification and escalation criteria
+        - Regulatory notification workflows covering multiple regimes
+        - Ransom payment decision governance
+        - Evidence and data preservation
+    sources: [cisa-circia, fr-circia-nprm-2024, fr-circia-town-halls-2026]
+    related: ["org:cisa", "control:regulatory-incident-notification", "control:incident-response-plan", "control:forensic-readiness", "threat:ransomware", "regulation:computer-security-incident-notification-rule", "course:incident-response-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: genius-act
+    name: GENIUS Act (Guiding and Establishing National Innovation for U.S. Stablecoins Act)
+    category: U.S. federal law
+    summary: A 2025 law that creates a federal framework for payment stablecoins, limiting issuance to permitted issuers that must hold reserves, offer redemption and follow anti-money laundering and supervisory requirements.
+    issuing_authority: U.S. Congress (implemented by the OCC, FDIC, Federal Reserve, NCUA, Treasury and state regulators)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2025-07-18"
+    revision_date: "2026-12-14"
+    effective_date: "2027-01-18"
+    legal_status: "Enacted 18 July 2025 as Public Law 119-27. Under the Act it takes effect on the earlier of 18 January 2027 or 120 days after the primary regulators issue final rules. The OCC final rule (Bulletin 2026-50, 21 October 2026) and the FDIC final rule (approved 10 December 2026, published 14 December 2026) are both effective 18 January 2027. The Federal Reserve published proposed rules on 29 September 2026; no Federal Reserve final rule was found as of 2026-12-20. Treasury/FinCEN AML and sanctions rules for issuers were proposed in 2026. Re-verify the status of remaining implementing rules."
+    official_url: "https://www.govinfo.gov/app/details/PLAW-119publ27"
+    versions:
+      - {label: Enacted, date: "2025-07-18", change_summary: "Signed into law (S. 1582). Defines payment stablecoins and permitted issuers, reserve and redemption requirements, and federal and state oversight."}
+      - {label: OCC proposed rule, date: "2026-03-02", change_summary: "Proposed a new 12 CFR Part 15 for OCC-supervised issuers and related custody activities."}
+      - {label: OCC final rule, date: "2026-10-23", change_summary: "Final rule published (released 21 October 2026), effective 18 January 2027; BSA/AML and sanctions provisions left to a separate rulemaking with Treasury."}
+      - {label: FDIC final rule, date: "2026-12-14", change_summary: "Final rule for FDIC-supervised issuers and institutions, effective 18 January 2027; states that reserve deposits backing stablecoins are not insured to holders on a pass-through basis."}
+      - {label: Federal Reserve proposed rules, date: "2026-09-29", change_summary: "Proposed implementing rules and application procedures for Board-supervised institutions. Proposal only."}
+    details:
+      scope: Issuers of payment stablecoins used for payment or settlement, banks and subsidiaries seeking to issue them, foreign issuers and custodians of stablecoins and reserves.
+      applicability: Obligations depend on the issuer's charter and supervisor. Detailed requirements are set by each regulator's implementing rule. This summary is educational and does not determine whether any token is a payment stablecoin.
+      relevant_controls:
+        - Reserve asset management and public disclosure
+        - Redemption operations and liquidity management
+        - AML/CFT and sanctions compliance programs
+        - Custody segregation and key management
+        - Operational resilience of token platforms
+    sources: [govinfo-genius-act, occ-bulletin-2026-50, fr-fdic-genius-final-2026, fr-frb-genius-proposal-2026]
+    related: ["instrument:stablecoin", "class:digital-assets", "technology:tokenization-dlt", "control:key-management", "org:occ", "org:fdic", "org:federal-reserve-board", "org:us-treasury", "safeguard:deposit-insurance"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- U.S. regulations and rules
+  - slug: regulation-sci
+    name: Regulation Systems Compliance and Integrity (Regulation SCI)
+    category: U.S. federal regulation
+    summary: An SEC rule requiring key securities market entities, such as exchanges, large alternative trading systems, clearing agencies and certain market data processors, to keep their technology systems resilient, notify the SEC of system problems and test business continuity plans.
+    issuing_authority: U.S. Securities and Exchange Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2014-12-05"
+    revision_date: null
+    effective_date: "2015-02-03"
+    legal_status: "In force (17 CFR 242.1000-1007). A 2023 proposal to expand Regulation SCI to more entities was formally withdrawn by the SEC in the notice published 17 June 2025; the SEC said any future action would require a new proposal."
+    official_url: "https://www.ecfr.gov/current/title-17/chapter-II/part-242/subpart-B"
+    versions:
+      - {label: Adopted, date: "2014-12-05", change_summary: "Final rule published; effective 3 February 2015 with a later compliance date for most provisions. Replaced the voluntary Automation Review Policy program."}
+      - {label: 2023 expansion proposal (withdrawn), date: "2023-04-14", change_summary: "Would have broadened the SCI entity definition and added cybersecurity and third-party provisions. Withdrawn in June 2025."}
+    details:
+      scope: SCI entities, including national securities exchanges, registered clearing agencies, certain alternative trading systems above volume thresholds, FINRA and plan processors, and their SCI systems.
+      applicability: Applies only to entities meeting the SCI entity definition. Obligations cover policies for capacity, integrity, resilience and security; corrective action; notification of SCI events; business continuity with participant testing; and annual reviews.
+      relevant_controls:
+        - Capacity planning and stress testing of trading systems
+        - Change management and systems development controls
+        - Business continuity and disaster recovery with industry testing
+        - Event notification to the SEC
+        - Annual independent review
+    sources: [fr-reg-sci-2014, fr-sec-withdrawal-2025, sec]
+    related: ["org:sec", "institution:securities-exchange", "institution:alternative-trading-system", "technology:matching-engine", "control:recovery-planning", "incident:knight-capital-2012", "incident:flash-crash-2010", "guidance:market-wide-disruption-coordination"]
+    last_verified: 2026-12-20
+
+  - slug: sec-cybersecurity-disclosure-rule
+    name: SEC cybersecurity risk management, strategy, governance and incident disclosure rule
+    category: U.S. federal regulation
+    summary: Requires public companies to disclose material cybersecurity incidents on Form 8-K, generally within four business days of determining materiality, and to describe their cybersecurity risk management and governance in annual reports.
+    issuing_authority: U.S. Securities and Exchange Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2023-08-04"
+    revision_date: null
+    effective_date: "2023-09-05"
+    legal_status: "In force. Adopted 26 July 2023, effective 5 September 2023. Form 8-K Item 1.05 incident disclosure applied from 18 December 2023 for most registrants and 15 June 2024 for smaller reporting companies; annual disclosures applied for fiscal years ending on or after 15 December 2023."
+    official_url: "https://www.federalregister.gov/d/2023-16194"
+    versions:
+      - {label: Adopted, date: "2023-08-04", change_summary: "Created Form 8-K Item 1.05 for material incidents, Regulation S-K Item 106 annual disclosures and equivalent requirements for foreign private issuers. A delay is available where the U.S. Attorney General determines disclosure poses a substantial risk to national security or public safety."}
+    details:
+      scope: Public companies filing reports with the SEC, including publicly traded financial institutions.
+      applicability: The disclosure trigger is a materiality determination made without unreasonable delay after discovery. Separate SEC rules govern broker-dealers, investment advisers and funds.
+      relevant_controls:
+        - Materiality assessment process involving legal, security and finance
+        - Board oversight and reporting of cyber risk
+        - Incident escalation and disclosure controls
+        - Description of third-party risk processes
+    sources: [fr-sec-cyber-disclosure-2023, sec]
+    related: ["org:sec", "control:board-cyber-oversight", "control:regulatory-incident-notification", "control:crisis-communications", "regulation:sarbanes-oxley-act", "regulation:regulation-s-p"]
+    last_verified: 2026-12-20
+
+  - slug: regulation-s-p
+    name: Regulation S-P (privacy and safeguarding of customer information)
+    category: U.S. federal regulation
+    summary: An SEC rule that requires broker-dealers, investment companies, registered investment advisers, funding portals and transfer agents to protect customer information and, since the 2024 amendments, to maintain incident response programs and notify affected individuals of certain breaches.
+    issuing_authority: U.S. Securities and Exchange Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2000-06-29"
+    revision_date: "2024-06-03"
+    effective_date: "2024-08-02"
+    legal_status: "In force. The 2024 amendments were adopted 16 May 2024, published 3 June 2024 and effective 2 August 2024. Compliance dates were 3 December 2025 for larger entities and 3 June 2026 for smaller entities. No extension was found as of verification."
+    official_url: "https://www.federalregister.gov/d/2024-11116"
+    versions:
+      - {label: Original rule, date: "2000-06-29", change_summary: "Implemented GLBA privacy notice and safeguarding requirements for SEC-regulated firms."}
+      - {label: 2024 amendments, date: "2024-06-03", change_summary: "Required written incident response programs, customer notification of unauthorized access to sensitive information generally within 30 days, service provider oversight, recordkeeping, and extended coverage to transfer agents."}
+    details:
+      scope: Customer information handled by covered SEC-regulated institutions, including information about customers of other financial institutions that the firm receives.
+      applicability: Larger and smaller entities are defined in the rule by type and size. Confirm which compliance date applied to a specific firm in the adopting release.
+      relevant_controls:
+        - Written incident response program
+        - Customer notification procedures
+        - Service provider oversight and notification agreements
+        - Records of safeguarding and incident decisions
+    sources: [fr-reg-sp-2024, finra-reg-sp-reminder, sec]
+    related: ["BELONGS_TO regulation:glba", "org:sec", "org:finra", "institution:broker-dealer", "institution:asset-manager", "control:incident-response-plan", "control:third-party-risk-management", "threat:data-breach"]
+    last_verified: 2026-12-20
+
+  - slug: nydfs-part-500
+    name: NYDFS Cybersecurity Regulation (23 NYCRR Part 500)
+    category: U.S. state regulation
+    summary: A New York regulation requiring banks, insurers and other financial companies licensed by the state Department of Financial Services to maintain risk-based cybersecurity programs, a chief information security officer, specific technical controls and prompt incident notification.
+    issuing_authority: New York State Department of Financial Services
+    jurisdiction: New York State (United States)
+    doc_type: regulation
+    publication_date: "2017-03-01"
+    revision_date: "2023-11-01"
+    effective_date: "2017-03-01"
+    legal_status: "In force. The second amendment, finalized 1 November 2023, phased in new requirements through 1 November 2025, when the final phase (including multi-factor authentication for all users and a written asset inventory) took effect. Annual compliance filings continue each April."
+    official_url: "https://www.dfs.ny.gov/industry_guidance/cybersecurity"
+    versions:
+      - {label: Original regulation, date: "2017-03-01", change_summary: "Required a cybersecurity program, policy, CISO, risk assessment, access controls, third-party policy, 72-hour notification of certain events and annual certification, phased in through 2019."}
+      - {label: Second amendment, date: "2023-11-01", change_summary: "Added governance duties for senior governing bodies, enhanced requirements for larger Class A companies, notification of extortion payments within 24 hours, expanded MFA, asset inventory, vulnerability management, business continuity and incident response planning, and a choice of certification or acknowledgment of noncompliance. Phased dates ran through 1 November 2025."}
+    details:
+      scope: Entities operating under a DFS license, charter, registration or similar authorization, subject to limited exemptions.
+      applicability: Requirements are tiered, with additional obligations for Class A companies and limited exemptions for small entities. Confirm current text and DFS guidance before applying any provision.
+      relevant_controls:
+        - Board-level oversight and CISO reporting
+        - Risk assessment and asset inventory
+        - Multi-factor authentication and privileged access management
+        - Business continuity, incident response and notification to DFS
+        - Third-party service provider security policy
+    sources: [ecfr-nydfs-part-500, nydfs-cyber-resource-center, nydfs]
+    related: ["control:board-cyber-oversight", "control:multi-factor-authentication", "control:privileged-access-management", "control:asset-inventory", "control:regulatory-incident-notification", "control:third-party-risk-management", "org:csbs", "course:financial-regulatory-landscape"]
+    last_verified: 2026-12-20
+
+  - slug: computer-security-incident-notification-rule
+    name: Computer-security incident notification rule (banking agencies)
+    category: U.S. federal regulation
+    summary: Requires banking organizations to notify their primary federal regulator within 36 hours of determining that a significant computer-security incident has occurred, and requires bank service providers to notify affected bank customers promptly of qualifying disruptions.
+    issuing_authority: OCC, Board of Governors of the Federal Reserve System and FDIC (jointly)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2021-11-23"
+    revision_date: null
+    effective_date: "2022-04-01"
+    legal_status: "In force. Final rule published 23 November 2021, effective 1 April 2022, with compliance required from 1 May 2022 (12 CFR Part 53, Part 225 Subpart N and Part 304 Subpart C). No amendment was found as of verification."
+    official_url: "https://www.federalregister.gov/d/2021-25510"
+    versions:
+      - {label: Final rule, date: "2021-11-23", change_summary: "Defined computer-security incidents and notification incidents; required notice to the primary federal regulator as soon as possible and no later than 36 hours after determination; required bank service providers to notify bank customers of incidents expected to disrupt covered services for four or more hours."}
+    details:
+      scope: Banking organizations supervised by the three agencies and bank service providers covered by the Bank Service Company Act.
+      applicability: The trigger is a notification incident that has materially disrupted or degraded, or is reasonably likely to materially disrupt or degrade, operations, services or financial stability as defined in the rule. Credit unions follow a separate NCUA rule.
+      relevant_controls:
+        - Incident classification criteria and decision authority
+        - Regulator contact procedures available around the clock
+        - Contract terms requiring service provider notification
+        - Records of determination time and notices made
+    sources: [fr-incident-notification-2021, ecfr-incident-notification-frb]
+    related: ["control:regulatory-incident-notification", "control:incident-response-plan", "control:third-party-risk-management", "org:occ", "org:fdic", "org:federal-reserve-board", "regulation:circia", "dependency:core-processing-providers"]
+    last_verified: 2026-12-20
+
+  - slug: regulation-e
+    name: Regulation E (Electronic Fund Transfers, 12 CFR Part 1005)
+    category: U.S. federal regulation
+    summary: Implements the Electronic Fund Transfer Act. It sets consumer protections for debit cards, ATM and online transfers, prepaid accounts and international remittances, including disclosure, error resolution and limits on consumer liability for unauthorized transfers.
+    issuing_authority: Consumer Financial Protection Bureau (originally the Federal Reserve Board)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1978-11-10"
+    revision_date: null
+    effective_date: null
+    legal_status: In force as 12 CFR Part 1005, with periodic amendments (for example the remittance transfer and prepaid account rules). The date shown is the Electronic Fund Transfer Act's enactment; check the eCFR for the current text and any recent amendments.
+    official_url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1005"
+    versions:
+      - {label: Electronic Fund Transfer Act, date: "1978-11-10", change_summary: "Established the statutory framework for consumer electronic fund transfers; the Federal Reserve issued Regulation E to implement it."}
+      - {label: CFPB restatement, date: "2011", change_summary: "Rulemaking authority transferred to the CFPB under the Dodd-Frank Act; regulation restated as 12 CFR Part 1005."}
+      - {label: Remittance transfer rule, date: "2012", change_summary: "Added disclosure, cancellation and error resolution requirements for consumer international remittances (Subpart B)."}
+    details:
+      scope: Electronic fund transfers to or from consumer accounts, including card, ACH, ATM, online and many app-based transfers, plus remittances and prepaid accounts.
+      applicability: Applies to financial institutions holding consumer accounts and others that issue access devices or provide remittances. Error resolution and unauthorized transfer liability rules shape fraud reimbursement decisions.
+      relevant_controls:
+        - Error resolution procedures and timelines
+        - Unauthorized transfer investigation and liability handling
+        - Customer disclosures and periodic statements
+        - Fraud monitoring that supports timely investigation
+    sources: [ecfr-reg-e, cfpb]
+    related: ["org:cfpb", "instrument:ach-payment", "instrument:payment-card", "instrument:instant-payment", "threat:account-takeover", "threat:authorized-push-payment-fraud", "control:fraud-monitoring", "course:fraud-prevention-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: cfpb-section-1033-rule
+    name: CFPB personal financial data rights rule (Dodd-Frank section 1033)
+    category: U.S. federal regulation
+    summary: A 2024 rule that would require banks, card issuers and other covered providers to give consumers and authorized third parties secure electronic access to account data, a foundation for open banking in the United States.
+    issuing_authority: Consumer Financial Protection Bureau
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2024-11-18"
+    revision_date: null
+    effective_date: "2025-01-17"
+    legal_status: "Final rule published 18 November 2024 (effective 17 January 2025), but compliance dates are stayed and enforcement blocked by a federal court in Kentucky (Forcht Bank v. CFPB) pending CFPB reconsideration. The CFPB issued an advance notice on reconsideration in August 2025; secondary reporting indicates a reconsideration proposal was sent for OIRA review in August 2026, and none was found published in the Federal Register as of verification. Status uncertain; check the CFPB page."
+    official_url: "https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/personal-financial-data-rights/"
+    versions:
+      - {label: Proposed rule, date: "2023-10-31", change_summary: "Proposed data access obligations, third-party authorization and data use limits, and standard-setting provisions."}
+      - {label: Final rule, date: "2024-11-18", change_summary: "Required covered data providers to make data available through developer interfaces, generally without fees, with compliance tiered by size starting in 2026. Later stayed by court order."}
+      - {label: Reconsideration advance notice, date: "2025", change_summary: "CFPB sought comment on representatives, fees, data security and privacy as it reconsiders the rule."}
+    details:
+      scope: Data providers such as depository institutions and card issuers holding covered consumer accounts, and third parties accessing data with consumer authorization.
+      applicability: Not currently enforceable as written because of the court stay. Institutions should track the reconsideration and court docket rather than rely on the 2024 dates.
+      relevant_controls:
+        - API security and developer interface management
+        - Consumer authorization and consent management
+        - Third-party access risk management
+        - Data minimization and retention controls
+    sources: [cfpb-1033-page, fr-1033-final-2024]
+    related: ["BELONGS_TO regulation:dodd-frank-act", "org:cfpb", "technology:open-banking-apis", "control:api-security", "control:third-party-risk-management", "institution:fintech-platform"]
+    last_verified: 2026-12-20
+
+  # ---------------------------------------------------------------- supervisory frameworks, guidance and programs
+  - slug: ffiec-it-handbook
+    name: FFIEC IT Examination Handbook
+    category: Supervisory guidance
+    summary: A set of booklets used by U.S. bank and credit union examiners to assess technology risk management, covering topics such as information security, business continuity, operations, development, outsourcing and payments.
+    issuing_authority: Federal Financial Institutions Examination Council
+    jurisdiction: United States (federal)
+    doc_type: supervisory_framework
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: Active supervisory guidance. It is not a regulation, but examiners use it to evaluate safety and soundness. Individual booklets are revised at different times; check the InfoBase for each booklet's date.
+    official_url: "https://ithandbook.ffiec.gov/"
+    versions:
+      - {label: Booklet-based handbook, date: null, change_summary: "Maintained as separately updated booklets (for example Information Security, Business Continuity Management, Architecture Infrastructure and Operations, Development Acquisition and Maintenance, Outsourcing Technology Services, Retail and Wholesale Payment Systems)."}
+    details:
+      scope: Information technology risk at financial institutions and their technology service providers examined by FFIEC member agencies.
+      applicability: Used by examiners at banks, savings associations and credit unions; technology service providers are examined under the interagency program. Institutions use it as a reference for expected practices.
+      relevant_controls:
+        - Information security program governance
+        - Business continuity management and testing
+        - Third-party and outsourcing oversight
+        - Change, configuration and operations management
+        - Payment system risk controls
+    sources: [ffiec-it-handbook, ffiec]
+    related: ["org:ffiec", "regulation:ffiec-cat", "guidance:business-continuity-planning", "control:cyber-policy-framework", "control:third-party-risk-management", "control:recovery-planning"]
+    last_verified: 2026-12-20
+
+  - slug: ffiec-cat
+    name: FFIEC Cybersecurity Assessment Tool (CAT), retired
+    category: Supervisory guidance
+    summary: A voluntary self-assessment tool released in 2015 to help institutions gauge inherent cyber risk and maturity. The FFIEC retired it and removed it from its website on 31 August 2025.
+    issuing_authority: Federal Financial Institutions Examination Council
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2015"
+    revision_date: "2017"
+    effective_date: null
+    legal_status: "Retired. The FFIEC announced in August 2024 that the CAT would not be updated and would be removed from its website on 31 August 2025. Agencies pointed institutions to resources such as NIST CSF 2.0 and CISA's Cybersecurity Performance Goals; the Federal Reserve does not endorse any particular tool. NCUA continues to offer its ACET tool for credit unions."
+    official_url: "https://www.federalreserve.gov/supervisionreg/srletters/SR2407.htm"
+    versions:
+      - {label: Initial release, date: "2015", change_summary: "Released inherent risk profile and cybersecurity maturity assessment."}
+      - {label: Update, date: "2017", change_summary: "Updated version of the tool released; details not re-verified against an official archive because the FFIEC page was removed."}
+      - {label: Sunset, date: "2025-08-31", change_summary: "Removed from the FFIEC website; no further updates."}
+    details:
+      scope: Historically, voluntary use by banks, savings associations and credit unions.
+      applicability: No longer maintained. Institutions that used it are expected to adopt another recognized framework. Historical assessments can still inform maturity trends.
+      relevant_controls:
+        - Risk assessment and maturity benchmarking
+        - Mapping to a current framework such as NIST CSF 2.0
+        - Board reporting of cyber maturity
+    sources: [frb-sr-24-7, ffiec]
+    related: ["org:ffiec", "regulation:nist-csf-2", "regulation:ffiec-it-handbook", "control:risk-assessment", "control:board-cyber-oversight", "org:cisa"]
+    last_verified: 2026-12-20
+
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework 2.0
+    category: Voluntary standard
+    summary: A voluntary framework that organizes cybersecurity outcomes into six functions (Govern, Identify, Protect, Detect, Respond and Recover). Version 2.0 added the Govern function and broadened the audience beyond critical infrastructure.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2014-02-12"
+    revision_date: "2024-02-26"
+    effective_date: null
+    legal_status: Current voluntary framework (CSF 2.0, published 26 February 2024). Not legally binding unless a regulation, contract or policy adopts it.
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02-12", change_summary: "Framework for Improving Critical Infrastructure Cybersecurity with five functions."}
+      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management, identity management refinements and self-assessment guidance."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function, expanded supply chain content, introduced organizational profiles and implementation examples, and broadened scope to all organizations."}
+    details:
+      scope: Any organization managing cybersecurity risk; widely used by financial institutions to structure programs and board reporting.
+      applicability: Voluntary. The FSSCC and others have produced sector-specific profiles that map the framework to financial regulatory expectations.
+      relevant_controls:
+        - Governance, risk strategy and supply chain risk management
+        - Asset management and risk assessment
+        - Identity, data security and platform security
+        - Continuous monitoring and adverse event analysis
+        - Incident management and recovery
+    sources: [nist-csf-2-publication, nist-csf-2]
+    related: ["control:cyber-risk-strategy", "control:board-cyber-oversight", "control:supply-chain-risk-management", "regulation:ffiec-cat", "org:fsscc", "course:nist-csf-in-finance"]
+    last_verified: 2026-12-20
+
+  - slug: pci-dss
+    name: Payment Card Industry Data Security Standard (PCI DSS)
+    category: Voluntary standard
+    summary: An industry security standard for organizations that store, process or transmit payment card data. Compliance is required by the card brands through contracts with merchants and service providers, not by statute.
+    issuing_authority: PCI Security Standards Council
+    jurisdiction: Global (contractual)
+    doc_type: voluntary_standard
+    publication_date: "2004"
+    revision_date: "2024"
+    effective_date: null
+    legal_status: "Current version is PCI DSS v4.0.1, a limited revision published June 2024 with no new or deleted requirements. Version 4.0 was retired on 31 December 2024. Requirements that v4.0 designated as future-dated became mandatory after 31 March 2025."
+    official_url: "https://www.pcisecuritystandards.org/"
+    versions:
+      - {label: Version 1.0, date: "2004", change_summary: "First unified card industry data security standard."}
+      - {label: Version 4.0, date: "2022", change_summary: "Major update with customized validation approach, stronger authentication and new requirements, many future-dated to 31 March 2025."}
+      - {label: Version 4.0.1, date: "2024", change_summary: "Limited revision with clarifications and corrections; no new requirements."}
+    details:
+      scope: Cardholder data environments of merchants, processors, acquirers, issuers and service providers.
+      applicability: Validation requirements depend on transaction volume and role, set by card brands and acquirers. Compliance is enforced contractually.
+      relevant_controls:
+        - Network segmentation of cardholder data environments
+        - Strong access control and multi-factor authentication
+        - Encryption and key management
+        - Vulnerability management and logging
+        - Regular testing and security policy
+    sources: [pci-dss-v401-announcement, pci-ssc]
+    related: ["org:pci-ssc", "org:visa", "org:mastercard", "instrument:payment-card", "technology:card-authorization-platform", "control:network-segmentation", "control:encryption-at-rest-and-in-transit", "threat:atm-and-card-fraud"]
+    last_verified: 2026-12-20
+
+  - slug: basel-iii
+    name: Basel III framework and U.S. implementation
+    category: International standard
+    summary: The Basel Committee's post-crisis standards for bank capital, leverage and liquidity. U.S. agencies implement them through their own rules; in December 2026 they approved final rules implementing the remaining Basel III components, effective in 2028.
+    issuing_authority: Basel Committee on Banking Supervision (standards); OCC, Federal Reserve Board and FDIC (U.S. rules)
+    jurisdiction: International (U.S. implementation shown)
+    doc_type: supervisory_framework
+    publication_date: "2010"
+    revision_date: "2026-12-10"
+    effective_date: "2028-01-01"
+    legal_status: "Basel standards are not law until adopted nationally. U.S. rules implementing the original Basel III capital and liquidity standards are in force. The 2023 U.S. 'endgame' proposal was replaced by new proposals on 19 March 2026 (published 27 March 2026). The agencies approved final rules on 10 December 2026; the Federal Reserve fact sheet states they take effect 1 January 2028 with transitions. Federal Register publication of the final rule was not found as of 2026-12-20; re-verify."
+    official_url: "https://www.bis.org/bcbs/basel3.htm"
+    versions:
+      - {label: Basel III (BCBS), date: "2010", change_summary: "Raised quality and quantity of capital, introduced capital buffers, a leverage ratio and liquidity standards (LCR and NSFR)."}
+      - {label: Basel III finalization (BCBS), date: "2017", change_summary: "Revised credit risk, operational risk and the output floor; market risk revised separately."}
+      - {label: U.S. capital rule, date: "2013", change_summary: "U.S. agencies adopted rules implementing Basel III capital standards."}
+      - {label: U.S. 2023 proposal (replaced), date: "2023-09-18", change_summary: "Proposed expanded risk-based approach for large banks; rescinded and replaced by the 2026 proposals."}
+      - {label: U.S. 2026 proposals, date: "2026-03-27", change_summary: "Three proposals covering large-bank risk-based capital, the standardized approach and the GSIB surcharge."}
+      - {label: U.S. final rules approved, date: "2026-12-10", change_summary: "Final risk-based capital rule and GSIB surcharge rule approved; effective 1 January 2028 with transitions for some provisions."}
+    details:
+      scope: Internationally active banks under the Basel standards; in the United States, banking organizations subject to the agencies' capital rules, with requirements tiered by size and activity.
+      applicability: The most demanding requirements apply to the largest, most internationally active banks. Smaller banks may use simpler frameworks such as the community bank leverage ratio. Confirm category thresholds in the final rule text.
+      relevant_controls:
+        - Capital planning and risk-weighted asset calculation
+        - Liquidity risk measurement and reporting
+        - Operational risk data and loss tracking
+        - Model risk management
+    sources: [bcbs, frb-capital-fact-sheet-2026, fr-capital-proposal-2026]
+    related: ["org:bcbs", "org:bis", "safeguard:risk-based-capital", "safeguard:leverage-ratio", "safeguard:liquidity-coverage-ratio", "safeguard:net-stable-funding-ratio", "safeguard:countercyclical-capital-buffer", "institution:large-banking-organization", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: pfmi
+    name: Principles for Financial Market Infrastructures (PFMI)
+    category: International standard
+    summary: International standards for payment systems, central securities depositories, securities settlement systems, central counterparties and trade repositories, covering governance, credit and liquidity risk, settlement, default management and operational risk.
+    issuing_authority: Committee on Payments and Market Infrastructures (CPMI) and International Organization of Securities Commissions (IOSCO)
+    jurisdiction: International
+    doc_type: supervisory_framework
+    publication_date: "2012"
+    revision_date: null
+    effective_date: null
+    legal_status: Current international standard, applied through national law and supervision. In the United States, the Federal Reserve's Regulation HH and SEC and CFTC rules for designated FMUs reflect the PFMI. Supplementary guidance, such as the 2016 cyber resilience guidance, is published separately.
+    official_url: "https://www.bis.org/cpmi/info_pfmi.htm"
+    versions:
+      - {label: PFMI published, date: "2012", change_summary: "Twenty-four principles and five responsibilities for authorities, replacing earlier separate standards."}
+      - {label: Guidance on cyber resilience for FMIs, date: "2016", change_summary: "Supplementary guidance on applying the PFMI to cyber risk, including the two-hour recovery objective for critical operations."}
+    details:
+      scope: Systemically important payment systems, central securities depositories, securities settlement systems, central counterparties and trade repositories.
+      applicability: Applied by national authorities to infrastructures they deem systemically important. FMIs publish disclosure frameworks describing how they observe the principles.
+      relevant_controls:
+        - Settlement finality and money settlement
+        - Credit and liquidity risk management and default procedures
+        - Operational resilience and business continuity
+        - Recovery and orderly wind-down planning
+    sources: [cpmi-iosco-pfmi, bis]
+    related: ["org:cpmi", "org:iosco", "safeguard:settlement-finality", "safeguard:central-clearing", "institution:central-counterparty", "institution:central-securities-depository", "regulation:fsoc-fmu-designation", "course:financial-market-infrastructure"]
+    last_verified: 2026-12-20
+
+  - slug: eu-dora
+    name: EU Digital Operational Resilience Act (DORA)
+    category: International regulation
+    summary: An EU regulation that harmonizes ICT risk management, incident reporting, resilience testing and oversight of critical ICT third-party providers for banks, insurers, investment firms, payment institutions and other EU financial entities.
+    issuing_authority: European Parliament and Council of the European Union
+    jurisdiction: European Union
+    doc_type: regulation
+    publication_date: "2022-12-27"
+    revision_date: null
+    effective_date: "2025-01-17"
+    legal_status: "In force and applicable from 17 January 2025 (Regulation (EU) 2022/2554, entered into force 16 January 2023). Supported by technical standards adopted in 2024-2025. The Commission's November 2025 Digital Omnibus proposal would change how incidents are reported across EU regimes; it was still in the legislative process as of verification and does not yet alter DORA."
+    official_url: "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+    versions:
+      - {label: Published in the Official Journal, date: "2022-12-27", change_summary: "Adopted with a two-year implementation period."}
+      - {label: Application date, date: "2025-01-17", change_summary: "Requirements began to apply to in-scope financial entities; oversight of critical ICT third-party providers followed designation by European Supervisory Authorities."}
+    details:
+      scope: Most EU-regulated financial entities and ICT third-party service providers designated as critical.
+      applicability: Applies proportionately by size and risk profile. U.S. firms are affected through EU subsidiaries and as ICT providers to EU financial entities.
+      relevant_controls:
+        - ICT risk management framework with management body accountability
+        - Major ICT incident classification and reporting
+        - Digital operational resilience testing, including threat-led testing for some firms
+        - Register of ICT third-party arrangements and contract requirements
+        - Information sharing arrangements
+    sources: [eur-lex-dora, eur-lex]
+    related: ["control:third-party-risk-management", "control:regulatory-incident-notification", "control:tabletop-exercises", "guidance:operational-resilience-framework", "guidance:third-party-concentration-risk", "dependency:cloud-services", "course:operational-resilience"]
+    last_verified: 2026-12-20
+
+  - slug: fsoc-fmu-designation
+    name: FSOC designation of systemically important financial market utilities (Dodd-Frank Title VIII)
+    category: U.S. designation program
+    summary: Under Title VIII of the Dodd-Frank Act, the Financial Stability Oversight Council can designate financial market utilities whose failure could threaten financial stability, subjecting them to heightened risk management standards and supervision.
+    issuing_authority: Financial Stability Oversight Council
+    jurisdiction: United States (federal)
+    doc_type: program
+    publication_date: "2011-07-27"
+    revision_date: null
+    effective_date: null
+    legal_status: "Active. FSOC adopted its designation rule on 27 July 2011 and designated eight FMUs on 18 July 2012. Designated FMUs are supervised by the Federal Reserve, SEC or CFTC under Title VIII."
+    official_url: "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/designations"
+    versions:
+      - {label: Designation rule, date: "2011-07-27", change_summary: "Final rule setting criteria, processes and procedures for FMU designation."}
+      - {label: Initial designations, date: "2012-07-18", change_summary: "Designated The Clearing House Payments Company (as operator of CHIPS), CLS Bank International, Chicago Mercantile Exchange, The Depository Trust Company, Fixed Income Clearing Corporation, ICE Clear Credit, National Securities Clearing Corporation and The Options Clearing Corporation."}
+    details:
+      scope: Financial market utilities that manage or operate multilateral systems for transferring, clearing or settling payments, securities or other financial transactions.
+      applicability: Designated FMUs must meet risk management standards, give advance notice of material changes and are subject to examination and enforcement. Some may access Federal Reserve accounts and services.
+      relevant_controls:
+        - Risk management standards aligned with the PFMI
+        - Advance notice and review of material changes
+        - Recovery and wind-down planning
+        - Operational resilience and recovery time objectives
+    sources: [treasury-fsoc-designations, frb-fmu]
+    related: ["BELONGS_TO regulation:dodd-frank-act", "org:fsoc", "org:the-clearing-house", "org:cls-bank", "org:cme-group", "org:dtc", "org:ficc", "org:ice-clear-credit", "org:nscc", "org:options-clearing-corporation", "segment:financial-market-utilities", "regulation:pfmi"]
+    last_verified: 2026-12-20
+
+  - slug: interagency-tprm-guidance
+    name: Interagency Guidance on Third-Party Relationships, Risk Management
+    category: Supervisory guidance
+    summary: 2023 guidance from the Federal Reserve, FDIC and OCC describing how banking organizations should manage risks across the life cycle of third-party relationships, from planning and due diligence to monitoring and termination.
+    issuing_authority: Board of Governors of the Federal Reserve System, FDIC and OCC
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2023-06-09"
+    revision_date: "2026-09-15"
+    effective_date: "2023-06-09"
+    legal_status: "In effect as supervisory guidance (not a regulation). On 11 September 2026 the three agencies, joined by NCUA, proposed new guidance that would rescind and replace the 2023 guidance once finalized; comments closed 16 November 2026. No final replacement was found as of 2026-12-20."
+    official_url: "https://www.federalregister.gov/d/2023-12340"
+    versions:
+      - {label: Final interagency guidance, date: "2023-06-09", change_summary: "Replaced each agency's earlier third-party guidance with a single, principles-based framework covering the relationship life cycle."}
+      - {label: Proposed replacement (not final), date: "2026-09-15", change_summary: "Proposed more tailored, principles-based guidance with NCUA joining; would rescind the 2023 guidance and related supplemental resources once finalized."}
+    details:
+      scope: Banking organizations' business arrangements with third parties, including technology providers, fintech partners and other service providers.
+      applicability: Risk-based and proportionate; expectations scale with the criticality of the activity and the institution's size and complexity. Watch for the final replacement guidance.
+      relevant_controls:
+        - Planning and due diligence for new relationships
+        - Contract negotiation, including audit, data and notification rights
+        - Ongoing monitoring and performance review
+        - Termination and exit planning
+        - Board oversight of critical third parties
+    sources: [fr-tprm-2023, frb-tprm-final-2023, fr-tprm-proposal-2026, frb-tprm-proposal-2026]
+    related: ["control:third-party-risk-management", "control:supply-chain-risk-management", "guidance:third-party-concentration-risk", "dependency:core-processing-providers", "dependency:cloud-services", "org:occ", "org:fdic", "org:federal-reserve-board", "org:ncua", "course:third-party-risk-in-finance"]
+    last_verified: 2026-12-20

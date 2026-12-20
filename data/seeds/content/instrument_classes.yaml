@@ -1,0 +1,113 @@
+# Broad classes of financial instruments used to group the instrument encyclopedia.
+# Educational definitions only; no market sizes are stated here (see the Statistics module).
+table: instrument_classes
+items:
+  - slug: deposits-cash
+    name: Deposits and cash
+    category: Money and near-money
+    summary: Money held in bank and credit union accounts, plus physical currency. Deposits are the form of money most people use every day.
+    details:
+      what_it_is: Claims on a depository institution that can be withdrawn on demand or after a set term, together with banknotes and coins. Demand deposits work as money for payments; savings and time deposits are close substitutes that pay interest. Deposits at insured institutions are protected by FDIC or NCUA insurance up to the standard maximum.
+      examples: [Checking (demand) accounts, Savings and money market deposit accounts, Certificates of deposit, Credit union share accounts, Currency and coin]
+    sources: [fdic-deposit-insurance, frb-z1, applied-insight-editorial]
+    related: ["instrument:demand-deposit", "instrument:savings-deposit", "instrument:certificate-of-deposit", "segment:depository-institutions", "segment:credit-unions", "PROTECTED_BY safeguard:deposit-insurance", "institution:community-bank", "institution:credit-union", "class:payment-instruments", "course:banking-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: loans-credit
+    name: Loans and credit
+    category: Credit
+    summary: Money lent to households, businesses and governments that must be repaid with interest. Loans are the main asset of most banks and the main source of financing for many households and small businesses.
+    details:
+      what_it_is: Bilateral or syndicated credit agreements in which a lender advances funds and a borrower promises repayment on agreed terms. Loans can be secured by collateral such as a home, car or business assets, or unsecured. Unlike bonds, most loans are not traded on organized markets, although many are later sold or pooled into securities.
+      examples: [Residential mortgages, Commercial real estate loans, Commercial and industrial loans, Credit card balances, Auto loans, Student loans, Syndicated and leveraged loans, Interbank loans in the federal funds market]
+    sources: [frb-z1, fdic-sdi, cfpb, applied-insight-editorial]
+    related: ["instrument:residential-mortgage", "instrument:commercial-real-estate-loan", "instrument:commercial-industrial-loan", "instrument:credit-card-credit", "instrument:auto-loan", "instrument:student-loan", "instrument:syndicated-loan", "instrument:federal-funds", "segment:consumer-commercial-credit", "segment:housing-finance", "segment:depository-institutions", "PROTECTED_BY safeguard:risk-based-capital"]
+    last_verified: 2026-12-20
+
+  - slug: fixed-income
+    name: Fixed income
+    category: Securities
+    summary: Bonds and other debt securities that pay investors interest and return principal at maturity. Governments and companies issue them to borrow from many investors at once.
+    details:
+      what_it_is: Tradable debt securities with a defined schedule of interest and principal payments. Prices move inversely to interest rates, and investors are exposed to the issuer's credit risk unless the security is backed by the government. Short-term debt maturing within about a year is often called a money market instrument.
+      examples: [Treasury bills, Treasury notes and bonds, Treasury inflation-protected securities, Municipal bonds, Corporate bonds, Commercial paper, Repurchase agreements as short-term secured funding]
+    sources: [treasury-fiscal-data, sec, frb-z1, applied-insight-editorial]
+    related: ["instrument:treasury-bill", "instrument:treasury-note-bond", "instrument:tips", "instrument:municipal-bond", "instrument:corporate-bond", "instrument:commercial-paper", "instrument:repurchase-agreement", "segment:capital-markets", "org:us-treasury", "org:finra", "incident:treasury-market-stress-2020"]
+    last_verified: 2026-12-20
+
+  - slug: equities
+    name: Equities
+    category: Securities
+    summary: Shares of ownership in a company. Shareholders share in the company's profits through dividends and price changes, and they are the last to be paid if the company fails.
+    details:
+      what_it_is: Securities representing residual ownership claims on a company's assets and earnings. Common stock usually carries voting rights; preferred stock usually has priority for dividends but limited or no voting rights. Public equities trade on exchanges and alternative trading systems and settle through central clearing and depository systems.
+      examples: [Common stock, Preferred stock, American depositary receipts, Shares in real estate investment trusts]
+    sources: [sec, sec-edgar, finra, applied-insight-editorial]
+    related: ["instrument:common-stock", "instrument:preferred-stock", "segment:capital-markets", "institution:securities-exchange", "institution:broker-dealer", "org:nyse", "org:nasdaq", "PROTECTED_BY safeguard:market-circuit-breakers", "course:capital-markets-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: derivatives
+    name: Derivatives
+    category: Derivatives
+    summary: Contracts whose value depends on something else - an interest rate, a stock price, a currency or the credit of a borrower. They are used mainly to hedge risks, and also to speculate.
+    details:
+      what_it_is: Financial contracts that derive their value from an underlying asset, rate, index or event. Futures and listed options trade on exchanges and are centrally cleared; swaps and forwards are traded over the counter, with many standardized swaps now required to be centrally cleared and reported. Derivatives allow large exposures with little up-front cash, so margin and collateral are essential to managing their risks.
+      examples: [Interest rate swaps, Credit default swaps, Futures contracts, Options contracts, Foreign exchange forwards and swaps]
+    sources: [cftc, sec, bis, applied-insight-editorial]
+    related: ["instrument:interest-rate-swap", "instrument:credit-default-swap", "instrument:futures-contract", "instrument:options-contract", "instrument:fx-forward-swap", "REGULATED_BY org:cftc", "institution:central-counterparty", "PROTECTED_BY safeguard:central-clearing", "PROTECTED_BY safeguard:margin-requirements", "REGULATED_BY regulation:dodd-frank-act", "incident:archegos-2021"]
+    last_verified: 2026-12-20
+
+  - slug: securitized-products
+    name: Securitized products
+    category: Securities
+    summary: Securities created by pooling many loans - such as mortgages, auto loans or corporate loans - and selling investors claims on the payments those loans produce.
+    details:
+      what_it_is: Debt securities backed by the cash flows of a pool of underlying assets. A sponsor transfers loans to a special purpose entity that issues securities, often in tranches with different priorities of payment. Securitization turns illiquid loans into tradable securities and moves funding from lenders' balance sheets to capital market investors.
+      examples: [Agency mortgage-backed securities, Private-label mortgage-backed securities, Asset-backed securities backed by auto loans or credit cards, Collateralized loan obligations, Commercial mortgage-backed securities]
+    sources: [sec, fhfa-home, frb-financial-stability-report, applied-insight-editorial]
+    related: ["instrument:agency-mbs", "instrument:asset-backed-security", "instrument:collateralized-loan-obligation", "segment:housing-finance", "segment:consumer-commercial-credit", "institution:government-sponsored-enterprise", "org:fannie-mae", "org:freddie-mac", "org:ginnie-mae", "incident:global-financial-crisis-2008"]
+    last_verified: 2026-12-20
+
+  - slug: pooled-funds
+    name: Pooled investment funds
+    category: Funds
+    summary: Funds that pool money from many investors and invest it according to a stated strategy, giving each investor a proportional share of the results.
+    details:
+      what_it_is: Collective investment vehicles - registered under the Investment Company Act of 1940 or offered privately - in which investors own shares or units whose value reflects the fund's underlying holdings. Pooling provides diversification, professional management and, for open-end funds and ETFs, regular liquidity.
+      examples: [Mutual funds, Exchange-traded funds, Money market funds, Closed-end funds, Private funds such as hedge funds and private equity funds]
+    sources: [sec, ofr, applied-insight-editorial]
+    related: ["instrument:mutual-fund", "instrument:exchange-traded-fund", "instrument:money-market-fund", "segment:investment-management", "institution:asset-manager", "REGULATED_BY org:sec", "class:equities", "class:fixed-income"]
+    last_verified: 2026-12-20
+
+  - slug: insurance-products
+    name: Insurance products
+    category: Insurance
+    summary: Contracts in which an insurer agrees to pay for specified losses, or to provide income, in exchange for premiums. They transfer risk from households and businesses to insurers and reinsurers.
+    details:
+      what_it_is: Contracts of indemnity or benefit regulated mainly by the states. Life policies and annuities manage mortality and longevity risk and long-term savings; property and casualty policies cover damage to property and legal liability; reinsurance transfers risk between insurers; insurance-linked securities transfer catastrophe risk to capital market investors.
+      examples: [Life insurance policies, Annuities, Homeowners and auto insurance, Commercial property and liability insurance, Reinsurance treaties, Catastrophe bonds]
+    sources: [naic, iais, applied-insight-editorial]
+    related: ["instrument:life-insurance-policy", "instrument:annuity", "instrument:property-casualty-policy", "instrument:reinsurance-contract", "instrument:catastrophe-bond", "segment:insurance", "REGULATED_BY org:naic", "PROTECTED_BY safeguard:insurance-guaranty-funds", "institution:life-insurer", "institution:property-casualty-insurer", "institution:reinsurer"]
+    last_verified: 2026-12-20
+
+  - slug: payment-instruments
+    name: Payment instruments
+    category: Payments
+    summary: The tools people and businesses use to move money - checks, cards, ACH transfers, wires and instant payments. Each is a set of rules for instructing a transfer between accounts.
+    details:
+      what_it_is: Means of initiating a transfer of funds from a payer's account to a payee's account, each tied to a payment system with its own rules for authorization, clearing, settlement, returns and disputes. Payment instruments are not investments; they are the channels through which deposits and other money move.
+      examples: [ACH credits and debits, Wire transfers, Debit, credit and prepaid cards, Checks, Instant payments through FedNow and RTP, Payment stablecoins]
+    sources: [frb-payments-study, nacha, frb-fednow, applied-insight-editorial]
+    related: ["instrument:ach-payment", "instrument:wire-transfer", "instrument:payment-card", "instrument:check", "instrument:instant-payment", "instrument:stablecoin", "segment:payment-systems", "REGULATED_BY regulation:regulation-e", "class:deposits-cash", "course:how-payments-work"]
+    last_verified: 2026-12-20
+
+  - slug: digital-assets
+    name: Digital assets
+    category: Emerging
+    summary: Assets that exist as entries on a blockchain or other distributed ledger, including cryptocurrencies, stablecoins and tokenized versions of traditional assets.
+    details:
+      what_it_is: Digital representations of value or rights recorded using cryptography and distributed ledger technology. The class is diverse - from unbacked cryptocurrencies, through payment stablecoins designed to hold a stable value against the dollar, to tokenized deposits, funds and securities issued by regulated institutions. Legal treatment depends on what the asset is and how it is offered.
+      examples: [Payment stablecoins, Tokenized money market fund shares, Tokenized deposits, Cryptocurrencies, Central bank digital currency research prototypes]
+    sources: [bis, fsb, frb-financial-stability-report, congress-gov, applied-insight-editorial]
+    related: ["instrument:stablecoin", "technology:tokenization-dlt", "technology:cbdc-research", "REGULATED_BY regulation:genius-act", "segment:payment-systems", "org:bis", "org:fsb", "course:emerging-technology-in-finance"]
+    last_verified: 2026-12-20

@@ -1,0 +1,405 @@
+# Educational profiles of generic financial institution TYPES - teaching models only. Nothing here describes
+# a real firm. No locations, system configurations, vulnerabilities or security postures are included by design.
+table: institution_types
+sources:
+  - {slug: csbs-home, name: "Conference of State Bank Supervisors", publisher: "Conference of State Bank Supervisors", url: "https://www.csbs.org/", license: "Publisher terms of use", access_method: manual}
+items:
+  - slug: community-bank
+    name: Community bank
+    category: Depository institutions
+    summary: A locally focused bank that takes deposits and makes loans in the communities it serves, often relying on long-standing relationships with households, small businesses and farmers.
+    details:
+      purpose: Provide deposit accounts, loans and payment services to a local or regional customer base, with decisions made close to the customer.
+      economic_role: Community banks are important lenders to small businesses, agriculture and commercial real estate in their markets and are often the main bank in rural and small-town areas.
+      core_services: [Checking, savings and certificates of deposit, Small business and agricultural loans, Residential and commercial real estate lending, Consumer loans, Online and mobile banking, Treasury services for local businesses]
+      primary_regulators: [FDIC, OCC or Federal Reserve depending on charter, State banking departments, CFPB for certain consumer rules]
+      key_systems: [Outsourced core banking system, Online and mobile banking platform, ACH and wire processing, Card processing, Loan origination system]
+      workforce_roles: [Relationship lenders and credit analysts, Branch and customer service staff, Operations and deposit staff, Information security officer, BSA/AML officer, Compliance officer]
+      critical_functions: [Deposit account access, Payment origination and receipt, Lending and loan servicing, Liquidity management]
+      risk_considerations: Concentrations in local real estate and industries, dependence on a small number of technology service providers, limited in-house security staff and key-person risk are common considerations. Smaller institutions face the same threats as large ones with fewer resources.
+      resilience_practices: [Vendor due diligence and contract requirements for core providers, Business continuity and disaster recovery plans tested with providers, Contingency funding plans and pledged collateral, Cross-training to reduce key-person risk, Participation in information sharing through FS-ISAC and state associations]
+      cybersecurity_requirements: [Information security program under GLBA, Notification of qualifying computer-security incidents to the primary federal regulator within 36 hours, Board-approved policies and annual reporting, Multi-factor authentication for customer and administrator access, Tested offline or immutable backups]
+      regulations: [glba, bank-secrecy-act, usa-patriot-act, computer-security-incident-notification-rule, ffiec-it-handbook, interagency-tprm-guidance, regulation-e, nist-csf-2]
+    sources: [fdic-sdi, ffiec-it-handbook, frb-supervision, applied-insight-editorial]
+    related: ["BELONGS_TO segment:depository-institutions", "BELONGS_TO industry:52211", "REGULATED_BY org:fdic", "REGULATED_BY org:occ", "REGULATED_BY org:csbs", "org:icba", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:computer-security-incident-notification-rule", "GUIDED_BY regulation:ffiec-it-handbook", "DEPENDS_ON_CATEGORY dependency:core-processing-providers", "technology:core-banking-system", "threat:ransomware", "threat:business-email-compromise", "control:third-party-risk-management", "PROTECTED_BY safeguard:deposit-insurance"]
+    last_verified: 2026-12-20
+
+  - slug: regional-bank
+    name: Regional bank
+    category: Depository institutions
+    summary: A mid-sized bank operating across several states, offering a broad range of consumer, commercial and wealth services with more scale than a community bank but less global reach than the largest banks.
+    details:
+      purpose: Serve consumers, businesses and institutions across a multi-state region with full-service banking, commercial lending and treasury management.
+      economic_role: Regional banks are major lenders to mid-sized businesses and commercial real estate and important providers of payments and treasury services for regional economies.
+      core_services: [Consumer and business deposits, Commercial and industrial lending, Commercial real estate lending, Mortgages, Treasury and cash management, Wealth management and trust services]
+      primary_regulators: [Federal Reserve for holding companies, OCC, FDIC or Federal Reserve for bank subsidiaries, State regulators, CFPB for larger institutions]
+      key_systems: [Core banking system, Commercial treasury management portals, Payment hub, Fraud and AML monitoring platforms, Risk and regulatory reporting systems]
+      workforce_roles: [Commercial bankers, Treasury management specialists, Risk managers, Security operations analysts, Payments operations staff, Model risk and data teams]
+      critical_functions: [Deposit and payment services, Commercial lending, Treasury management for business clients, Liquidity and interest-rate risk management]
+      risk_considerations: Funding concentration in large uninsured business deposits, interest-rate risk in securities portfolios, commercial real estate exposure and rapid deposit outflows in a digital, social-media-driven environment were all highlighted by the 2023 regional bank stress. Operationally, regional banks are attractive targets for fraud and ransomware.
+      resilience_practices: [Liquidity stress testing and contingency funding plans, Operational readiness to borrow at the discount window, Disaster recovery with geographically separate data centers, Third-party risk management for critical vendors, Sector exercise participation]
+      cybersecurity_requirements: [GLBA information security program, Federal 36-hour incident notification to regulators, FFIEC-aligned controls, Disclosure of material cyber incidents if publicly traded, Fraud monitoring for commercial payments]
+      regulations: [glba, bank-secrecy-act, usa-patriot-act, dodd-frank-act, computer-security-incident-notification-rule, ffiec-it-handbook, interagency-tprm-guidance, basel-iii, sec-cybersecurity-disclosure-rule, nydfs-part-500, nist-csf-2]
+    sources: [frb-supervision, fdic-qbp, ffiec-it-handbook, applied-insight-editorial]
+    related: ["BELONGS_TO segment:depository-institutions", "BELONGS_TO industry:52211", "REGULATED_BY org:federal-reserve-board", "REGULATED_BY org:occ", "REGULATED_BY org:fdic", "REGULATED_BY regulation:basel-iii", "REGULATED_BY regulation:dodd-frank-act", "PROTECTED_BY safeguard:liquidity-coverage-ratio", "PROTECTED_BY safeguard:stress-testing", "incident:svb-regional-bank-stress-2023", "technology:payment-hub", "guidance:contingency-funding-plans", "threat:business-email-compromise"]
+    last_verified: 2026-12-20
+
+  - slug: large-banking-organization
+    name: Large banking organization
+    category: Depository institutions
+    summary: A very large, complex banking group operating across many businesses and often many countries - deposit taking, lending, payments, trading, custody and asset management under one holding company.
+    details:
+      purpose: Provide a full range of banking, markets and payment services to consumers, corporations, governments and other financial institutions, domestically and internationally.
+      economic_role: Large banking organizations are central participants in payment systems, Treasury and derivatives markets, correspondent banking and custody. Their size and interconnectedness mean their failure could threaten financial stability, which is why they face the strictest prudential standards.
+      core_services: [Retail and commercial banking, Corporate and investment banking, Sales and trading, Custody and securities services, Global payments and correspondent banking, Wealth and asset management]
+      primary_regulators: [Federal Reserve, OCC, FDIC, SEC and CFTC for broker-dealer and swap dealer subsidiaries, CFPB, Foreign regulators where they operate]
+      key_systems: [Multiple core and payment platforms, Trading and risk engines, Swift and ISO 20022 payment messaging, Securities settlement and custody platforms, Enterprise security operations centers]
+      workforce_roles: [Traders and sales staff, Payments and settlement operations, Chief information security office teams, Resolution planning staff, Model risk and quantitative analysts, Compliance and sanctions teams]
+      critical_functions: [Payment clearing and settlement, Market making in key markets, Custody, Correspondent banking, Deposit services for millions of customers]
+      risk_considerations: Complexity, interconnectedness and global operations create market, liquidity, operational and cyber risks of systemic importance. These organizations are frequent targets of sophisticated threat actors and denial-of-service attacks, and they depend on many critical third parties.
+      resilience_practices: [Enhanced capital and liquidity standards and supervisory stress testing, Resolution plans (living wills), Operational resilience programs mapping important business services, Cyber recovery and data vaulting, Large-scale sector exercises with regulators and utilities]
+      cybersecurity_requirements: [Board-level cyber oversight, Federal incident notification and SEC disclosure obligations, Compliance with foreign rules such as DORA for EU operations, Extensive third-party risk management, Continuous security monitoring]
+      regulations: [glba, bank-secrecy-act, usa-patriot-act, dodd-frank-act, basel-iii, computer-security-incident-notification-rule, sec-cybersecurity-disclosure-rule, sarbanes-oxley-act, nydfs-part-500, eu-dora, interagency-tprm-guidance, ffiec-it-handbook, nist-csf-2, pci-dss]
+    sources: [frb-supervision, fsb, bcbs, frb-financial-stability-report, applied-insight-editorial]
+    related: ["BELONGS_TO segment:depository-institutions", "segment:capital-markets", "REGULATED_BY org:federal-reserve-board", "REGULATED_BY org:occ", "org:fsb", "org:bcbs", "REGULATED_BY regulation:basel-iii", "REGULATED_BY regulation:eu-dora", "PROTECTED_BY safeguard:resolution-planning", "PROTECTED_BY safeguard:countercyclical-capital-buffer", "PROTECTED_BY safeguard:stress-testing", "guidance:operational-resilience-framework", "guidance:important-business-services", "threat:ddos", "incident:operation-ababil-ddos-2012"]
+    last_verified: 2026-12-20
+
+  - slug: savings-institution
+    name: Savings institution
+    category: Depository institutions
+    summary: A savings bank or savings association (thrift) that historically focused on gathering household savings and making home mortgages, and today offers many of the same services as other banks.
+    details:
+      purpose: Accept household deposits and provide residential mortgage and consumer lending, with a traditional focus on housing finance.
+      economic_role: Savings institutions were the primary U.S. mortgage lenders for much of the twentieth century and remain important mortgage and consumer lenders in many communities. Some are mutually owned by depositors.
+      core_services: [Savings and checking accounts, Residential mortgages, Home equity and consumer loans, Certificates of deposit]
+      primary_regulators: [OCC for federal savings associations, FDIC or state regulators for state savings banks, Federal Reserve for savings and loan holding companies]
+      key_systems: [Core banking system, Mortgage origination and servicing systems, Online banking]
+      workforce_roles: [Mortgage loan officers, Underwriters and processors, Deposit operations staff, Compliance and BSA officers, Information security staff]
+      critical_functions: [Deposit access, Mortgage lending and servicing, Interest-rate risk management]
+      risk_considerations: A concentration in long-term fixed-rate mortgages funded by shorter-term deposits creates interest-rate risk, a central lesson of the savings and loan crisis of the 1980s. Mortgage servicing operations also create operational and cyber exposure.
+      resilience_practices: [Interest-rate risk measurement and limits, Liquidity planning including Federal Home Loan Bank advances, Vendor management for core and servicing providers, Tested backups and incident response]
+      cybersecurity_requirements: [GLBA information security program, Federal 36-hour incident notification, FFIEC-aligned controls, Protection of mortgage borrower data]
+      regulations: [glba, bank-secrecy-act, computer-security-incident-notification-rule, ffiec-it-handbook, interagency-tprm-guidance, regulation-e]
+    sources: [occ, fdic-sdi, applied-insight-editorial]
+    related: ["BELONGS_TO segment:depository-institutions", "segment:housing-finance", "BELONGS_TO industry:52218", "REGULATED_BY org:occ", "REGULATED_BY org:fdic", "org:fhlbanks", "instrument:residential-mortgage", "PROTECTED_BY safeguard:deposit-insurance", "technology:core-banking-system"]
+    last_verified: 2026-12-20
+
+  - slug: credit-union
+    name: Credit union
+    category: Depository institutions
+    summary: A not-for-profit financial cooperative owned by its members, offering savings, loans and payment services and returning earnings to members.
+    details:
+      purpose: Provide affordable financial services to members who share a common bond, governed by a member-elected board.
+      economic_role: Credit unions are significant consumer lenders, especially for auto loans, and provide access to financial services in many workplaces and communities.
+      core_services: [Share savings and share draft accounts, Share certificates, Auto, personal and credit card loans, Mortgages, Member business loans at some credit unions, Financial education]
+      primary_regulators: [NCUA, State credit union regulators, CFPB for the largest credit unions]
+      key_systems: [Core processing platform often provided by a vendor or CUSO, Online and mobile banking, Card processing, Shared branching networks]
+      workforce_roles: [Member service representatives, Loan officers, Operations staff, Information security officer, Compliance and BSA staff, Volunteer board members]
+      critical_functions: [Member account access, Payments, Consumer lending, Liquidity management]
+      risk_considerations: Many credit unions are small and rely heavily on shared service providers, which concentrates operational risk. Consumer lending concentrations tie performance to household finances.
+      resilience_practices: [Vendor and CUSO oversight, Business continuity plans tested with providers, Liquidity access through the NCUA Central Liquidity Facility and other sources, Participation in information sharing]
+      cybersecurity_requirements: [GLBA information security program, Reporting of qualifying cyber incidents to the NCUA, Multi-factor authentication, Tested backups and incident response plans]
+      regulations: [glba, bank-secrecy-act, usa-patriot-act, regulation-e, ffiec-it-handbook, interagency-tprm-guidance, nist-csf-2]
+    sources: [ncua, ffiec-it-handbook, applied-insight-editorial]
+    related: ["BELONGS_TO segment:credit-unions", "BELONGS_TO industry:52213", "REGULATED_BY org:ncua", "REGULATED_BY regulation:glba", "REGULATED_BY regulation:bank-secrecy-act", "PROTECTED_BY safeguard:deposit-insurance", "DEPENDS_ON_CATEGORY dependency:core-processing-providers", "instrument:auto-loan", "instrument:savings-deposit", "threat:third-party-compromise", "control:third-party-risk-management"]
+    last_verified: 2026-12-20
+
+  - slug: life-insurer
+    name: Life insurer
+    category: Insurance
+    summary: An insurance company that sells life insurance, annuities and related products, managing long-term promises to policyholders and investing their premiums for decades.
+    details:
+      purpose: Protect families against the financial impact of death and help people save for and fund retirement income.
+      economic_role: Life insurers are among the largest institutional investors in corporate bonds, commercial mortgages and private credit, providing long-term funding to the economy.
+      core_services: [Term and permanent life insurance, Fixed, indexed and variable annuities, Group life and disability insurance, Pension risk transfer, Retirement plan services]
+      primary_regulators: [State insurance departments, NAIC standards, SEC and FINRA for variable products]
+      key_systems: [Policy administration systems, Actuarial and asset-liability models, Investment management platforms, Claims and customer portals]
+      workforce_roles: [Actuaries, Underwriters, Investment professionals, Claims and policy service staff, Agents and distribution managers, Information security and privacy staff]
+      critical_functions: [Paying death benefits and annuity income, Policy administration, Investment management, Reserve and capital management]
+      risk_considerations: Interest-rate risk, credit risk in investment portfolios, longevity and mortality risk, growth in less liquid private assets, and protection of large volumes of sensitive personal and health information.
+      resilience_practices: [Asset-liability management, Reinsurance, State-required own risk and solvency assessments, Business continuity planning for policy and claims operations, Data protection programs]
+      cybersecurity_requirements: [State insurance data security laws modeled on the NAIC model law, NYDFS Part 500 for New York licensees, GLBA privacy and safeguards obligations, SEC rules for publicly traded insurers]
+      regulations: [glba, nydfs-part-500, sec-cybersecurity-disclosure-rule, bank-secrecy-act, nist-csf-2, sarbanes-oxley-act]
+    sources: [naic, iais, nydfs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:insurance", "BELONGS_TO industry:52411", "REGULATED_BY org:naic", "org:amer-council-life-insurers", "instrument:life-insurance-policy", "instrument:annuity", "instrument:corporate-bond", "PROTECTED_BY safeguard:insurance-risk-based-capital", "PROTECTED_BY safeguard:insurance-guaranty-funds", "technology:policy-administration-system", "threat:data-breach"]
+    last_verified: 2026-12-20
+
+  - slug: property-casualty-insurer
+    name: Property and casualty insurer
+    category: Insurance
+    summary: An insurance company that covers homes, vehicles, businesses and liability, paying claims after accidents, disasters, theft and lawsuits.
+    details:
+      purpose: Protect households and businesses against property damage and legal liability so they can recover from losses.
+      economic_role: P&C insurance underpins lending, commerce and disaster recovery. Its availability and price in high-risk areas affect housing markets and local economies.
+      core_services: [Homeowners and renters insurance, Personal and commercial auto insurance, Commercial property and liability, Workers' compensation, Cyber insurance, Specialty lines]
+      primary_regulators: [State insurance departments, NAIC standards]
+      key_systems: [Policy administration systems, Claims management systems, Catastrophe models, Customer portals and mobile claims apps]
+      workforce_roles: [Underwriters, Claims adjusters, Catastrophe modelers, Actuaries, Special investigations unit staff, Agents and brokers]
+      critical_functions: [Claims payment after catastrophes, Policy issuance and renewal, Underwriting and pricing, Reinsurance management]
+      risk_considerations: Catastrophe losses from severe weather and wildfire, inflation in repair and litigation costs, accumulation of cyber risk across policies and claims fraud. A major regional disaster can strain both finances and claims operations at once.
+      resilience_practices: [Catastrophe modeling and reinsurance programs, Surge plans for claims handling after disasters, Remote and mobile claims capabilities, Business continuity planning]
+      cybersecurity_requirements: [State insurance data security laws, NYDFS Part 500 for New York licensees, GLBA obligations, Secure handling of claims and payment data]
+      regulations: [glba, nydfs-part-500, sec-cybersecurity-disclosure-rule, nist-csf-2, pci-dss]
+    sources: [naic, nydfs, applied-insight-editorial]
+    related: ["BELONGS_TO segment:insurance", "BELONGS_TO industry:52412", "REGULATED_BY org:naic", "instrument:property-casualty-policy", "instrument:reinsurance-contract", "technology:claims-management-system", "guidance:severe-weather-preparedness", "guidance:climate-related-financial-risk", "PROTECTED_BY safeguard:insurance-guaranty-funds", "threat:ransomware"]
+    last_verified: 2026-12-20
+
+  - slug: reinsurer
+    name: Reinsurer
+    category: Insurance
+    summary: A company that insures insurers, taking on part of their risks - especially large and catastrophic ones - and spreading them across a global portfolio.
+    details:
+      purpose: Absorb peak and catastrophe risks from primary insurers and provide capital relief, allowing them to write more coverage.
+      economic_role: Reinsurers spread losses from major disasters across worldwide markets and investors, stabilizing primary insurers' results.
+      core_services: [Treaty and facultative reinsurance, Catastrophe excess-of-loss cover, Life and health reinsurance, Risk modeling and analytics, Insurance-linked securities sponsorship and management]
+      primary_regulators: [State insurance departments, NAIC credit-for-reinsurance standards, Home-country regulators for foreign reinsurers]
+      key_systems: [Catastrophe and exposure models, Contract and treaty administration systems, Claims and accounting systems]
+      workforce_roles: [Reinsurance underwriters, Catastrophe modelers, Actuaries, Claims specialists, Brokers' counterparts and treaty managers]
+      critical_functions: [Paying reinsurance recoveries after major events, Annual renewal capacity, Catastrophe risk modeling]
+      risk_considerations: Correlated catastrophe losses, model uncertainty, counterparty credit exposure and accumulation of cyber and pandemic risks.
+      resilience_practices: [Global diversification, Retrocession and capital market risk transfer, Collateral arrangements, Scenario and stress testing]
+      cybersecurity_requirements: [State data security requirements, Protection of cedents' data, Secure exchange of exposure data with brokers and insurers]
+      regulations: [glba, nydfs-part-500, nist-csf-2]
+    sources: [naic, iais, applied-insight-editorial]
+    related: ["BELONGS_TO segment:insurance", "BELONGS_TO industry:52413", "REGULATED_BY org:naic", "org:iais", "instrument:reinsurance-contract", "instrument:catastrophe-bond", "PROTECTED_BY safeguard:insurance-risk-based-capital", "guidance:climate-related-financial-risk"]
+    last_verified: 2026-12-20
+
+  - slug: broker-dealer
+    name: Broker-dealer
+    category: Capital markets
+    summary: A firm that buys and sells securities for customers (as a broker) and for its own account (as a dealer), underwriting new issues, making markets and providing brokerage accounts.
+    details:
+      purpose: Give investors access to securities markets, help issuers raise capital and provide liquidity by making markets.
+      economic_role: Broker-dealers intermediate trading in stocks, bonds and other securities, underwrite offerings and fund securities inventories through repo. Primary dealers are central to the Treasury market.
+      core_services: [Retail and institutional brokerage, Underwriting, Market making, Prime brokerage, Securities lending and repo, Custody of customer securities]
+      primary_regulators: [SEC, FINRA, State securities regulators, CFTC and NFA for futures activities]
+      key_systems: [Order management and execution systems, Clearing and settlement interfaces, Customer account and custody platforms, Market data and risk systems]
+      workforce_roles: [Registered representatives, Traders, Operations and settlement staff, Compliance and supervision, Risk managers, Cybersecurity staff]
+      critical_functions: [Customer order execution, Clearing and settlement, Safekeeping customer assets, Market making]
+      risk_considerations: Market and liquidity risk, counterparty risk, operational risk from automated trading, protection of customer assets and data, and dependence on clearing firms and market utilities.
+      resilience_practices: [Net capital and customer protection rules, Business continuity plans required by FINRA, Pre-trade risk controls under the market access rule, Disaster recovery testing with utilities and exchanges]
+      cybersecurity_requirements: [Regulation S-P safeguards and incident response with customer notification, Identity theft red flags programs, SEC disclosure rules if publicly traded, FINRA cybersecurity guidance]
+      regulations: [regulation-s-p, sec-cybersecurity-disclosure-rule, bank-secrecy-act, usa-patriot-act, glba, nydfs-part-500, nist-csf-2]
+    sources: [sec, finra, sipc-home, applied-insight-editorial]
+    related: ["BELONGS_TO segment:capital-markets", "BELONGS_TO industry:52315", "REGULATED_BY org:sec", "REGULATED_BY org:finra", "org:sifma", "PROTECTED_BY safeguard:customer-asset-protection", "technology:order-management-system", "instrument:common-stock", "instrument:repurchase-agreement", "incident:knight-capital-2012", "threat:account-takeover"]
+    last_verified: 2026-12-20
+
+  - slug: securities-exchange
+    name: Securities exchange
+    category: Capital markets
+    summary: A regulated marketplace where buy and sell orders for stocks, options or other securities are matched under transparent rules, producing public prices.
+    details:
+      purpose: Provide fair, orderly and transparent trading, listing services for companies and public price information.
+      economic_role: Exchanges concentrate liquidity, support price discovery and enable companies to raise capital through public listings. U.S. national securities exchanges are also self-regulatory organizations.
+      core_services: [Order matching, Company listings, Market data distribution, Trading rules and surveillance, Connectivity and colocation services]
+      primary_regulators: [SEC, CFTC for futures exchanges]
+      key_systems: [Matching engines, Market data feeds, Surveillance systems, Member connectivity networks]
+      workforce_roles: [Market operations staff, Surveillance analysts, Listings staff, Software and network engineers, Regulatory staff]
+      critical_functions: [Continuous trading during market hours, Opening and closing auctions, Market data dissemination, Circuit breaker implementation]
+      risk_considerations: Software errors, capacity shortfalls, cyberattacks and connectivity failures can halt trading or create disorderly prices. Exchanges are interconnected with brokers, utilities and market data systems.
+      resilience_practices: [Regulation SCI systems compliance, Backup trading facilities and failover testing, Industry-wide business continuity testing, Market-wide circuit breakers and trading halts]
+      cybersecurity_requirements: [Regulation SCI security standards and event notification, SEC disclosure rules for public exchange operators, Monitoring of member connectivity]
+      regulations: [regulation-sci, sec-cybersecurity-disclosure-rule, dodd-frank-act, nist-csf-2]
+    sources: [sec, cftc, applied-insight-editorial]
+    related: ["BELONGS_TO segment:capital-markets", "BELONGS_TO industry:52321", "REGULATED_BY org:sec", "org:nyse", "org:nasdaq", "org:cboe-global-markets", "REGULATED_BY regulation:regulation-sci", "technology:matching-engine", "technology:market-data-platform", "PROTECTED_BY safeguard:market-circuit-breakers", "incident:flash-crash-2010", "incident:september-11-market-closure-2001", "incident:superstorm-sandy-closure-2012"]
+    last_verified: 2026-12-20
+
+  - slug: alternative-trading-system
+    name: Alternative trading system
+    category: Capital markets
+    summary: A trading venue operated by a broker-dealer that matches buyers and sellers of securities without being registered as an exchange - including dark pools and many electronic bond platforms.
+    details:
+      purpose: Offer alternative ways to trade securities, such as anonymous block trading or electronic trading in fixed income.
+      economic_role: ATSs add competition among venues and serve specific needs, such as minimizing market impact for large orders. They are part of the fragmented U.S. equity and fixed income market structure.
+      core_services: [Order matching under venue rules, Block and anonymous trading, Electronic fixed income trading, Trade reporting]
+      primary_regulators: [SEC under Regulation ATS, FINRA]
+      key_systems: [Matching engines, Order and connectivity gateways, Trade reporting interfaces]
+      workforce_roles: [Venue operations staff, Compliance and surveillance, Engineers, Sales and client coverage]
+      critical_functions: [Order matching, Fair access and confidentiality of subscriber information, Trade reporting]
+      risk_considerations: Operational errors, confidentiality of subscriber orders and conflicts of interest with the operator's other businesses. Larger ATSs are subject to Regulation SCI.
+      resilience_practices: [Capacity planning and testing, Failover arrangements, Written safeguards for subscriber information]
+      cybersecurity_requirements: [Regulation SCI for qualifying ATSs, Regulation S-P safeguards, Access controls protecting confidential trading information]
+      regulations: [regulation-sci, regulation-s-p, nist-csf-2]
+    sources: [sec, finra, applied-insight-editorial]
+    related: ["BELONGS_TO segment:capital-markets", "BELONGS_TO industry:52391", "REGULATED_BY org:sec", "REGULATED_BY org:finra", "institution:broker-dealer", "institution:securities-exchange", "technology:matching-engine", "REGULATED_BY regulation:regulation-sci"]
+    last_verified: 2026-12-20
+
+  - slug: central-counterparty
+    name: Central counterparty
+    category: Financial market utilities
+    summary: A clearing house that steps between the buyer and seller of a trade, becoming the counterparty to each, so that one firm's failure does not cascade to others.
+    details:
+      purpose: Reduce counterparty risk and the amount of collateral and liquidity the market needs by novating, netting and guaranteeing trades among members.
+      economic_role: CCPs sit at the center of securities, futures, options and swaps markets. Post-2008 reforms required central clearing of many standardized derivatives, increasing their systemic importance.
+      core_services: [Trade novation and netting, Margin calculation and collection, Default management, Settlement instructions, Collateral management]
+      primary_regulators: [SEC for securities clearing agencies, CFTC for derivatives clearing organizations, Federal Reserve for designated FMUs' risk management standards]
+      key_systems: [Clearing and risk engines, Margin and collateral systems, Member connectivity, Settlement interfaces to depositories and payment systems]
+      workforce_roles: [Risk managers and quants, Clearing operations staff, Default management teams, Treasury and collateral staff, Cybersecurity and resilience staff]
+      critical_functions: [Daily margin calls and settlement, Default management, Netting of member obligations]
+      risk_considerations: Credit risk from members, liquidity risk in paying out settlements, procyclical margin increases in stress, operational and cyber risk, and the difficulty of substituting a CCP if it fails.
+      resilience_practices: [Default waterfalls and default fund sizing, Recovery and wind-down planning, Geographically separated backup sites with rapid recovery objectives, Default management fire drills with members]
+      cybersecurity_requirements: [PFMI operational risk and cyber resilience expectations, Regulation SCI for SEC-registered clearing agencies, CFTC system safeguards rules]
+      regulations: [pfmi, fsoc-fmu-designation, dodd-frank-act, regulation-sci, nist-csf-2]
+    sources: [frb-fmu, cpmi-iosco-pfmi, sec, cftc, applied-insight-editorial]
+    related: ["BELONGS_TO segment:financial-market-utilities", "org:nscc", "org:ficc", "org:options-clearing-corporation", "org:ice-clear-credit", "org:cme-group", "REGULATED_BY regulation:pfmi", "REGULATED_BY regulation:fsoc-fmu-designation", "PROTECTED_BY safeguard:central-clearing", "PROTECTED_BY safeguard:margin-requirements", "technology:risk-engines", "DEPENDS_ON_CATEGORY dependency:collateral", "course:financial-market-infrastructure"]
+    last_verified: 2026-12-20
+
+  - slug: central-securities-depository
+    name: Central securities depository
+    category: Financial market utilities
+    summary: An institution that holds securities in electronic form and records who owns them, so that ownership can change hands by book entry rather than by moving paper certificates.
+    details:
+      purpose: Immobilize or dematerialize securities, maintain ownership records for participants and settle securities transfers, usually delivery versus payment.
+      economic_role: CSDs make high-volume securities settlement possible and provide asset servicing such as distributing dividends and interest. In the United States, a private depository holds most equities and corporate and municipal bonds, while Fedwire Securities serves as the depository for Treasury and many agency securities.
+      core_services: [Securities safekeeping, Book-entry transfer, Delivery-versus-payment settlement, Asset servicing and corporate actions, New issue eligibility]
+      primary_regulators: [SEC, Federal Reserve for designated FMU standards]
+      key_systems: [Securities settlement systems, Participant connectivity, Asset servicing platforms]
+      workforce_roles: [Settlement operations staff, Asset servicing staff, Risk managers, Engineers and resilience staff]
+      critical_functions: [End-of-day settlement, Accurate ownership records, Payment of income to investors]
+      risk_considerations: Operational and cyber risk to ownership records, settlement liquidity risk and concentration - there is no easy substitute for the depository.
+      resilience_practices: [Data integrity controls and reconciliation, Backup sites and recovery testing, Industry-wide testing with participants]
+      cybersecurity_requirements: [PFMI expectations, Regulation SCI, Strong integrity controls for ownership records]
+      regulations: [pfmi, fsoc-fmu-designation, regulation-sci, dodd-frank-act, nist-csf-2]
+    sources: [frb-fmu, frb-fedwire-securities, dtcc-home, cpmi-iosco-pfmi, applied-insight-editorial]
+    related: ["BELONGS_TO segment:financial-market-utilities", "org:dtc", "org:dtcc", "org:federal-reserve-banks", "technology:securities-settlement-system", "REGULATED_BY regulation:pfmi", "PROTECTED_BY safeguard:settlement-finality", "instrument:common-stock", "instrument:corporate-bond"]
+    last_verified: 2026-12-20
+
+  - slug: asset-manager
+    name: Asset manager
+    category: Investment management
+    summary: A firm that invests money on behalf of clients - through mutual funds, ETFs, separately managed accounts or private funds - according to agreed strategies and fiduciary duties.
+    details:
+      purpose: Manage portfolios for individuals and institutions to meet their investment goals.
+      economic_role: Asset managers direct large pools of savings into stocks, bonds and other assets and are major participants in capital markets and funding markets.
+      core_services: [Mutual fund and ETF management, Separately managed accounts, Retirement and target-date strategies, Private funds and alternatives, Investment research]
+      primary_regulators: [SEC under the Investment Advisers Act and Investment Company Act, Department of Labor for retirement plan assets, CFTC for commodity pool operators]
+      key_systems: [Portfolio and order management systems, Risk and analytics platforms, Fund accounting and transfer agency (often outsourced), Client reporting portals]
+      workforce_roles: [Portfolio managers, Research analysts, Traders, Fund operations staff, Compliance officers, Technology and data teams]
+      critical_functions: [Daily fund valuation, Trade execution, Meeting redemptions, Client reporting]
+      risk_considerations: Liquidity mismatch in open-end funds, reliance on custodians, administrators and data vendors, and protection of client data. Client assets are generally held by separate custodians.
+      resilience_practices: [Liquidity risk management programs, Business continuity and pricing contingency plans, Oversight of fund service providers, Valuation fallback procedures]
+      cybersecurity_requirements: [Regulation S-P safeguards and incident response, SEC disclosure rules if publicly traded, Vendor oversight for outsourced fund services]
+      regulations: [regulation-s-p, sec-cybersecurity-disclosure-rule, glba, nydfs-part-500, nist-csf-2]
+    sources: [sec, ofr, applied-insight-editorial]
+    related: ["BELONGS_TO segment:investment-management", "BELONGS_TO industry:52394", "REGULATED_BY org:sec", "instrument:mutual-fund", "instrument:exchange-traded-fund", "instrument:money-market-fund", "technology:order-management-system", "DEPENDS_ON_CATEGORY dependency:market-and-reference-data", "threat:third-party-compromise"]
+    last_verified: 2026-12-20
+
+  - slug: payment-processor
+    name: Payment processor
+    category: Payments
+    summary: A company that handles the technical work of moving card, ACH or other electronic payments for banks and merchants - authorizing, routing, clearing and reporting transactions.
+    details:
+      purpose: Enable merchants to accept payments and banks to issue cards and move money by providing processing infrastructure as a service.
+      economic_role: Processors connect millions of merchants and many issuers to card networks and other rails. Because a few processors serve many institutions, they are important concentration points in the payment system.
+      core_services: [Merchant acquiring and acceptance, Issuer card processing, ACH and payout processing, Payment gateways for e-commerce, Fraud screening and tokenization services]
+      primary_regulators: [Bank regulators through technology service provider examinations, State money transmitter regulators where applicable, CFPB and FTC for consumer protection, Card network rules]
+      key_systems: [Card authorization platforms, Payment gateways, Settlement and reconciliation systems, Tokenization and hardware security modules, Fraud analytics]
+      workforce_roles: [Payments engineers, Operations and reconciliation staff, Fraud analysts, PCI compliance staff, Client implementation teams]
+      critical_functions: [Real-time card authorization, Settlement and funding of merchants, Fraud screening]
+      risk_considerations: Outages that stop payment acceptance across many merchants, theft of card data, fraud and dependence on networks and cloud providers.
+      resilience_practices: [Active-active processing sites, Stand-in authorization arrangements, Incident communication plans with clients, Regular disaster recovery testing]
+      cybersecurity_requirements: [PCI DSS compliance, Bank service provider incident notification obligations, FTC Safeguards Rule for nonbank providers, Encryption and tokenization of card data]
+      regulations: [pci-dss, glba, ftc-safeguards-rule, computer-security-incident-notification-rule, bank-secrecy-act, interagency-tprm-guidance, regulation-e]
+    sources: [pci-ssc, ffiec-it-handbook, frb-payments-study, applied-insight-editorial]
+    related: ["BELONGS_TO segment:payment-systems", "BELONGS_TO industry:52232", "REGULATED_BY regulation:pci-dss", "REGULATED_BY regulation:ftc-safeguards-rule", "org:pci-ssc", "technology:card-authorization-platform", "technology:hardware-security-modules", "instrument:payment-card", "threat:data-breach", "threat:atm-and-card-fraud", "guidance:payment-system-contingency"]
+    last_verified: 2026-12-20
+
+  - slug: card-network
+    name: Card network
+    category: Payments
+    summary: A company that operates the rules and technology connecting card issuers, acquirers and merchants, so that a card issued by one bank can be used at millions of merchants served by other banks.
+    details:
+      purpose: Provide the network, operating rules, brand and settlement framework for debit, credit and prepaid card payments.
+      economic_role: Card networks enable universal card acceptance and set interchange and security standards that shape the economics and security of consumer payments.
+      core_services: [Authorization switching, Clearing and settlement coordination, Network rules and dispute frameworks, Tokenization services, Fraud and risk services]
+      primary_regulators: [Federal Reserve for debit interchange and routing rules, Bank regulators' oversight of member institutions, Antitrust and consumer protection authorities]
+      key_systems: [Global authorization networks, Clearing and settlement platforms, Token vaults, Fraud scoring systems]
+      workforce_roles: [Network operations engineers, Fraud and risk analysts, Rules and compliance staff, Security operations staff]
+      critical_functions: [Real-time authorization switching, Daily clearing and settlement, Fraud scoring]
+      risk_considerations: Network outages affect consumers and merchants widely, and networks are high-profile targets for denial-of-service and fraud.
+      resilience_practices: [Geographically distributed processing centers, Stand-in processing for issuers, Industry security standards through EMVCo and PCI SSC]
+      cybersecurity_requirements: [PCI DSS and network security rules for participants, EMV and tokenization standards, Continuous fraud monitoring]
+      regulations: [pci-dss, glba, nist-csf-2, sec-cybersecurity-disclosure-rule]
+    sources: [pci-ssc, frb-payments-study, applied-insight-editorial]
+    related: ["BELONGS_TO segment:payment-systems", "BELONGS_TO industry:52232", "org:visa", "org:mastercard", "org:emvco", "org:pci-ssc", "instrument:payment-card", "technology:card-authorization-platform", "REGULATED_BY regulation:pci-dss", "threat:atm-and-card-fraud", "threat:ddos"]
+    last_verified: 2026-12-20
+
+  - slug: money-services-business
+    name: Money services business
+    category: Payments
+    summary: A nonbank business that transmits money, cashes checks, exchanges currency or issues prepaid access - including remittance companies and many digital wallet providers.
+    details:
+      purpose: Provide payment, remittance and cash services, often to customers who need fast transfers, cross-border payments or alternatives to bank accounts.
+      economic_role: Money services businesses carry remittances that support families across borders and provide everyday financial services in many communities.
+      core_services: [Domestic and international money transmission, Check cashing, Currency exchange, Prepaid access, Digital wallets]
+      primary_regulators: [State money transmitter regulators, FinCEN registration and BSA compliance, CFPB for remittance transfer rules, IRS examinations for BSA compliance]
+      key_systems: [Transfer and payout platforms, Agent and partner networks, Sanctions screening and AML monitoring, Mobile apps]
+      workforce_roles: [Compliance and BSA officers, Agent network managers, Customer support, Fraud analysts, Engineers]
+      critical_functions: [Sending and paying out transfers, Sanctions screening, Fraud prevention, Safeguarding customer funds]
+      risk_considerations: Money laundering and sanctions risk, scams that use transfers to move victims' money, reliance on bank partners and agents, and consumer protection obligations.
+      resilience_practices: [Diverse banking relationships, Agent oversight programs, Business continuity planning, Customer fraud education]
+      cybersecurity_requirements: [FTC Safeguards Rule, State cybersecurity requirements including NYDFS Part 500 for New York licensees, Customer authentication and fraud monitoring]
+      regulations: [bank-secrecy-act, usa-patriot-act, glba, ftc-safeguards-rule, regulation-e, nydfs-part-500, genius-act]
+    sources: [fincen, cfpb, ftc, csbs-home, applied-insight-editorial]
+    related: ["BELONGS_TO segment:payment-systems", "BELONGS_TO industry:52232", "BELONGS_TO industry:52239", "REGULATED_BY org:fincen", "REGULATED_BY org:csbs", "REGULATED_BY regulation:bank-secrecy-act", "REGULATED_BY regulation:ftc-safeguards-rule", "technology:aml-transaction-monitoring", "threat:authorized-push-payment-fraud", "instrument:wire-transfer", "course:aml-fundamentals"]
+    last_verified: 2026-12-20
+
+  - slug: nonbank-lender
+    name: Nonbank lender
+    category: Credit
+    summary: A company that makes loans without taking deposits - such as mortgage companies, auto and consumer finance companies, and small-business lenders - funding itself through credit lines, securitization or investors.
+    details:
+      purpose: Provide credit to households and businesses, often specializing in particular products or customer segments.
+      economic_role: Nonbank lenders originate and service a large share of U.S. mortgages and are important in auto, consumer and small-business credit.
+      core_services: [Mortgage origination and servicing, Auto and equipment finance, Personal and installment loans, Small-business lending, Loan servicing]
+      primary_regulators: [State licensing regulators, CFPB, FTC, FHFA and Ginnie Mae requirements for mortgage companies that sell to or service for them]
+      key_systems: [Loan origination systems, Servicing platforms, Credit decisioning models, Payment processing]
+      workforce_roles: [Loan officers and underwriters, Servicing and collections staff, Capital markets and funding staff, Compliance staff, Data scientists]
+      critical_functions: [Loan origination, Payment collection and remittance to investors, Escrow management, Loss mitigation]
+      risk_considerations: Funding and liquidity risk when warehouse lines or securitization markets tighten, servicing advance obligations, credit risk and operational and cyber risk with sensitive borrower data.
+      resilience_practices: [Diverse funding sources, Liquidity planning for servicing advances, Vendor management, Business continuity planning]
+      cybersecurity_requirements: [FTC Safeguards Rule including notification of qualifying security events to the FTC, State cybersecurity requirements including NYDFS Part 500, Protection of borrower data under GLBA]
+      regulations: [glba, ftc-safeguards-rule, bank-secrecy-act, nydfs-part-500, dodd-frank-act, nist-csf-2]
+    sources: [cfpb, ftc, fhfa-home, csbs-home, applied-insight-editorial]
+    related: ["BELONGS_TO segment:consumer-commercial-credit", "BELONGS_TO segment:housing-finance", "BELONGS_TO industry:52229", "REGULATED_BY org:cfpb", "REGULATED_BY org:ftc", "REGULATED_BY org:csbs", "REGULATED_BY regulation:ftc-safeguards-rule", "instrument:residential-mortgage", "instrument:auto-loan", "threat:data-breach", "threat:ransomware"]
+    last_verified: 2026-12-20
+
+  - slug: fintech-platform
+    name: Fintech platform
+    category: Financial technology
+    summary: A technology company that delivers financial services through apps and software - such as digital banking, payments, lending, investing or data aggregation - often in partnership with licensed banks.
+    details:
+      purpose: Offer financial products through digital-first experiences, or provide technology that other financial institutions use.
+      economic_role: Fintech firms expand access and competition, push incumbents to modernize and increasingly embed financial services in non-financial apps.
+      core_services: [Digital accounts offered with partner banks, Payments and peer-to-peer transfers, Online lending, Robo-advice and brokerage apps, Data aggregation and open banking connections]
+      primary_regulators: [Depends on activity - state licensing, CFPB, FTC, SEC and FINRA for investing, and bank regulators through partner bank oversight]
+      key_systems: [Cloud-native application platforms, Open banking APIs, Identity verification services, Fraud analytics]
+      workforce_roles: [Software engineers, Product managers, Compliance and risk staff, Fraud and trust-and-safety analysts, Partner bank relationship managers]
+      critical_functions: [Customer account access, Payment initiation, Reconciliation of customer funds with partner banks]
+      risk_considerations: Third-party and partner-bank dependencies, reconciliation of pooled customer funds, fraud and identity risks, rapid growth outpacing controls and API security.
+      resilience_practices: [Clear allocation of responsibilities with partner banks, Accurate ledgers and daily reconciliation, Cloud resilience architecture, Incident response plans coordinated with partners]
+      cybersecurity_requirements: [FTC Safeguards Rule or equivalent, Partner bank and regulator third-party requirements, Secure API design and authentication, PCI DSS where card data is handled]
+      regulations: [glba, ftc-safeguards-rule, cfpb-section-1033-rule, interagency-tprm-guidance, bank-secrecy-act, regulation-e, pci-dss, nist-csf-2]
+    sources: [cfpb, ftc, treasury-cloud-report, applied-insight-editorial]
+    related: ["BELONGS_TO segment:consumer-commercial-credit", "segment:payment-systems", "technology:open-banking-apis", "technology:embedded-finance", "technology:cloud-infrastructure", "REGULATED_BY regulation:cfpb-section-1033-rule", "REGULATED_BY regulation:interagency-tprm-guidance", "control:api-security", "threat:account-takeover", "category:financial-technology-vendors"]
+    last_verified: 2026-12-20
+
+  - slug: government-sponsored-enterprise
+    name: Government-sponsored enterprise
+    category: Housing finance
+    summary: A privately owned financial company created by Congress to support a particular kind of lending - most prominently Fannie Mae and Freddie Mac in housing finance, and the Federal Home Loan Banks.
+    details:
+      purpose: Provide liquidity and stability to targeted credit markets, especially residential mortgages, by purchasing and guaranteeing loans or lending to member institutions.
+      economic_role: The housing GSEs guarantee a large share of U.S. mortgages through mortgage-backed securities, supporting the availability of long-term fixed-rate mortgages. The Federal Home Loan Banks provide advances that are a key liquidity source for member banks, credit unions and insurers.
+      core_services: [Purchasing and securitizing conforming mortgages, Guaranteeing timely payment on mortgage-backed securities, Multifamily financing, Advances to member institutions]
+      primary_regulators: [Federal Housing Finance Agency, which also acts as conservator of Fannie Mae and Freddie Mac]
+      key_systems: [Loan delivery and securitization platforms, Automated underwriting systems, Servicer oversight systems, Treasury and funding systems]
+      workforce_roles: [Credit risk managers, Capital markets staff, Servicer oversight teams, Technology and cybersecurity staff, Model risk staff]
+      critical_functions: [Daily loan purchase and securitization, Payments to MBS investors, Advances to members, Servicer oversight]
+      risk_considerations: Concentration of mortgage credit risk, interest-rate risk, operational dependence on lenders and servicers, and systemic importance to the housing market.
+      resilience_practices: [FHFA supervision and capital requirements, Counterparty risk management for lenders and servicers, Business continuity planning, Credit risk transfer to private investors]
+      cybersecurity_requirements: [FHFA supervisory expectations, Third-party oversight of sellers and servicers, Protection of borrower data, Federal guidance such as NIST frameworks]
+      regulations: [dodd-frank-act, glba, interagency-tprm-guidance, nist-csf-2, sec-cybersecurity-disclosure-rule]
+    sources: [fhfa-home, ginnie-mae-home, applied-insight-editorial]
+    related: ["BELONGS_TO segment:housing-finance", "REGULATED_BY org:fhfa", "org:fannie-mae", "org:freddie-mac", "org:fhlbanks", "org:ginnie-mae", "instrument:agency-mbs", "instrument:residential-mortgage", "incident:global-financial-crisis-2008", "category:real-estate-finance-services"]
+    last_verified: 2026-12-20

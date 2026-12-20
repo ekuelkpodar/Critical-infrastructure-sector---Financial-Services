@@ -1,0 +1,152 @@
+# Source registry, dataset registry and metric definitions.
+# Every statistical observation and every content record must reference a slug defined here
+# (content files may define additional sources in their own top-level `sources:` list).
+sources:
+  - {slug: "fdic-bankfind", name: "FDIC BankFind Suite API", publisher: "Federal Deposit Insurance Corporation", url: "https://api.fdic.gov/banks/docs/", license: "U.S. Government work (public domain)", access_method: "api", notes: "Keyless public API at api.fdic.gov/banks (verified 2026-12-20)."}
+  - {slug: "fdic-sdi", name: "Statistics on Depository Institutions", publisher: "Federal Deposit Insurance Corporation", url: "https://www.fdic.gov/analysis/statistics-depository-institutions", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fdic-failed-banks", name: "Bank Failures and Assistance Data", publisher: "Federal Deposit Insurance Corporation", url: "https://www.fdic.gov/bank-failures", license: "U.S. Government work (public domain)", access_method: "api", notes: "Failure records served by the BankFind failures endpoint; aggregated to national annual totals before storage."}
+  - {slug: "fdic-qbp", name: "Quarterly Banking Profile", publisher: "Federal Deposit Insurance Corporation", url: "https://www.fdic.gov/analysis/quarterly-banking-profile", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fdic-deposit-insurance", name: "Deposit Insurance", publisher: "Federal Deposit Insurance Corporation", url: "https://www.fdic.gov/resources/deposit-insurance", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "bls-ces", name: "Current Employment Statistics", publisher: "U.S. Bureau of Labor Statistics", url: "https://www.bls.gov/ces/", license: "U.S. Government work (public domain)", access_method: "api", notes: "BLS Public Data API v1 (no key; 10-year window, 25 queries per day)."}
+  - {slug: "census-cbp", name: "County Business Patterns", publisher: "U.S. Census Bureau", url: "https://www.census.gov/programs-surveys/cbp.html", license: "U.S. Government work (public domain)", access_method: "bulk_download", notes: "State and U.S. complete files downloaded from www2.census.gov/programs-surveys/cbp/datasets/."}
+  - {slug: "census-naics", name: "North American Industry Classification System (2022)", publisher: "U.S. Census Bureau", url: "https://www.census.gov/naics/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "treasury-fiscal-data", name: "Fiscal Data (Debt to the Penny; Average Interest Rates on U.S. Treasury Securities)", publisher: "U.S. Department of the Treasury, Bureau of the Fiscal Service", url: "https://fiscaldata.treasury.gov/api-documentation/", license: "U.S. Government work (public domain)", access_method: "api", notes: "Keyless REST API at api.fiscaldata.treasury.gov."}
+  - {slug: "frb-fedwire-funds", name: "Fedwire Funds Service annual statistics", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/fedfunds_ann.htm", license: "U.S. Government work (public domain)", access_method: "bulk_download", notes: "HTML statistics tables; parsed by the frb_payments adapter."}
+  - {slug: "frb-fedach", name: "FedACH Services annual statistics", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/fedach_yearlycomm.htm", license: "U.S. Government work (public domain)", access_method: "bulk_download"}
+  - {slug: "frb-fedwire-securities", name: "Fedwire Securities Service annual statistics", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/fedsecs_ann.htm", license: "U.S. Government work (public domain)", access_method: "bulk_download"}
+  - {slug: "frb-check", name: "Check Services annual statistics", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/check_commcheckcolannual.htm", license: "U.S. Government work (public domain)", access_method: "bulk_download"}
+  - {slug: "frb-payments-study", name: "Federal Reserve Payments Study", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/fr-payments-study.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-financial-stability-report", name: "Financial Stability Report", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/publications/financial-stability-report.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-supervision", name: "Supervision and Regulation", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/supervisionreg.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-fmu", name: "Designated Financial Market Utilities", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/paymentsystems/designated_fmu_about.htm", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-fednow", name: "FedNow Service", publisher: "Federal Reserve Financial Services", url: "https://www.frbservices.org/financial-services/fednow", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "frb-z1", name: "Financial Accounts of the United States (Z.1)", publisher: "Board of Governors of the Federal Reserve System", url: "https://www.federalreserve.gov/releases/z1/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fred", name: "FRED Economic Data", publisher: "Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/", license: "FRED terms of use (series-specific)", access_method: "api_key_required", notes: "Keyless CSV download was refused (HTTP 403) from the authoring environment on 2026-12-20; not ingested."}
+  - {slug: "ncua", name: "National Credit Union Administration data", publisher: "National Credit Union Administration", url: "https://ncua.gov/analysis/credit-union-corporate-call-report-data", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "occ", name: "Office of the Comptroller of the Currency", publisher: "Office of the Comptroller of the Currency", url: "https://www.occ.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "sec", name: "U.S. Securities and Exchange Commission", publisher: "U.S. Securities and Exchange Commission", url: "https://www.sec.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "sec-edgar", name: "EDGAR", publisher: "U.S. Securities and Exchange Commission", url: "https://www.sec.gov/edgar", license: "U.S. Government work (public domain)", access_method: "api"}
+  - {slug: "cftc", name: "Commodity Futures Trading Commission", publisher: "Commodity Futures Trading Commission", url: "https://www.cftc.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cfpb", name: "Consumer Financial Protection Bureau", publisher: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fincen", name: "Financial Crimes Enforcement Network", publisher: "Financial Crimes Enforcement Network", url: "https://www.fincen.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "treasury-ocip", name: "Office of Cybersecurity and Critical Infrastructure Protection (OCCIP), Office of Financial Institutions", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/about/offices/domestic-finance/financial-institutions", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "treasury-cloud-report", name: "The Financial Services Sector's Adoption of Cloud Services (2023)", publisher: "U.S. Department of the Treasury", url: "https://home.treasury.gov/news/press-releases/jy1252", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fsoc-annual-report", name: "FSOC Annual Report", publisher: "Financial Stability Oversight Council", url: "https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/fsoc/studies-and-reports/annual-reports", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "ofr", name: "Office of Financial Research", publisher: "Office of Financial Research", url: "https://www.financialresearch.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "ffiec-it-handbook", name: "FFIEC IT Examination Handbook InfoBase", publisher: "Federal Financial Institutions Examination Council", url: "https://ithandbook.ffiec.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "ffiec", name: "Federal Financial Institutions Examination Council", publisher: "Federal Financial Institutions Examination Council", url: "https://www.ffiec.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cisa-financial-sector", name: "Financial Services Sector", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/financial-services-sector", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cisa-sectors", name: "Critical Infrastructure Sectors", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cisa-cpg", name: "Cross-Sector Cybersecurity Performance Goals", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cisa-stopransomware", name: "StopRansomware Guide", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/stopransomware", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "cisa-circia", name: "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA)", publisher: "Cybersecurity and Infrastructure Security Agency", url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fbi-ic3", name: "Internet Crime Complaint Center", publisher: "Federal Bureau of Investigation", url: "https://www.ic3.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "ftc", name: "Federal Trade Commission", publisher: "Federal Trade Commission", url: "https://www.ftc.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-csf-2", name: "Cybersecurity Framework 2.0", publisher: "National Institute of Standards and Technology", url: "https://www.nist.gov/cyberframework", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-61", name: "SP 800-61 Rev. 3, Incident Response Recommendations", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-53", name: "SP 800-53 Rev. 5, Security and Privacy Controls", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-207", name: "SP 800-207, Zero Trust Architecture", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/207/final", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-sp-800-63", name: "SP 800-63, Digital Identity Guidelines", publisher: "National Institute of Standards and Technology", url: "https://pages.nist.gov/800-63-4/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "nist-pqc", name: "Post-Quantum Cryptography", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/projects/post-quantum-cryptography", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "mitre-attack", name: "MITRE ATT&CK (defensive knowledge base)", publisher: "The MITRE Corporation", url: "https://attack.mitre.org/", license: "MITRE ATT&CK terms of use", access_method: "manual"}
+  - {slug: "fs-isac", name: "FS-ISAC", publisher: "Financial Services Information Sharing and Analysis Center", url: "https://www.fsisac.com/", license: "Copyrighted (summarised only)", access_method: "manual"}
+  - {slug: "fsscc", name: "Financial Services Sector Coordinating Council", publisher: "FSSCC", url: "https://fsscc.org/", license: "Copyrighted (summarised only)", access_method: "manual"}
+  - {slug: "sheltered-harbor", name: "Sheltered Harbor", publisher: "Sheltered Harbor", url: "https://shelteredharbor.org/", license: "Copyrighted (summarised only)", access_method: "manual"}
+  - {slug: "bis", name: "Bank for International Settlements", publisher: "Bank for International Settlements", url: "https://www.bis.org/", license: "BIS terms of use", access_method: "manual"}
+  - {slug: "bcbs", name: "Basel Committee on Banking Supervision", publisher: "Bank for International Settlements", url: "https://www.bis.org/bcbs/", license: "BIS terms of use", access_method: "manual"}
+  - {slug: "cpmi-iosco-pfmi", name: "Principles for Financial Market Infrastructures", publisher: "CPMI and IOSCO", url: "https://www.bis.org/cpmi/info_pfmi.htm", license: "BIS terms of use", access_method: "manual"}
+  - {slug: "fsb", name: "Financial Stability Board", publisher: "Financial Stability Board", url: "https://www.fsb.org/", license: "FSB terms of use", access_method: "manual"}
+  - {slug: "iais", name: "International Association of Insurance Supervisors", publisher: "IAIS", url: "https://www.iais.org/", license: "IAIS terms of use", access_method: "manual"}
+  - {slug: "imf", name: "International Monetary Fund", publisher: "International Monetary Fund", url: "https://www.imf.org/", license: "IMF terms of use", access_method: "manual"}
+  - {slug: "naic", name: "National Association of Insurance Commissioners", publisher: "NAIC", url: "https://content.naic.org/", license: "NAIC terms of use", access_method: "manual"}
+  - {slug: "finra", name: "Financial Industry Regulatory Authority", publisher: "FINRA", url: "https://www.finra.org/", license: "FINRA terms of use", access_method: "manual"}
+  - {slug: "nacha", name: "Nacha (ACH Network rules and statistics)", publisher: "Nacha", url: "https://www.nacha.org/", license: "Nacha terms of use", access_method: "manual"}
+  - {slug: "pci-ssc", name: "PCI Security Standards Council", publisher: "PCI SSC", url: "https://www.pcisecuritystandards.org/", license: "Copyrighted standard (summarised only)", access_method: "manual"}
+  - {slug: "swift", name: "Swift", publisher: "Swift", url: "https://www.swift.com/", license: "Swift terms of use", access_method: "manual"}
+  - {slug: "iso-20022", name: "ISO 20022 financial services messaging", publisher: "ISO", url: "https://www.iso20022.org/", license: "Copyrighted standard (summarised only)", access_method: "manual"}
+  - {slug: "iso-27001", name: "ISO/IEC 27001", publisher: "ISO/IEC", url: "https://www.iso.org/standard/27001", license: "Copyrighted standard (summarised only)", access_method: "manual"}
+  - {slug: "iso-22301", name: "ISO 22301", publisher: "ISO", url: "https://www.iso.org/standard/75106.html", license: "Copyrighted standard (summarised only)", access_method: "manual"}
+  - {slug: "nydfs", name: "New York State Department of Financial Services", publisher: "NYDFS", url: "https://www.dfs.ny.gov/", license: "New York State government work", access_method: "manual"}
+  - {slug: "eur-lex", name: "EUR-Lex", publisher: "Publications Office of the European Union", url: "https://eur-lex.europa.eu/", license: "EUR-Lex reuse policy", access_method: "manual"}
+  - {slug: "congress-gov", name: "Congress.gov", publisher: "Library of Congress", url: "https://www.congress.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "ecfr", name: "Electronic Code of Federal Regulations", publisher: "Office of the Federal Register", url: "https://www.ecfr.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "federal-register", name: "Federal Register", publisher: "Office of the Federal Register", url: "https://www.federalregister.gov/", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "fema-preparedness", name: "National Preparedness", publisher: "Federal Emergency Management Agency", url: "https://www.fema.gov/emergency-managers/national-preparedness", license: "U.S. Government work (public domain)", access_method: "manual"}
+  - {slug: "openalex", name: "OpenAlex", publisher: "OurResearch", url: "https://openalex.org/", license: "CC0", access_method: "api", notes: "Keyless requests share a small daily budget per IP address; set OPENALEX_API_KEY for reliable use."}
+  - {slug: "us-atlas", name: "us-atlas (U.S. Census Bureau cartographic boundary files, pre-built TopoJSON)", publisher: "Mike Bostock / U.S. Census Bureau", url: "https://github.com/topojson/us-atlas", license: "ISC (data public domain)", access_method: "bulk_download"}
+  - {slug: "applied-insight-editorial", name: "Applied Insight editorial content", publisher: "Applied Insight", url: "", license: "Educational content written for this platform", access_method: "manual", notes: "Explanatory text written for the Atlas. Not a statistical source."}
+  - {slug: "applied-insight-synthetic", name: "Applied Insight synthetic data", publisher: "Applied Insight", url: "", license: "Fictional data", access_method: "generated", notes: "Fictional networks and parameters used only by the Simulation Laboratory."}
+datasets:
+  - slug: fdic-state-banking
+    source: fdic-bankfind
+    name: FDIC historical banking aggregates by state
+    description: Number of FDIC-insured institutions, total assets, total deposits and employees, by headquarters state and year, for commercial banks and savings institutions.
+    methodology: "Retrieved from the BankFind Suite 'summary' endpoint, which publishes year-end aggregates by state and charter class. Dollar amounts are converted from thousands to dollars. The all-institutions series is the sum of the two published class rows for the same state and year."
+    limitations: "Institutions are assigned to the state of their headquarters, so the assets and deposits of an institution operating in many states are all counted in one state. State figures therefore describe where institutions are chartered and headquartered, not where customers or branches are. Credit unions are insured by the NCUA and are not included. Values are nominal dollars."
+    coverage: "United States (states and territories) and the 50 states and DC; years 2000 to the latest full year"
+    update_frequency: Annual (year-end)
+  - slug: fdic-bank-failures
+    source: fdic-failed-banks
+    name: FDIC-insured institution failures by year
+    description: Number of failures and assistance transactions of FDIC-insured institutions, and the total assets of the failed institutions, by calendar year.
+    methodology: "Retrieved from the BankFind failures endpoint and summed by year of failure in memory. Institution names, locations and identifiers are discarded before storage."
+    limitations: "Counts include assistance transactions as listed by the FDIC. Assets are as of the last report before failure, in nominal dollars, and are not a measure of losses. The current year is partial. Credit union failures (NCUA) are not included."
+    coverage: "United States; 1934 to the retrieval date"
+    update_frequency: As failures occur
+  - slug: census-cbp-naics52
+    source: census-cbp
+    name: County Business Patterns - finance and insurance by state
+    description: Establishments, mid-March employment and annual payroll for NAICS 52, subsectors 521-524 and their industry groups, for the United States and each state.
+    methodology: "Extracted from the CBP state and U.S. complete files (all legal forms of organization, all establishment sizes). Payroll is converted from thousands of dollars to dollars."
+    limitations: "CBP covers establishments with paid employees. It excludes most of NAICS 525 (funds, trusts and other financial vehicles), so 525 is not shown. Cells with fewer than three establishments are withheld and noise is infused into employment and payroll; noise flags are preserved and missing rows are stored as suppressed, never as zero. 2022 files use NAICS 2017 and 2023 files use NAICS 2022; the 4-digit groups shown are defined identically in both."
+    coverage: "United States and states; reference years 2022 and 2023"
+    update_frequency: Annual
+  - slug: bls-finance-employment
+    source: bls-ces
+    name: BLS Current Employment Statistics - finance and insurance
+    description: Monthly employment for NAICS 52 and selected subsectors, and average hourly earnings of all employees in finance and insurance.
+    methodology: "Retrieved from the BLS Public Data API v1. Seasonally adjusted series stored unmodified (employment converted from thousands to persons) with BLS footnote codes; preliminary values are flagged."
+    limitations: "CES is a sample-based estimate of payroll jobs and is revised. Recent months are preliminary. Self-employed workers are excluded."
+    coverage: "United States; most recent ten years, monthly"
+    update_frequency: Monthly
+  - slug: treasury-debt-rates
+    source: treasury-fiscal-data
+    name: Federal debt outstanding and average interest rates on Treasury securities
+    description: Total public debt outstanding and debt held by the public at the last record date of each year, and month-end average interest rates on marketable Treasury securities.
+    methodology: "Retrieved from the Fiscal Data API (Debt to the Penny; Average Interest Rates on U.S. Treasury Securities). The last daily debt record of each calendar year is kept; rate rows are kept for six published series."
+    limitations: "Debt figures are nominal dollars on the record date shown. Average interest rates are weighted averages of outstanding securities' coupon or yield at issue, not current market yields."
+    coverage: "United States; 2005 to the retrieval date"
+    update_frequency: Daily (debt) and monthly (rates)
+  - slug: frb-payment-services
+    source: frb-fedach
+    name: Federal Reserve payment services - FedACH and check collection
+    description: Annual volume, value and average value per item of commercial ACH transactions processed by FedACH and of commercial checks collected by the Federal Reserve Banks.
+    methodology: "Parsed from the annual statistics tables published by the Federal Reserve Board. Volumes converted from millions of items and values from billions of dollars."
+    limitations: "These are the Federal Reserve Banks' services only. They are not totals for the whole ACH network (a private-sector operator also processes ACH payments) or for all checks written. Values are nominal dollars. Fedwire Funds statistics could not be parsed from the Board's page on 2026-12-20 and are not loaded."
+    coverage: "United States; FedACH and check collection, 1989 to the latest full year"
+    update_frequency: Annual
+  - slug: openalex-financial-sector-works
+    source: openalex
+    name: OpenAlex research metadata snapshot
+    description: Bibliographic metadata for highly cited research on systemic risk, payments, financial cybersecurity, market infrastructure and resilience.
+    methodology: "Eight fixed OpenAlex search queries; results ranked by citation count within each query."
+    limitations: "Selection is automated and citation-ranked, so recent work and work outside OpenAlex's coverage is under-represented. Inclusion is not an endorsement."
+    coverage: Research works published since 2005
+    update_frequency: On demand
+metrics:
+  - {slug: insured-institutions, name: FDIC-insured institutions, definition: "Number of FDIC-insured institutions headquartered in the area at year-end.", unit: institutions, domain: banking, limitations: "Counts charters, not branches or banking organisations; holding companies with several charters count once per charter. Assigned to the headquarters state. Excludes credit unions (NCUA-insured)."}
+  - {slug: total-assets, name: Total assets, definition: "Total assets of FDIC-insured institutions headquartered in the area, at year-end.", unit: USD, domain: banking, limitations: "Headquarters-state basis; nominal dollars."}
+  - {slug: total-deposits, name: Total deposits, definition: "Total deposits held by FDIC-insured institutions headquartered in the area, at year-end (domestic and foreign offices).", unit: USD, domain: banking, limitations: "Headquarters-state basis; includes uninsured deposits; nominal dollars."}
+  - {slug: bank-employees, name: Bank employees, definition: "Full-time equivalent employees of FDIC-insured institutions headquartered in the area, as reported at year-end.", unit: employees, domain: banking, limitations: "Full-time equivalents reported by the institution, assigned to the headquarters state. Not comparable with establishment-based employment from CBP or BLS."}
+  - {slug: bank-failures, name: Bank failures, definition: "Number of failures and assistance transactions of FDIC-insured institutions in the calendar year.", unit: institutions, domain: banking, limitations: "Includes assistance transactions where the institution did not close. Counts are by calendar year of failure. The current year is partial and flagged."}
+  - {slug: failed-bank-assets, name: Assets of failed banks, definition: "Total assets of institutions that failed in the calendar year, as of their last report before failure.", unit: USD, domain: banking, limitations: "Not a measure of losses to the Deposit Insurance Fund."}
+  - {slug: establishments, name: Establishments, definition: "Number of establishments with paid employees (CBP).", unit: establishments, domain: economic, limitations: "Counts physical locations with paid employees, not firms. Excludes most government and self-employed activity, and NAICS 525 funds and trusts. Small cells may be withheld or noise-infused by the Census Bureau."}
+  - {slug: employment, name: Employment, definition: "Number of paid employees: mid-March pay period (CBP) or monthly payroll jobs (BLS CES), depending on the dataset.", unit: employees, domain: economic, limitations: "CBP and CES measure employment differently and must not be combined into one series."}
+  - {slug: annual-payroll, name: Annual payroll, definition: "Total payroll paid to employees during the year (CBP).", unit: USD, domain: economic, limitations: "Nominal dollars, before deductions, for establishments with paid employees. Withheld cells are shown as missing."}
+  - {slug: average-hourly-earnings, name: Average hourly earnings, definition: "Average hourly earnings of all employees on private payrolls in the industry (BLS CES).", unit: USD per hour, domain: economic, limitations: "Published by BLS for the Financial Activities supersector (finance and insurance plus real estate), not for finance and insurance alone. Nominal dollars; survey estimates are revised."}
+  - {slug: public-debt-outstanding, name: Total public debt outstanding, definition: "Debt held by the public plus intragovernmental holdings on the record date.", unit: USD, domain: public_finance, limitations: "Year values are the last record date in the year, so the current year is year-to-date. Nominal dollars. Includes intragovernmental holdings."}
+  - {slug: debt-held-by-public, name: Debt held by the public, definition: "Federal debt held by individuals, corporations, state or local governments, Federal Reserve Banks, foreign governments and other entities outside the U.S. government.", unit: USD, domain: public_finance, limitations: "Includes holdings of the Federal Reserve Banks. Year values are the last record date in the year; the current year is year-to-date."}
+  - {slug: avg-interest-rate-treasury, name: Average interest rate on Treasury securities, definition: "Weighted average interest rate on outstanding Treasury securities of the type shown, at month-end.", unit: percent, domain: public_finance, limitations: "An average coupon-like cost of outstanding debt, not a market yield; changes slowly as debt rolls over."}
+  - {slug: payment-volume, name: Payment volume, definition: "Number of payments (items) processed in the year by the service shown.", unit: items, domain: payments, limitations: "Covers only the Federal Reserve Banks' service named in the entity (for example FedACH), not the whole payment network or private-sector operators."}
+  - {slug: payment-value, name: Payment value, definition: "Total dollar value of payments processed in the year by the service shown.", unit: USD, domain: payments, limitations: "Nominal dollars."}
+  - {slug: average-payment-value, name: Average value per payment, definition: "Average dollar value per item processed in the year, as published.", unit: USD, domain: payments, limitations: "As published by the Federal Reserve for its own service; a ratio of value to volume that can shift with the mix of payment types."}

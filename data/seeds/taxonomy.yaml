@@ -1,0 +1,246 @@
+# NAICS 2022 hierarchy for sector 52, Finance and Insurance (only the codes the Atlas uses).
+# Codes and titles checked on 2026-12-20 against the official "2-6 digit 2022 Codes" file
+# published at https://www.census.gov/naics/ (trailing spaces in the file removed).
+# Descriptions and examples are editorial summaries, not the official NAICS definitions.
+# NAICS is an establishment-based statistical classification. It does not line up exactly with the
+# critical infrastructure sector: some financial activities (for example payment software vendors or
+# real estate appraisers) are classified outside sector 52, and the Atlas treats those as ecosystem
+# categories rather than adding their statistics to sector 52 totals.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-20
+industries:
+  - code: "52"
+    title: Finance and Insurance
+    level: 2
+    parent: null
+    description: Establishments mainly engaged in financial transactions (transactions that create, liquidate or change ownership of financial assets) or in facilitating those transactions. It covers central banking, banking and lending, securities and commodities, insurance, and pooled funds and trusts. It is the main statistical classification used to measure the Financial Services Sector, but the sector also relies on technology vendors and other businesses classified elsewhere.
+    examples: [Central banking, Banks and credit unions, Lenders and loan brokers, Payment and clearing services, Securities brokers and exchanges, Asset managers, Insurance carriers and agencies, Pension and investment funds]
+
+  # ---- 521 --------------------------------------------------------------------------------
+  - code: "521"
+    title: Monetary Authorities-Central Bank
+    level: 3
+    parent: "52"
+    description: Establishments that perform central banking functions, such as issuing currency, managing the nation's money supply and interest rates, holding reserves of depository institutions and acting as the government's fiscal agent. In the United States this is the Federal Reserve System.
+    examples: [Federal Reserve Banks, Central bank payment and settlement services, Currency issuance and distribution]
+  - code: "5211"
+    title: Monetary Authorities-Central Bank
+    level: 4
+    parent: "521"
+    description: Establishments that perform central banking functions, such as issuing currency, managing the money supply and interest rates, holding bank reserves and acting as fiscal agent for the central government.
+    examples: [Federal Reserve Banks, Central bank payment and settlement services, Currency issuance and distribution]
+
+  # ---- 522 --------------------------------------------------------------------------------
+  - code: "522"
+    title: Credit Intermediation and Related Activities
+    level: 3
+    parent: "52"
+    description: Establishments that lend funds raised from depositors or by issuing debt, plus businesses that support lending, such as loan brokers, payment processors and clearinghouses. It is the statistical home of banking, credit unions, consumer and commercial lenders and much of the payments industry.
+    examples: [Commercial banks, Savings institutions, Credit unions, Credit card issuers, Consumer and sales finance companies, Mortgage lenders and brokers, Payment processors, Check cashing and money transmission]
+  - code: "5221"
+    title: Depository Credit Intermediation
+    level: 4
+    parent: "522"
+    description: Establishments that accept deposits and lend the funds, mainly by making loans. Their deposits are generally insured by the FDIC (banks and savings institutions) or the NCUA (federally insured credit unions).
+    examples: [Commercial banks, Savings banks and savings and loan associations, Credit unions, Industrial banks]
+  - code: "52211"
+    title: Commercial Banking
+    level: 5
+    parent: "5221"
+    description: Establishments that accept demand and other deposits and make commercial, industrial and consumer loans. Most institutions people call banks are counted here.
+    examples: [National banks, State-chartered commercial banks, Trust companies that accept deposits, Branches of foreign banks]
+  - code: "52213"
+    title: Credit Unions
+    level: 5
+    parent: "5221"
+    description: Establishments that accept member deposits in the form of shares and lend funds to members. Credit unions are member-owned, not-for-profit cooperatives.
+    examples: [Federal credit unions, State-chartered credit unions, Corporate credit unions]
+  - code: "52218"
+    title: Savings Institutions and Other Depository Credit Intermediation
+    level: 5
+    parent: "5221"
+    description: Savings institutions, which accept deposits and lend mainly for residential mortgages, and other depository institutions such as industrial banks. In NAICS 2022 this code replaced the separate 2017 codes for savings institutions and other depository credit intermediation.
+    examples: [Savings and loan associations, Savings banks, Industrial banks, Private banks that accept deposits]
+
+  - code: "5222"
+    title: Nondepository Credit Intermediation
+    level: 4
+    parent: "522"
+    description: Establishments that lend funds raised from sources other than deposits, such as by issuing commercial paper or other debt, or by borrowing from other lenders.
+    examples: [Credit card issuers, Sales finance companies, Consumer lenders, Mortgage companies, Secondary market financing, International trade financing]
+  - code: "52221"
+    title: Credit Card Issuing
+    level: 5
+    parent: "5222"
+    description: Establishments that provide credit by issuing credit cards, where the lender earns income from interest and fees. Card issuing by a depository institution is counted with that bank or credit union.
+    examples: [Nondepository credit card issuers]
+  - code: "52222"
+    title: Sales Financing
+    level: 5
+    parent: "5222"
+    description: Establishments that lend money to buy goods through installment sales agreements, often linked to a manufacturer or dealer, including firms that combine leasing with sales financing.
+    examples: [Automobile finance companies, Equipment sales financing, Installment sales finance]
+  - code: "52229"
+    title: Other Nondepository Credit Intermediation
+    level: 5
+    parent: "5222"
+    description: Nondepository lenders not classified elsewhere, including consumer lenders, real estate credit providers, and international, secondary market and other credit providers. Secondary market financing (buying and pooling loans for sale to investors) is counted here.
+    examples: [Consumer finance companies, Mortgage companies, Secondary market financing, Pawnshops, Student loan providers, Trade financing]
+
+  - code: "5223"
+    title: Activities Related to Credit Intermediation
+    level: 4
+    parent: "522"
+    description: Establishments that support credit intermediation without lending themselves, such as loan brokers, payment and clearing services, check cashing and money order services.
+    examples: [Mortgage and loan brokers, Payment processors, Automated clearinghouses, Check cashing, Money transmission, Loan servicing]
+  - code: "52231"
+    title: Mortgage and Nonmortgage Loan Brokers
+    level: 5
+    parent: "5223"
+    description: Establishments that arrange loans by bringing borrowers and lenders together, for a commission or fee, without making the loans themselves.
+    examples: [Mortgage brokers, Business loan brokers, Consumer loan brokers]
+  - code: "52232"
+    title: Financial Transactions Processing, Reserve, and Clearinghouse Activities
+    level: 5
+    parent: "5223"
+    description: Establishments that process financial transactions, such as card and electronic payment processing, automated clearinghouse services and check clearing, and that provide reserve and clearing services for depository institutions. Much of the payments industry is counted here.
+    examples: [Credit and debit card transaction processing, Automated clearinghouses, Check clearinghouses, Electronic funds transfer services]
+  - code: "52239"
+    title: Other Activities Related to Credit Intermediation
+    level: 5
+    parent: "5223"
+    description: Credit-related support services not classified elsewhere, such as loan servicing, check cashing, money orders and money transmission.
+    examples: [Loan servicing, Check cashing services, Money order issuance, Money transmission services, Travelers' check issuance]
+
+  # ---- 523 --------------------------------------------------------------------------------
+  - code: "523"
+    title: Securities, Commodity Contracts, and Other Financial Investments and Related Activities
+    level: 3
+    parent: "52"
+    description: Establishments that underwrite, trade and broker securities and commodity contracts, operate exchanges, manage portfolios, give investment advice, and provide trust, custody and other investment services.
+    examples: [Investment banks, Securities broker-dealers, Commodity brokers, Securities and futures exchanges, Investment advisers, Trust and custody banks]
+  - code: "5231"
+    title: Securities and Commodity Contracts Intermediation and Brokerage
+    level: 4
+    parent: "523"
+    description: Establishments that buy, sell and broker securities and commodity contracts, either on their own account or as agents for clients, and that underwrite securities issues.
+    examples: [Investment banks, Securities dealers, Securities brokers, Commodity contracts brokers and dealers]
+  - code: "52315"
+    title: Investment Banking and Securities Intermediation
+    level: 5
+    parent: "5231"
+    description: Establishments that underwrite, originate or maintain markets for securities, and that act as agents or principals in buying and selling securities for clients. NAICS 2022 combined the earlier separate codes for investment banking, securities dealing and securities brokerage here.
+    examples: [Investment banks, Securities dealers and market makers, Retail and institutional securities brokers, Bond dealers]
+  - code: "52316"
+    title: Commodity Contracts Intermediation
+    level: 5
+    parent: "5231"
+    description: Establishments that act as principals or agents in buying and selling commodity contracts, such as futures and options on commodities. NAICS 2022 combined the earlier separate codes for commodity dealing and commodity brokerage here.
+    examples: [Futures commission merchants, Commodity contracts dealers, Commodity contracts brokers]
+  - code: "5232"
+    title: Securities and Commodity Exchanges
+    level: 4
+    parent: "523"
+    description: Establishments that provide marketplaces and mechanisms for buying and selling stocks, bonds, options, futures and other financial instruments.
+    examples: [Stock exchanges, Options exchanges, Futures and commodity exchanges]
+  - code: "52321"
+    title: Securities and Commodity Exchanges
+    level: 5
+    parent: "5232"
+    description: Establishments that provide marketplaces and mechanisms for buying and selling stocks, bonds, options, futures and other financial instruments.
+    examples: [Stock exchanges, Options exchanges, Futures and commodity exchanges]
+  - code: "5239"
+    title: Other Financial Investment Activities
+    level: 4
+    parent: "523"
+    description: Investment-related establishments other than brokers, dealers and exchanges, including portfolio managers, investment advisers, trust and custody services and miscellaneous intermediaries.
+    examples: [Investment advisers and asset managers, Trust and custody services, Venture capital and private equity firms, Financial planners, Stock transfer agents]
+  - code: "52391"
+    title: Miscellaneous Intermediation
+    level: 5
+    parent: "5239"
+    description: Establishments that act as principals in buying and selling financial contracts other than securities or commodity contracts, often investing their own funds, such as venture capital and some investment clubs.
+    examples: [Venture capital companies, Investment clubs, Viatical settlement companies, Mineral royalty dealing]
+  - code: "52394"
+    title: Portfolio Management and Investment Advice
+    level: 5
+    parent: "5239"
+    description: Establishments that manage investment portfolios for others on a fee or commission basis, and that give customized investment advice.
+    examples: [Mutual fund and ETF managers, Pension fund managers, Registered investment advisers, Financial planning services]
+  - code: "52399"
+    title: All Other Financial Investment Activities
+    level: 5
+    parent: "5239"
+    description: Financial investment activities not classified elsewhere, including trust, fiduciary and custody services and miscellaneous services such as stock transfer agents and quotation services.
+    examples: [Trust, fiduciary and custody services, Stock transfer agencies, Securities custodians, Exchange clearinghouses for securities or commodities]
+
+  # ---- 524 --------------------------------------------------------------------------------
+  - code: "524"
+    title: Insurance Carriers and Related Activities
+    level: 3
+    parent: "52"
+    description: Establishments that underwrite insurance and annuities (carriers) and those that sell insurance or provide related services such as claims adjusting and third-party administration.
+    examples: [Life insurers, Health insurers, Property and casualty insurers, Title insurers, Reinsurers, Insurance agencies and brokers, Claims adjusters]
+  - code: "5241"
+    title: Insurance Carriers
+    level: 4
+    parent: "524"
+    description: Establishments that underwrite (assume the risk of) annuities and insurance policies and invest the premiums to build a portfolio that pays claims.
+    examples: [Direct life insurers, Direct health and medical insurers, Property and casualty insurers, Title insurers, Reinsurers]
+  - code: "52411"
+    title: Direct Life, Health, and Medical Insurance Carriers
+    level: 5
+    parent: "5241"
+    description: Establishments that directly underwrite life insurance, annuities, and health and medical insurance policies.
+    examples: [Life insurance carriers, Annuity providers, Health and medical insurance carriers, Disability income insurers]
+  - code: "52412"
+    title: Direct Insurance (except Life, Health, and Medical) Carriers
+    level: 5
+    parent: "5241"
+    description: Establishments that directly underwrite insurance other than life, health and medical, such as property and casualty, title and other specialty lines.
+    examples: [Homeowners and auto insurers, Commercial property and liability insurers, Workers' compensation insurers, Title insurers, Surety and credit insurers]
+  - code: "52413"
+    title: Reinsurance Carriers
+    level: 5
+    parent: "5241"
+    description: Establishments that assume all or part of the risk of policies originally written by other insurance carriers.
+    examples: [Life reinsurers, Property and casualty reinsurers]
+  - code: "5242"
+    title: Agencies, Brokerages, and Other Insurance Related Activities
+    level: 4
+    parent: "524"
+    description: Establishments that act as agents (selling policies) or brokers for insurance carriers, and that provide other insurance-related services such as claims adjusting and third-party administration.
+    examples: [Insurance agencies, Insurance brokerages, Claims adjusters, Third-party administrators]
+  - code: "52421"
+    title: Insurance Agencies and Brokerages
+    level: 5
+    parent: "5242"
+    description: Establishments that sell annuities and insurance policies on behalf of carriers or arrange coverage for clients as brokers.
+    examples: [Independent insurance agencies, Captive insurance agencies, Commercial insurance brokers]
+  - code: "52429"
+    title: Other Insurance Related Activities
+    level: 5
+    parent: "5242"
+    description: Insurance-related services other than selling policies, including claims adjusting, third-party administration of insurance and pension funds, and other services such as actuarial and loss-control consulting.
+    examples: [Claims adjusting, Third-party administration of insurance and pension funds, Pharmacy benefit management, Actuarial services, Insurance loss-control consulting]
+
+  # ---- 525 --------------------------------------------------------------------------------
+  - code: "525"
+    title: Funds, Trusts, and Other Financial Vehicles
+    level: 3
+    parent: "52"
+    description: Legal entities (funds, plans and programs) organized to pool securities or other assets for shareholders or beneficiaries. These entities usually have few or no employees; the people who manage them are counted in other industries such as portfolio management.
+    examples: [Pension funds, Health and welfare funds, Open-end investment funds, Trusts and estates, Other financial vehicles]
+  - code: "5251"
+    title: Insurance and Employee Benefit Funds
+    level: 4
+    parent: "525"
+    description: Legal entities organized to provide insurance and employee benefits exclusively for the sponsor, firm or its employees or members, such as pension funds and health and welfare funds.
+    examples: [Pension funds, Health and welfare funds, Other insurance funds]
+  - code: "5259"
+    title: Other Investment Pools and Funds
+    level: 4
+    parent: "525"
+    description: Legal entities that pool securities or other assets on behalf of shareholders, unitholders or beneficiaries, such as open-end investment funds, trusts and estates, and other financial vehicles.
+    examples: [Open-end investment funds (mutual funds), Trusts, estates and agency accounts, Other financial vehicles]
